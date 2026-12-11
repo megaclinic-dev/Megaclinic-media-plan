@@ -184,6 +184,37 @@
 
       <sc-if value="{{ noAccess }}" hint-placeholder-val="{{ false }}"><div style="max-width:460px; margin:60px auto; text-align:center; padding:32px; border:1px solid #E2E8F0; border-radius:16px; background:#fff;"><div style="font-size:40px; margin-bottom:10px;">🔒</div><div style="font-size:16px; font-weight:700; color:#0F172A; margin-bottom:6px;">ไม่มีสิทธิ์เข้าหน้านี้</div><div style="font-size:13px; color:#64748B; line-height:1.5;">บัญชีของคุณยังไม่ได้รับสิทธิ์ในหน้านี้ — ติดต่อผู้ดูแล (Strategy/PM) เพื่อกำหนดสิทธิ์ตามตำแหน่ง</div></div></sc-if>
 
+      <!-- ============ MY TASKS (สรุปงาน) ============ -->
+      <sc-if value="{{ isMytasks }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:900px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+            <div style="font-size:12.5px; color:#64748B; line-height:1.55; max-width:520px;">แสดงเฉพาะงาน<b style="color:#0F172A;">ของคุณที่ยังไม่เสร็จ</b> · เกณฑ์ {{ mtCrit }} · เรียงตามวันที่ลงงาน (เลยกำหนด/ใกล้สุดก่อน) · กดงานเพื่อเปิดฟอร์ม</div>
+            <div style="display:flex; align-items:center; gap:9px; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:11px; padding:7px 12px;"><span style="width:30px; height:30px; border-radius:9px; background:{{ mtColor }}; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">{{ mtInit }}</span><div><div style="font-size:13px; font-weight:700; line-height:1.2;">{{ mtName }}</div><div style="font-size:11px; color:#64748B;">{{ mtPos }}</div></div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+            <span style="font-size:12px; font-weight:600; color:#64748B;">📡 ช่องทาง</span>
+            <select value="{{ mtChan }}" onChange="{{ onMtChan }}" style="font-size:13px; font-weight:600; padding:8px 12px; border:1px solid #E2E8F0; border-radius:10px; background:#fff; cursor:pointer; min-width:180px;"><sc-for list="{{ mtChanOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select>
+            <button onClick="{{ onMtOldToggle }}" style="{{ mtOldStyle }}">{{ mtOldLabel }}</button>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:16px;">
+            <div style="border-radius:13px; padding:14px 16px; border:1px solid #E2E8F0; background:#FBFCFE;"><div style="font-size:27px; font-weight:800; line-height:1;">{{ mtAll }}</div><div style="font-size:12px; color:#64748B; margin-top:5px; font-weight:600;">ค้างทั้งหมด</div></div>
+            <div style="border-radius:13px; padding:14px 16px; border:1px solid #FECACA; background:#FEF2F2;"><div style="font-size:27px; font-weight:800; line-height:1; color:#DC2626;">{{ mtOd }}</div><div style="font-size:12px; color:#64748B; margin-top:5px; font-weight:600;">🔴 เลยกำหนด</div></div>
+            <div style="border-radius:13px; padding:14px 16px; border:1px solid #FED7AA; background:#FFF7ED;"><div style="font-size:27px; font-weight:800; line-height:1; color:#D97706;">{{ mtSoon }}</div><div style="font-size:12px; color:#64748B; margin-top:5px; font-weight:600;">🟠 ต้องส่งใน 3 วัน</div></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <sc-if value="{{ mtEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:30px; text-align:center; color:#94A3B8; font-size:13px; background:#fff; border:1px solid #E2E8F0; border-radius:14px;">ไม่มีงานในเงื่อนไขนี้ 🎉</div></sc-if>
+            <sc-for list="{{ mtRows }}" as="r" hint-placeholder-count="6">
+              <button onClick="{{ r.onOpen }}" style="display:flex; align-items:center; gap:13px; padding:11px 13px; border:1px solid #E2E8F0; border-radius:13px; background:#fff; cursor:pointer; text-align:left; width:100%; font-family:inherit; {{ r.rowStyle }}">
+                <div style="width:64px; flex-shrink:0; text-align:center;"><div style="font-size:16px; font-weight:800; line-height:1.1;">{{ r.dnum }}</div><div style="font-size:10.5px; color:#64748B;">{{ r.mlabel }}</div><span style="display:inline-block; margin-top:4px; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:99px; {{ r.dchipStyle }}">{{ r.dchip }}</span></div>
+                <div style="flex:1; min-width:0;"><div style="font-size:14px; font-weight:700; line-height:1.3;">{{ r.title }}</div><div style="display:flex; align-items:center; gap:8px; margin-top:5px; flex-wrap:wrap;"><span style="font-size:11px; font-weight:600; padding:3px 9px; border-radius:7px; color:#fff; background:{{ r.chColor }};">{{ r.ch }}</span><span style="font-size:11px; font-weight:600; color:#64748B; background:#F1F5F9; padding:3px 9px; border-radius:7px;">{{ r.role }}</span></div></div>
+                <span style="flex-shrink:0; font-size:11px; font-weight:700; padding:5px 11px; border-radius:99px; {{ r.stStyle }}">{{ r.stLabel }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="font-size:11px; color:#94A3B8; margin-top:14px; line-height:1.6;">※ นับเฉพาะงานที่คุณเป็น Creative หรือ Graphic · {{ mtCrit }} · ติ๊ก "รวมงานที่เสร็จแล้ว" เพื่อดูงานเก่า</div>
+        </div>
+      </sc-if>
+
       <!-- ============ PLAN VIEW ============ -->
       <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex; flex-direction:column; gap:18px;">
@@ -1614,7 +1645,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24al';
+    this.APP_VERSION='2026-08-24am';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1765,8 +1796,8 @@ class Component extends DCLogic {
     return P; }
   permView(pos,area,perms){ const P=perms||this.state.perms||{}; const p=P[pos]; if(!p||!p[area]) return false; return p[area].view!==false; }
   navArea(v){ return v; }
-  navPermLabel(k){ return { plan:'📋 แผนงาน', adsplan:'📣 แผนงาน ADS', table:'🗓 ปฏิทิน', report:'📊 สรุป', funnelres:'📈 ผล Funnel', csview:'🎧 CS View', taskdate:'🕒 แก้วัน/เวลาลงงาน (ใช้ช่อง "แก้")', channels:'📡 ช่องทาง', content:'🏷 ประเภทคอนเทนต์', procedure:'💉 หัตถการ', format:'🎬 รูปแบบงาน', size:'📐 Size งาน', branch:'🏢 สาขา', status:'⚑ สถานะ', kol:'🤝 KOL / KOC', doctor:'🩺 Doctor Name', price:'💰 Price', adStatus:'🚦 สถานะ ADS', adPostType:'📌 Post Type', adFunnel:'🔻 Funnel', adCampaign:'📣 Campaign', adAudience:'🎯 Type of Audience', adObjective:'🏁 Objective', adGender:'⚧ Gender', team:'👥 ทีมงาน', perms:'🔑 สิทธิ์ตามตำแหน่ง', history:'🕘 ประวัติ' }[k]||k; }
-  navGroups(){ return [['แผนงาน / คอนเทนต์',['plan','table','report','funnelres','csview','adstable']],['สิทธิ์พิเศษในฟอร์มงาน',['taskdate']],['Data',['channels','content','procedure','format','size','branch','status','kol','doctor','price']],['ADS',['adStatus','adPostType','adFunnel','adCampaign','adAudience','adObjective','adGender']],['ตั้งค่า',['team','perms','history']]]; }
+  navPermLabel(k){ return { mytasks:'✅ สรุปงาน', plan:'📋 แผนงาน', adsplan:'📣 แผนงาน ADS', table:'🗓 ปฏิทิน', report:'📊 สรุป', funnelres:'📈 ผล Funnel', csview:'🎧 CS View', taskdate:'🕒 แก้วัน/เวลาลงงาน (ใช้ช่อง "แก้")', channels:'📡 ช่องทาง', content:'🏷 ประเภทคอนเทนต์', procedure:'💉 หัตถการ', format:'🎬 รูปแบบงาน', size:'📐 Size งาน', branch:'🏢 สาขา', status:'⚑ สถานะ', kol:'🤝 KOL / KOC', doctor:'🩺 Doctor Name', price:'💰 Price', adStatus:'🚦 สถานะ ADS', adPostType:'📌 Post Type', adFunnel:'🔻 Funnel', adCampaign:'📣 Campaign', adAudience:'🎯 Type of Audience', adObjective:'🏁 Objective', adGender:'⚧ Gender', team:'👥 ทีมงาน', perms:'🔑 สิทธิ์ตามตำแหน่ง', history:'🕘 ประวัติ' }[k]||k; }
+  navGroups(){ return [['แผนงาน / คอนเทนต์',['mytasks','plan','table','report','funnelres','csview','adstable']],['สิทธิ์พิเศษในฟอร์มงาน',['taskdate']],['Data',['channels','content','procedure','format','size','branch','status','kol','doctor','price']],['ADS',['adStatus','adPostType','adFunnel','adCampaign','adAudience','adObjective','adGender']],['ตั้งค่า',['team','perms','history']]]; }
   togglePermGroup(pos, keys){ this.setState(s=>{ const perms=JSON.parse(JSON.stringify(s.perms||{})); if(!perms[pos]) perms[pos]={}; const allOn=keys.every(k=>{ const pk=perms[pos][k]; return pk?pk.view!==false:true; }); const nv=!allOn; keys.forEach(k=>{ perms[pos][k]={ view:nv, edit:nv, del:nv }; }); return { perms }; }, ()=>this.persist()); }
   firstPermittedView(pos,perms){ if(pos==='CS' && this.permView(pos,'csview',perms)) return 'csview'; const order=['plan','table','report','team','channels','content','procedure','status','format','size','branch','history']; for(const v of order){ const a=this.navArea(v); if(a==null||this.permView(pos,a,perms)) return v; } return 'history'; }
 
@@ -2073,6 +2104,57 @@ class Component extends DCLogic {
       const up=()=>{ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); document.body.style.userSelect=''; self._saveAtW(); self._syncAtFreeze(); };
       h.addEventListener('mousedown',(e)=>{ e.preventDefault(); e.stopPropagation(); sx=e.clientX; sw=th.getBoundingClientRect().width; document.body.style.userSelect='none'; document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); });
     }); }catch(e){} }
+  _myTasks(){
+    const S=this.state; if(S.view!=='mytasks') return {};
+    const out={};
+    const chMap={}; (S.channels||[]).forEach(c=>{ chMap[c.id]=c; });
+    const pMap={}; (S.people||[]).forEach(p=>{ pMap[p.id]=p; });
+    const stMap={}; (S.statuses||[]).forEach(s=>{ stMap[s.id]=s; });
+    const me=S.actor; const meP=pMap[me]||{}; const pos=meP.position||'';
+    const byPost=(pos!=='Graphic'); // Graphic → สถานะงาน · others (Creative/Strategy/PM/PR) → สถานะการลงโพส
+    const _init=(nm)=>{ nm=(nm||'').trim(); if(!nm) return '?'; const ps=nm.split(/\s+/); return ((ps[0]||'')[0]||'')+((ps[1]||'')[0]||'')||(nm[0]||'?'); };
+    const _thM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const stDone=t=>{ const s=stMap[t.status]; return !!(s && s.label==='เสร็จ'); };
+    const isDone=t=> byPost ? ((t.postStatus||'notset')==='done') : stDone(t);
+    const mine=(S.tasks||[]).filter(t=> t && (t.creative===me || t.graphic===me));
+    const chIds=[...new Set(mine.map(t=>t.ch).filter(Boolean))];
+    out.mtChanOpts=[{value:'all',label:'ทุกช่องทาง'}].concat(chIds.map(id=>({value:id,label:(chMap[id]||{}).name||(id==='other'?'อื่นๆ':id)})));
+    const chSel=S.mtChan||'all'; const showOld=!!S.mtOld;
+    out.mtChan=chSel; out.mtOld=showOld;
+    out.onMtChan=e=>this.setState({ mtChan:e.target.value }); out.onMtOldToggle=()=>this.setState(s=>({ mtOld:!s.mtOld }));
+    out.mtOldLabel=(showOld?'☑':'☐')+' รวมงานที่เสร็จแล้ว (ดูงานเก่า)'; out.mtOldStyle='display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:10px; cursor:pointer; font-family:inherit; border:1px solid '+(showOld?'#C7D2FE; background:#EEF2FF; color:#4F46E5;':'#E2E8F0; background:#fff; color:#475569;');
+    const today=S.today||this.iso(new Date());
+    const diffD=d=>{ if(!d) return 9999; return Math.round((this.parse(d)-this.parse(today))/86400000); };
+    const inChan=t=> chSel==='all'||t.ch===chSel;
+    const unf=mine.filter(t=> inChan(t) && !isDone(t));
+    let od=0, soon=0; unf.forEach(t=>{ const df=diffD(t.date); if(df<0) od++; else if(df<=3) soon++; });
+    out.mtAll=unf.length; out.mtOd=od; out.mtSoon=soon;
+    let list=mine.filter(t=> inChan(t) && (showOld || !isDone(t)));
+    list.sort((a,b)=> (a.date||'')<(b.date||'')?-1:((a.date||'')>(b.date||'')?1:0));
+    out.mtRows=list.map(t=>{ const c=chMap[t.ch]||{}; const done=isDone(t); const df=diffD(t.date);
+      let dchip, dcls, cat;
+      if(done){ dchip='เสร็จแล้ว'; dcls='ok'; cat='done'; }
+      else if(df<0){ dchip='เลย '+(-df)+' วัน'; dcls='red'; cat='od'; }
+      else if(df===0){ dchip='วันนี้'; dcls='orange'; cat='soon'; }
+      else if(df===1){ dchip='พรุ่งนี้'; dcls='orange'; cat='soon'; }
+      else if(df<=3){ dchip='อีก '+df+' วัน'; dcls='orange'; cat='soon'; }
+      else { dchip='อีก '+df+' วัน'; dcls='ok'; cat='later'; }
+      let stLabel, stCls;
+      if(byPost){ const pd=(t.postStatus||'notset')==='done'; stLabel=pd?'ตั้ง/ลงแล้ว':'ยังไม่ได้ตั้ง/ลง'; stCls=pd?'done':'todo'; }
+      else { const s=stMap[t.status]||{}; stLabel=s.label||'—'; stCls=(s.label==='เสร็จ')?'done':((s.label==='กำลังทำ')?'doing':'todo'); }
+      const role=(t.graphic===me&&t.creative===me)?'✍️🎨 ครีเอทีฟ/กราฟิก':((t.graphic===me)?'🎨 กราฟิก':'✍️ ครีเอทีฟ');
+      const dd=t.date?this.parse(t.date):null;
+      const rowStyle=done?'opacity:.62;border-style:dashed;background:#F8FAFC;':((cat==='od')?'border-color:#FECACA;background:#FEF2F2;':((cat==='soon')?'border-color:#FED7AA;background:#FFF7ED;':''));
+      const dchipStyle=(dcls==='red')?'background:#DC2626;color:#fff;':((dcls==='orange')?'background:#D97706;color:#fff;':'background:#F1F5F9;color:#64748B;');
+      const stStyle=(stCls==='done')?'background:#DCFCE7;color:#047857;':((stCls==='doing')?'background:#FEF3C7;color:#B45309;':'background:#F1F5F9;color:#475569;');
+      return { id:t.id, title:t.title||'(ไม่มีชื่อ)', ch:(c.name||(t.ch==='other'?'อื่นๆ':t.ch)||'—'), chColor:c.color||'#94A3B8',
+        dnum:dd?dd.getDate():'—', mlabel:dd?_thM[dd.getMonth()]:'', dchip, dchipStyle, rowStyle, role, stLabel, stStyle,
+        onOpen:()=>this.openEditTask(t) }; });
+    out.mtEmpty=out.mtRows.length===0; out.mtHasRows=out.mtRows.length>0;
+    out.mtName=meP.name||'—'; out.mtInit=_init(meP.name); out.mtPos=pos||'—'; out.mtColor=meP.color||'#38BDF8';
+    out.mtCrit= byPost ? 'วัดจาก "สถานะการลงโพส" (ยังไม่ได้ตั้ง/ลง = ยังค้าง)' : 'วัดจาก "สถานะงาน" (ยังไม่เริ่ม/กำลังทำ = ยังค้าง)';
+    return out;
+  }
   _adsTable(){
     const S=this.state; if(S.view!=='adstable') return { isAdsTable:false };
     const out={ isAdsTable:true };
@@ -2799,14 +2881,14 @@ class Component extends DCLogic {
         changes:ch, noChanges:ch.length===0,
         actionStyle:'font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;color:'+(actClr[l.action]||'#64748B')+';background:'+(actClr[l.action]||'#64748B')+'18;' }; });
 
-    const navMeta={ plan:['📋','แผนงาน'], adsplan:['📣','แผนงาน ADS'], table:['🗓','ปฏิทิน'], report:['📊','สรุป'], funnelres:['📈','ผล Funnel'], csview:['🎧','CS View'], adstable:['🧾','แผนงาน Ads'], channels:['📡','ช่องทาง'], content:['🏷','ประเภทคอนเทนต์'], procedure:['💉','หัตถการ'], format:['🎬','รูปแบบงาน'], size:['📐','Size งาน'], branch:['🏢','สาขา'], status:['⚑','สถานะ'], team:['👥','ทีมงาน'], perms:['🔑','สิทธิ์ตามตำแหน่ง'], history:['🕘','ประวัติ'], kol:['🤝','KOL / KOC'], doctor:['🩺','Doctor Name'], price:['💰','Price'], adPostType:['📌','Post Type'], adFunnel:['🔻','Funnel'], adCampaign:['📣','Campaign'], adAudience:['🎯','Type of Audience'], adObjective:['🏁','Objective'], adGender:['⚧','Gender'], adStatus:['🚦','สถานะ ADS'] };
+    const navMeta={ mytasks:['✅','สรุปงาน'], plan:['📋','แผนงาน'], adsplan:['📣','แผนงาน ADS'], table:['🗓','ปฏิทิน'], report:['📊','สรุป'], funnelres:['📈','ผล Funnel'], csview:['🎧','CS View'], adstable:['🧾','แผนงาน Ads'], channels:['📡','ช่องทาง'], content:['🏷','ประเภทคอนเทนต์'], procedure:['💉','หัตถการ'], format:['🎬','รูปแบบงาน'], size:['📐','Size งาน'], branch:['🏢','สาขา'], status:['⚑','สถานะ'], team:['👥','ทีมงาน'], perms:['🔑','สิทธิ์ตามตำแหน่ง'], history:['🕘','ประวัติ'], kol:['🤝','KOL / KOC'], doctor:['🩺','Doctor Name'], price:['💰','Price'], adPostType:['📌','Post Type'], adFunnel:['🔻','Funnel'], adCampaign:['📣','Campaign'], adAudience:['🎯','Type of Audience'], adObjective:['🏁','Objective'], adGender:['⚧','Gender'], adStatus:['🚦','สถานะ ADS'] };
     const navBadge={ plan:S.tasks.length, table:null, report:null, csview:null, adstable:null, team:S.people.length, channels:S.channels.length, content:S.contentTypes.length, procedure:S.procedures.length, format:S.formats.length, size:S.sizes.length, branch:S.branches.length, status:S.statuses.length, history:S.log.length, kol:S.kols.length, doctor:S.doctors.length, price:S.prices.length, adPostType:S.adPostTypes.length, adFunnel:S.adFunnels.length, adCampaign:S.adCampaigns.length, adAudience:S.adAudiences.length, adObjective:S.adObjectives.length, adGender:S.adGenders.length, adStatus:S.adStatuses.length };
     const mkNav=k=>({ label:navMeta[k][1], icon:navMeta[k][0], badge:navBadge[k]||null,
       style:'display:flex;align-items:center;gap:11px;width:100%;font-size:13px;font-weight:600;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;'+(S.view===k?'background:#4F46E5;color:#fff;':'background:transparent;color:#94A3B8;'),
       onClick:()=>this.setView(k) });
     const navOpen=S.navOpen||{};
     const navSections=[
-      { title:null, keys:['plan','table','report','funnelres','csview','adstable'] },
+      { title:null, keys:['mytasks','plan','table','report','funnelres','csview','adstable'] },
       { title:'DATA', keys:['channels','content','procedure','format','size','branch','status','kol','doctor','price'] },
       { title:'ADS', keys:['adStatus','adPostType','adFunnel','adCampaign','adAudience','adObjective','adGender'] },
       { title:'SETTING', keys:['team','perms','history'] }
@@ -2820,7 +2902,7 @@ class Component extends DCLogic {
         headStyle:'display:flex;align-items:center;width:100%;font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.08em;padding:14px 12px 5px;background:transparent;border:none;cursor:pointer;'+(hasCurrent&&!open?'color:#818CF8;':'') };
     }).filter(sec=>sec.items.length);
     const curArea=this.navArea(S.view); const viewAllowed=curArea==null||can(curArea,'view');
-    const titles={ plan:['แผนงาน Media Plan','ตารางลงงานแต่ละช่องทาง'], adsplan:['แผนงาน ADS','เฉพาะงานที่มี Platform Ads · วางตามวันเปิด/ปิดแอด · คลิกงานเพื่อดู Brief Ads'], table:['ปฏิทินคอนเทนต์','ปฏิทินคอนเทนต์ · แยกสีตามช่องทาง · คลิกวันเพื่อเพิ่มงาน'], report:['สรุปภาพรวม','สรุปตามช่วงเวลาและผู้รับผิดชอบที่เลือก'], funnelres:['ผลโพสต์ตาม Funnel','กรอกผล Awareness → Interest · แยก ADS / Organic'], csview:['CS View','ดูงานทั้งหมดแบบอ่านอย่างเดียว · เลือกช่วงเวลา/มุมมอง · คลิกงานเพื่อดูรายละเอียด'], adstable:['แผนงาน Ads','ตารางบรีฟแอด · 1 แถว/1 Platform · กรอง/ค้นหา · คลิกชื่องานเพื่อเปิดฟอร์ม'], team:['ทีมงาน','จัดการพนักงาน'], perms:['สิทธิ์ตามตำแหน่ง','กำหนดสิทธิ์เข้าถึง/แก้ไข/ลบ แต่ละหน้าตามตำแหน่ง'], channels:['ช่องทาง','จัดการช่องทางที่ลงงาน'], content:['ประเภทคอนเทนต์','เพิ่ม/ลด ประเภทคอนเทนต์ได้เอง · แยก Online/Offline'], procedure:['หัตถการ','เพิ่ม/ลด รายการหัตถการได้เอง · แยก Online/Offline'], format:['รูปแบบงาน','เพิ่ม/ลด รูปแบบงานได้เอง · แยก Online/Offline'], size:['Size งาน','เพิ่ม/ลด ขนาดงานได้เอง · แยก Online/Offline'], branch:['สาขา','สาขาที่ส่งมอบงาน Offline'], status:['สถานะงาน','ตั้งสี/ชื่อสถานะได้อิสระ'], history:['ประวัติการแก้ไข','ใครเพิ่ม/แก้ไข/ลบ อะไร (แก้จาก...เป็น...)'], kol:['KOL / KOC','รายชื่อ KOL/KOC · ตั้งวันเริ่มใช้–วันหมดอายุได้'], doctor:['Doctor Name','รายชื่อแพทย์ · ตั้งวันเริ่มใช้–วันหมดอายุได้'], price:['Price','รายการราคา/แพ็กเกจ · ตั้งวันเริ่มใช้–วันหมดอายุได้'], adPostType:['Post Type','ประเภทโพสต์โฆษณา (เช่น ExT, Dark)'], adFunnel:['Funnel','ระดับ Funnel (เช่น Cold, Warm)'], adCampaign:['Campaign','ประเภทแคมเปญ (เช่น AO, Event)'], adAudience:['Type of Audience','ประเภทกลุ่มเป้าหมายโฆษณา'], adObjective:['Objective','วัตถุประสงค์โฆษณา'], adStatus:['สถานะ ADS','สถานะการยิงโฆษณา (เช่น ยังไม่ได้ยิง / ยิง ADS แล้ว)'], adGender:['Gender','เพศของกลุ่มเป้าหมาย · เลือกในฟอร์ม Brief Ads (ไม่บังคับ)'] };
+    const titles={ mytasks:['สรุปงาน','งานของฉันที่ยังไม่เสร็จ · เรียงตามวันที่ลงงาน'], plan:['แผนงาน Media Plan','ตารางลงงานแต่ละช่องทาง'], adsplan:['แผนงาน ADS','เฉพาะงานที่มี Platform Ads · วางตามวันเปิด/ปิดแอด · คลิกงานเพื่อดู Brief Ads'], table:['ปฏิทินคอนเทนต์','ปฏิทินคอนเทนต์ · แยกสีตามช่องทาง · คลิกวันเพื่อเพิ่มงาน'], report:['สรุปภาพรวม','สรุปตามช่วงเวลาและผู้รับผิดชอบที่เลือก'], funnelres:['ผลโพสต์ตาม Funnel','กรอกผล Awareness → Interest · แยก ADS / Organic'], csview:['CS View','ดูงานทั้งหมดแบบอ่านอย่างเดียว · เลือกช่วงเวลา/มุมมอง · คลิกงานเพื่อดูรายละเอียด'], adstable:['แผนงาน Ads','ตารางบรีฟแอด · 1 แถว/1 Platform · กรอง/ค้นหา · คลิกชื่องานเพื่อเปิดฟอร์ม'], team:['ทีมงาน','จัดการพนักงาน'], perms:['สิทธิ์ตามตำแหน่ง','กำหนดสิทธิ์เข้าถึง/แก้ไข/ลบ แต่ละหน้าตามตำแหน่ง'], channels:['ช่องทาง','จัดการช่องทางที่ลงงาน'], content:['ประเภทคอนเทนต์','เพิ่ม/ลด ประเภทคอนเทนต์ได้เอง · แยก Online/Offline'], procedure:['หัตถการ','เพิ่ม/ลด รายการหัตถการได้เอง · แยก Online/Offline'], format:['รูปแบบงาน','เพิ่ม/ลด รูปแบบงานได้เอง · แยก Online/Offline'], size:['Size งาน','เพิ่ม/ลด ขนาดงานได้เอง · แยก Online/Offline'], branch:['สาขา','สาขาที่ส่งมอบงาน Offline'], status:['สถานะงาน','ตั้งสี/ชื่อสถานะได้อิสระ'], history:['ประวัติการแก้ไข','ใครเพิ่ม/แก้ไข/ลบ อะไร (แก้จาก...เป็น...)'], kol:['KOL / KOC','รายชื่อ KOL/KOC · ตั้งวันเริ่มใช้–วันหมดอายุได้'], doctor:['Doctor Name','รายชื่อแพทย์ · ตั้งวันเริ่มใช้–วันหมดอายุได้'], price:['Price','รายการราคา/แพ็กเกจ · ตั้งวันเริ่มใช้–วันหมดอายุได้'], adPostType:['Post Type','ประเภทโพสต์โฆษณา (เช่น ExT, Dark)'], adFunnel:['Funnel','ระดับ Funnel (เช่น Cold, Warm)'], adCampaign:['Campaign','ประเภทแคมเปญ (เช่น AO, Event)'], adAudience:['Type of Audience','ประเภทกลุ่มเป้าหมายโฆษณา'], adObjective:['Objective','วัตถุประสงค์โฆษณา'], adStatus:['สถานะ ADS','สถานะการยิงโฆษณา (เช่น ยังไม่ได้ยิง / ยิง ADS แล้ว)'], adGender:['Gender','เพศของกลุ่มเป้าหมาย · เลือกในฟอร์ม Brief Ads (ไม่บังคับ)'] };
 
     const m=S.modal, f=S.form||{};
     const _tdPerm = (S.perms&&S.perms[actorPos]&&S.perms[actorPos].taskdate)||null;
@@ -2954,6 +3036,8 @@ class Component extends DCLogic {
       onFCreative:e=>this.setF('creative',e.target.value), onFGraphic:e=>this.setF('graphic',e.target.value), onFJob:e=>this.setJobType(e.target.value), onFColorInput:e=>this.setF('color',e.target.value),
       ...this._csView(),
       ...this._adsTable(),
+      ...this._myTasks(),
+      isMytasks: viewAllowed&&S.view==='mytasks',
       isAdsTable: viewAllowed&&S.view==='adstable',
       isCsview: viewAllowed&&S.view==='csview',
       calWeekHeads, calCells, permRows, permAreas, permTree, personPick, jobTypeOpts, jobChips, canPosEdit, canPosDel,
