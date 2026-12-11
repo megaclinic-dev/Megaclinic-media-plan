@@ -202,7 +202,7 @@
             <div style="border-radius:13px; padding:14px 16px; border:1px solid #FED7AA; background:#FFF7ED;"><div style="font-size:27px; font-weight:800; line-height:1; color:#D97706;">{{ mtSoon }}</div><div style="font-size:12px; color:#64748B; margin-top:5px; font-weight:600;">🟠 ต้องส่งใน 3 วัน</div></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:9px;">
-            <sc-if value="{{ mtEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:30px; text-align:center; color:#94A3B8; font-size:13px; background:#fff; border:1px solid #E2E8F0; border-radius:14px;">ไม่มีงานในเงื่อนไขนี้ 🎉</div></sc-if>
+            <sc-if value="{{ mtEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:30px; text-align:center; color:#94A3B8; font-size:13px; background:#fff; border:1px solid #E2E8F0; border-radius:14px;">ไม่มีงานค้าง 🎉</div></sc-if>
             <sc-for list="{{ mtRows }}" as="r" hint-placeholder-count="6">
               <button onClick="{{ r.onOpen }}" style="display:flex; align-items:center; gap:13px; padding:11px 13px; border:1px solid #E2E8F0; border-radius:13px; background:#fff; cursor:pointer; text-align:left; width:100%; font-family:inherit; {{ r.rowStyle }}">
                 <div style="width:64px; flex-shrink:0; text-align:center;"><div style="font-size:16px; font-weight:800; line-height:1.1;">{{ r.dnum }}</div><div style="font-size:10.5px; color:#64748B;">{{ r.mlabel }}</div><span style="display:inline-block; margin-top:4px; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:99px; {{ r.dchipStyle }}">{{ r.dchip }}</span></div>
@@ -1645,7 +1645,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24an';
+    this.APP_VERSION='2026-08-24ao';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
