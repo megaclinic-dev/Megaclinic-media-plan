@@ -188,7 +188,7 @@
       <sc-if value="{{ isMytasks }}" hint-placeholder-val="{{ false }}">
         <div style="max-width:900px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-            <div style="font-size:12.5px; color:#64748B; line-height:1.55; max-width:520px;">แสดงเฉพาะงาน<b style="color:#0F172A;">ของคุณที่ยังไม่เสร็จ</b> · เกณฑ์ {{ mtCrit }} · เรียงตามวันที่ลงงาน (เลยกำหนด/ใกล้สุดก่อน) · กดงานเพื่อเปิดฟอร์ม</div>
+            <div style="font-size:12.5px; color:#64748B; line-height:1.55; max-width:500px;"><span style="display:inline-block; font-size:12px; font-weight:700; color:#4F46E5; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:8px; padding:3px 10px; margin-bottom:6px;">📅 วันนี้ {{ mtToday }}</span><br>แสดงเฉพาะงาน<b style="color:#0F172A;">ของคุณที่ยังไม่เสร็จ</b> · เกณฑ์ {{ mtCrit }} · เรียงตามวันที่ลงงาน · งานที่เลยกำหนด<b style="color:#0F172A;">ไม่เกิน 7 วัน</b> (เก่ากว่านั้นติ๊ก "ดูงานเก่า") · กดงานเพื่อเปิดฟอร์ม</div>
             <div style="display:flex; align-items:center; gap:9px; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:11px; padding:7px 12px;"><span style="width:30px; height:30px; border-radius:9px; background:{{ mtColor }}; color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;">{{ mtInit }}</span><div><div style="font-size:13px; font-weight:700; line-height:1.2;">{{ mtName }}</div><div style="font-size:11px; color:#64748B;">{{ mtPos }}</div></div></div>
           </div>
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
@@ -211,7 +211,7 @@
               </button>
             </sc-for>
           </div>
-          <div style="font-size:11px; color:#94A3B8; margin-top:14px; line-height:1.6;">※ นับเฉพาะงานที่คุณเป็น Creative หรือ Graphic · {{ mtCrit }} · ติ๊ก "รวมงานที่เสร็จแล้ว" เพื่อดูงานเก่า</div>
+          <div style="font-size:11px; color:#94A3B8; margin-top:14px; line-height:1.6;">※ นับเฉพาะงานที่คุณเป็น Creative หรือ Graphic · {{ mtCrit }} · งานที่ยังไม่เสร็จแสดงย้อนหลังไม่เกิน 7 วัน · ติ๊ก "รวมงานเก่า/ที่เสร็จแล้ว" เพื่อดูทั้งหมด</div>
         </div>
       </sc-if>
 
@@ -1645,7 +1645,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24am';
+    this.APP_VERSION='2026-08-24an';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2122,14 +2122,17 @@ class Component extends DCLogic {
     const chSel=S.mtChan||'all'; const showOld=!!S.mtOld;
     out.mtChan=chSel; out.mtOld=showOld;
     out.onMtChan=e=>this.setState({ mtChan:e.target.value }); out.onMtOldToggle=()=>this.setState(s=>({ mtOld:!s.mtOld }));
-    out.mtOldLabel=(showOld?'☑':'☐')+' รวมงานที่เสร็จแล้ว (ดูงานเก่า)'; out.mtOldStyle='display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:10px; cursor:pointer; font-family:inherit; border:1px solid '+(showOld?'#C7D2FE; background:#EEF2FF; color:#4F46E5;':'#E2E8F0; background:#fff; color:#475569;');
+    out.mtOldLabel=(showOld?'☑':'☐')+' รวมงานเก่า/ที่เสร็จแล้ว'; out.mtOldStyle='display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:10px; cursor:pointer; font-family:inherit; border:1px solid '+(showOld?'#C7D2FE; background:#EEF2FF; color:#4F46E5;':'#E2E8F0; background:#fff; color:#475569;');
     const today=S.today||this.iso(new Date());
     const diffD=d=>{ if(!d) return 9999; return Math.round((this.parse(d)-this.parse(today))/86400000); };
+    const _tD=this.parse(today); out.mtToday=_tD?(_tD.getDate()+' '+_thM[_tD.getMonth()]+' '+_tD.getFullYear()):'—';
     const inChan=t=> chSel==='all'||t.ch===chSel;
-    const unf=mine.filter(t=> inChan(t) && !isDone(t));
+    const stale=t=> !!(t.date && diffD(t.date) < -7); // เลยกำหนดเกิน 7 วัน → ซ่อนไว้ default
+    const hideDefault=t=> isDone(t) || stale(t);
+    const unf=mine.filter(t=> inChan(t) && !hideDefault(t));
     let od=0, soon=0; unf.forEach(t=>{ const df=diffD(t.date); if(df<0) od++; else if(df<=3) soon++; });
     out.mtAll=unf.length; out.mtOd=od; out.mtSoon=soon;
-    let list=mine.filter(t=> inChan(t) && (showOld || !isDone(t)));
+    let list=mine.filter(t=> inChan(t) && (showOld || !hideDefault(t)));
     list.sort((a,b)=> (a.date||'')<(b.date||'')?-1:((a.date||'')>(b.date||'')?1:0));
     out.mtRows=list.map(t=>{ const c=chMap[t.ch]||{}; const done=isDone(t); const df=diffD(t.date);
       let dchip, dcls, cat;
