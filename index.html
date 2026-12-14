@@ -1149,7 +1149,7 @@
             </sc-for>
           </div>
           <div style="background:#fff; border:1px solid #E2E8F0; border-radius:16px; overflow-x:auto;">
-            <table style="border-collapse:collapse; width:100%; min-width:900px;">
+            <table style="border-collapse:collapse; width:100%; min-width:1040px;">
               <thead>
                 <tr>
                   <th style="padding:11px 12px; text-align:left; font-size:11px; font-weight:800; color:#94A3B8; border-bottom:1px solid #EEF2F6;">รูป</th>
@@ -1163,6 +1163,7 @@
                   <th style="padding:11px 8px; text-align:center; font-size:11px; font-weight:800; color:#2563EB; border-bottom:1px solid #EEF2F6;">Awareness</th>
                   <th style="padding:11px 8px; text-align:center; font-size:11px; font-weight:800; color:#0EA5B7; border-bottom:1px solid #EEF2F6;">Interest</th>
                   <th style="padding:11px 8px; text-align:center; font-size:11px; font-weight:800; color:#B45309; border-bottom:1px solid #EEF2F6;">ทีมกรอกเอง</th>
+                  <th style="padding:11px 12px; text-align:left; font-size:11px; font-weight:800; color:#7C3AED; border-bottom:1px solid #EEF2F6;">พัฒนาให้ดีขึ้น</th>
                   <th style="padding:11px 12px; text-align:left; font-size:11px; font-weight:800; color:#94A3B8; border-bottom:1px solid #EEF2F6;">กรอกเมื่อ</th>
                 </tr>
               </thead>
@@ -1185,6 +1186,7 @@
                     <td style="padding:6px; border-bottom:1px solid #F1F5F9; text-align:center;"><sc-if value="{{ fnCanEdit }}" hint-placeholder-val="{{ true }}"><input inputmode="numeric" value="{{ r.aw }}" onInput="{{ r.onAw }}" placeholder="–" style="width:80px; font-size:13px; font-weight:700; text-align:center; padding:7px 6px; border:1px solid #2563EB; border-radius:8px; background:#F6F8FB; color:#0F172A;"></sc-if><sc-if value="{{ fnReadonly }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px; font-weight:700;">{{ r.aw }}</span></sc-if></td>
                     <td style="padding:6px; border-bottom:1px solid #F1F5F9;"><div style="display:flex; align-items:center; justify-content:center; gap:7px;"><span class="fnmetric" style="font-size:9px; font-weight:800; color:#0EA5B7; white-space:nowrap;">{{ r.imetric }}</span><sc-if value="{{ fnCanEdit }}" hint-placeholder-val="{{ true }}"><input inputmode="numeric" value="{{ r.in }}" onInput="{{ r.onIn }}" placeholder="–" style="width:80px; font-size:13px; font-weight:700; text-align:center; padding:7px 6px; border:1px solid #0EA5B7; border-radius:8px; background:#F6F8FB; color:#0F172A;"></sc-if><sc-if value="{{ fnReadonly }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px; font-weight:700;">{{ r.in }}</span></sc-if></div></td>
                     <td style="padding:6px 10px; border-bottom:1px solid #F1F5F9; text-align:center;"><button onClick="{{ r.onManual }}" title="ติ๊กถ้าทีมกรอกข้อมูลเอง" style="border:none; background:transparent; cursor:pointer; display:inline-flex; flex-direction:column; align-items:center; gap:2px; line-height:1;"><sc-if value="{{ r.manual }}" hint-placeholder-val="{{ false }}"><span style="font-size:28px;">⚠️</span><span style="font-size:10px; font-weight:800; color:#B45309;">ทีมกรอกเอง</span></sc-if><sc-if value="{{ r.notManual }}" hint-placeholder-val="{{ true }}"><span style="font-size:22px; color:#CBD5E1;">☐</span><span style="font-size:10px; color:#94A3B8;">ทีมกรอกเอง</span></sc-if></button></td>
+                    <td style="padding:6px 10px; border-bottom:1px solid #F1F5F9;"><sc-if value="{{ fnCanEdit }}" hint-placeholder-val="{{ true }}"><textarea value="{{ r.improve }}" onInput="{{ r.onImprove }}" rows="2" placeholder="พิมพ์แนวทางพัฒนา..." style="width:180px; min-width:150px; font-size:13px; padding:7px 9px; border:1px solid #DDD6FE; border-radius:8px; background:#FAF8FF; color:#0F172A; resize:vertical; line-height:1.5; font-family:inherit;"></textarea></sc-if><sc-if value="{{ fnReadonly }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; color:#334155; white-space:pre-wrap;">{{ r.improve }}</span></sc-if></td>
                     <td style="padding:8px 12px; border-bottom:1px solid #F1F5F9; font-size:12px; color:#334155; white-space:nowrap;">{{ r.enteredTH }}</td>
                   </tr>
                 </sc-for>
@@ -1192,6 +1194,7 @@
                   <td colspan="8" style="padding:12px; font-weight:800; background:#F6F8FB; border-top:2px solid #E2E8F0; font-size:13px;">รวม ({{ fnCount }} โพสต์)</td>
                   <td style="padding:12px; text-align:center; font-weight:800; background:#F6F8FB; border-top:2px solid #E2E8F0; color:#2563EB;">{{ fnTotals.aw }}</td>
                   <td style="padding:12px; text-align:center; font-weight:800; background:#F6F8FB; border-top:2px solid #E2E8F0; color:#0EA5B7;">{{ fnTotals.in }}</td>
+                  <td style="background:#F6F8FB; border-top:2px solid #E2E8F0;"></td>
                   <td style="background:#F6F8FB; border-top:2px solid #E2E8F0;"></td>
                   <td style="background:#F6F8FB; border-top:2px solid #E2E8F0;"></td>
                 </tr>
@@ -1632,7 +1635,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24ap';
+    this.APP_VERSION='2026-08-24aq';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1950,7 +1953,10 @@ class Component extends DCLogic {
   blankBrief(){ return { platforms:[], kols:[], doctors:[], prices:[], postType:'', funnel:'', campaign:'', adStatus:'', adStart:'', adEnd:'', audience:'', objective:'', note:'', remark:'', adName:'', age:'', gender:'', codeInflu:'', greeting:'', question:'', question2:'', question3:'', question4:'', question5:'', followup:'', headline:'', commentAds:'', audienceDetail:'', audienceName:'' }; }
   _adPlatKind(name){ name=(name||'').toLowerCase(); if(name.indexOf('line')>=0) return 'line'; if(/facebook|fb|instagram|tiktok|tik tok/.test(name)||/\big\b/.test(name)) return 'chat'; return 'other'; }
   _briefPlatFlags(brf){ const S=this.state; const ids=(brf&&brf.platforms)||[]; let hasChat=false,hasLine=false; (S.channels||[]).forEach(c=>{ if(ids.indexOf(c.id)<0) return; const k=this._adPlatKind(c.name); if(k==='chat') hasChat=true; else if(k==='line') hasLine=true; }); return { hasChat, hasLine }; }
-  blankFunnel(){ return { aw:'', in:'', co:'', cf:'', awAds:'', inAds:'', at:'' }; }
+  blankFunnel(){ return { aw:'', in:'', co:'', cf:'', awAds:'', inAds:'', improve:'', at:'' }; }
+  setFunnelText(id, key, raw){ const S=this.state; const v=(raw==null)?'':String(raw);
+    const tasks=S.tasks.map(t=>{ if(t.id!==id) return t; const fn=Object.assign({}, t.funres||{}); fn[key]=v; const any=['aw','in','co','cf','awAds','inAds','improve'].some(k=>fn[k]!==''&&fn[k]!=null); fn.at=any?(S.today||this.iso(new Date())):''; return Object.assign({}, t, { funres:fn }); });
+    this.setState({ tasks }); clearTimeout(this._fnT); this._fnT=setTimeout(()=>this.persist(), 700); }
   interestMetric(name){ name=(name||'').toLowerCase(); if(name.indexOf('line')>=0) return 'คลิก'; if(/facebook|fb|wechat/.test(name)) return 'แชร์'; if(/instagram|tiktok|tik tok/.test(name)||/\big\b/.test(name)) return 'เซฟ+แชร์'; return 'เซฟ'; }
   setFunnel(id, key, raw){ const S=this.state; const v=(raw===''||raw==null)?'':(isNaN(+raw)?'':+raw);
     const tasks=S.tasks.map(t=>{ if(t.id!==id) return t; const fn=Object.assign({}, t.funres||{}); fn[key]=v; const any=['aw','in','co','cf','awAds','inAds'].some(k=>fn[k]!==''&&fn[k]!=null); fn.at=any?(S.today||this.iso(new Date())):''; return Object.assign({}, t, { funres:fn }); });
@@ -2766,10 +2772,10 @@ class Component extends DCLogic {
         hasMedia:!!md, noMedia:!md, img:md?md.src:'', isImg:!!(md&&!md.isVid), isVid:!!(md&&md.isVid),
         imgTag:real?'รูปจริง':(md?'ดราฟ':'ยังไม่มีรูป'), imgTagColor:real?'#059669':(md?'#C2410C':'#94A3B8'),
         imetric:this.interestMetric(c.name),
-        aw:vv('aw'), in:vv('in'),
+        aw:vv('aw'), in:vv('in'), improve:(fr.improve||''),
         enteredTH:fr.at?('🗓️ '+fmtTH(fr.at)):'—',
         manual:!!fr.manual, notManual:!fr.manual, onManual:()=>this.toggleFunnelManual(t.id),
-        onAw:e=>this.setFunnel(t.id,'aw',e.target.value), onIn:e=>this.setFunnel(t.id,'in',e.target.value) }; });
+        onAw:e=>this.setFunnel(t.id,'aw',e.target.value), onIn:e=>this.setFunnel(t.id,'in',e.target.value), onImprove:e=>this.setFunnelText(t.id,'improve',e.target.value) }; });
     const _sum=k=>fnRows.reduce((a,r)=>a+fnNum(r[k]),0);
     const _A=_sum('aw'), _I=_sum('in');
     const fnTiles=[
