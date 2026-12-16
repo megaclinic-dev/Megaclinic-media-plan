@@ -1727,7 +1727,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24ax';
+    this.APP_VERSION='2026-08-24ay';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2444,15 +2444,19 @@ class Component extends DCLogic {
     if(!this._loadComplete){ const w='⚠️ ข้อมูลยังโหลดไม่ครบ ระบบกำลังโหลดใหม่เพื่อกันข้อมูลหาย กรุณารอ 2–3 วินาทีแล้วกดเซฟอีกครั้ง'; if(f){ this.setState({ form:{ ...f, _err:w } }); } else { alert(w); } try{ this._retryLoad&&this._retryLoad(); }catch(e){} return; }
     const chName=id=>id==='other'?'อื่นๆ':(S.channels.find(c=>c.id===id)||{}).name;
     if (m.kind==='task'){
-      var req=[['title','ชื่องาน'],['medium','งาน Online/Offline'],['jobType','ประเภทงาน'],['ctype','ประเภทคอนเทนต์'],['ch','ช่องทาง'],['date','วันลงงาน'],['time','เวลาลงงาน'],['creative','Creative'],['graphic','Graphic'],['status','สถานะ']];
+      const _apos=((S.people.find(p=>p.id===S.actor)||{}).position)||''; const _relax=(_apos==='PM'||_apos==='Strategy');
+      var req = _relax
+        ? [['title','ชื่องาน'],['medium','งาน Online/Offline'],['jobType','ประเภทงาน'],['ctype','ประเภทคอนเทนต์'],['ch','ช่องทาง'],['date','วันลงงาน'],['creative','Creative'],['format','รูปแบบงาน']]
+        : [['title','ชื่องาน'],['medium','งาน Online/Offline'],['jobType','ประเภทงาน'],['ctype','ประเภทคอนเทนต์'],['ch','ช่องทาง'],['date','วันลงงาน'],['time','เวลาลงงาน'],['creative','Creative'],['graphic','Graphic'],['status','สถานะ'],['format','รูปแบบงาน']];
       var miss=req.filter(function(x){ var v=f[x[0]]; return !v || (typeof v==='string' && !v.trim()); }).map(function(x){ return x[1]; });
-      if(!this.procIds(f).length) miss.push('หัตถการ');
+      if(!_relax && !this.procIds(f).length) miss.push('หัตถการ');
       if(miss.length){ this.setState({ form:{ ...f, _err:'กรุณากรอกให้ครบ: '+miss.join(', ') } }); return; }
-      const timeN=this.normTime(f.time);
-      if(!timeN){ this.setState({ form:{ ...f, _err:'เวลาลงงานต้องเป็นรูปแบบ 24 ชม. (00.00–23.59) เช่น 09.30' } }); return; }
+      let timeN;
+      if(_relax){ const _traw=String(f.time==null?'':f.time).trim(); if(!_traw){ timeN='00:00'; } else { timeN=this.normTime(f.time); if(!timeN){ this.setState({ form:{ ...f, _err:'เวลาลงงานต้องเป็นรูปแบบ 24 ชม. (00.00–23.59) เช่น 09.30 หรือเว้นว่างไว้ให้เป็น 00:00' } }); return; } } }
+      else { timeN=this.normTime(f.time); if(!timeN){ this.setState({ form:{ ...f, _err:'เวลาลงงานต้องเป็นรูปแบบ 24 ชม. (00.00–23.59) เช่น 09.30' } }); return; } }
       const brief=this.normalizeBrief(f.brief); if(!brief.adStart) brief.adStart=f.date||'';
-      const _kdMiss=[]; if(!(Array.isArray(brief.kols)&&brief.kols.length)) _kdMiss.push('KOL / KOC'); if(!(Array.isArray(brief.doctors)&&brief.doctors.length)) _kdMiss.push('Doctor Name');
-      if(_kdMiss.length){ this.setState({ form:{ ...f, _err:'กรุณาเลือก '+_kdMiss.join(' และ ')+' (ถ้าไม่มี ให้เลือก "ไม่มี" จากรายการ)' } }); return; }
+      if(!_relax){ const _kdMiss=[]; if(!(Array.isArray(brief.kols)&&brief.kols.length)) _kdMiss.push('KOL / KOC'); if(!(Array.isArray(brief.doctors)&&brief.doctors.length)) _kdMiss.push('Doctor Name');
+      if(_kdMiss.length){ this.setState({ form:{ ...f, _err:'กรุณาเลือก '+_kdMiss.join(' และ ')+' (ถ้าไม่มี ให้เลือก "ไม่มี" จากรายการ)' } }); return; } }
       const selAdStatus=S.adStatuses.find(s=>s.id===brief.adStatus)||{};
       const adsReq=!!brief.adStatus && !this.isNoAds(selAdStatus);
       if(adsReq){ const adReq=[]; const has=a=>Array.isArray(a)&&a.length>0;
@@ -2790,7 +2794,8 @@ class Component extends DCLogic {
     const mediumChips=[{ id:'all', label:'Online + Offline' }, ...this.mediums].map(x=>({ label:x.label, style:chipBtn(S.fMedium===x.id), onClick:()=>this.setState(s=>{ const fMedium=s.fMedium===x.id?'all':x.id; let fJob=s.fJob; if(fMedium==='offline' && fJob!=='all' && fJob!=='central') fJob='all'; return { fMedium, fJob, fChans:[] }; }) }));
     const jobTypesForFilter=(S.fMedium==='offline')?this.jobTypes.filter(j=>j.id==='central'):this.jobTypes;
     const jobChips=[{ id:'all', label:'ทุกประเภทงาน' }, ...jobTypesForFilter].map(j=>({ label:j.label, style:chipBtn(S.fJob===j.id), onClick:()=> j.id==='all'?this.setState({fJob:'all'}):this.setJob(j.id) }));
-    const peopleOpts=[{ value:'all', label:'ทุกคน' }, ...S.people.map(p=>({ value:p.id, label:p.name }))];
+    const _hasWork=new Set(); (S.tasks||[]).forEach(t=>{ if(t&&t.creative) _hasWork.add(t.creative); if(t&&t.graphic) _hasWork.add(t.graphic); });
+    const peopleOpts=[{ value:'all', label:'ทุกคน' }, ...S.people.filter(p=>!p.left||_hasWork.has(p.id)).map(p=>({ value:p.id, label:p.name+(p.left?' (ลาออก)':'') }))];
     const channelSelOpts=[{ value:'all', label:'ทุกช่องทาง' }, ...S.channels.map(c=>({ value:c.id, label:c.name }))];
 
     const tabb=active=>'font-size:13px;font-weight:600;padding:7px 15px;border-radius:8px;border:none;cursor:pointer;'+(active?'background:#fff;color:#0F172A;box-shadow:0 1px 2px rgba(15,23,42,.12);':'background:transparent;color:#64748B;');
@@ -3043,7 +3048,8 @@ class Component extends DCLogic {
     const wantJc=f.jobType||'online';
     const medChannels=S.channels.filter(c=>(c.kind||'online')===chKind && (c.jobcat||'online')===wantJc);
     const channelOpts=medChannels.length?medChannels.map(c=>({ value:c.id, label:c.name })):[{ value:'', label:'— ยังไม่มีช่องทาง ('+(chKind==='offline'?'Offline':'Online')+' · '+(jcLabel[wantJc]||wantJc)+') · เพิ่มที่เมนูช่องทาง —' }];
-    const personPick=[{ value:'', label:'— ไม่ระบุ —' }, ...S.people.filter(p=>!p.left).map(p=>({ value:p.id, label:p.name+' · '+p.position })), ...S.people.filter(p=>p.left).map(p=>({ value:p.id, label:p.name+' · '+p.position+' (ลาออก)' }))];
+    const _fcur=new Set([(S.form||{}).creative,(S.form||{}).graphic].filter(Boolean));
+    const personPick=[{ value:'', label:'— ไม่ระบุ —' }, ...S.people.filter(p=>!p.left).map(p=>({ value:p.id, label:p.name+' · '+p.position })), ...S.people.filter(p=>p.left&&_fcur.has(p.id)).map(p=>({ value:p.id, label:p.name+' · '+p.position+' (ลาออก)' }))];
     const formatOpts=[{ value:'', label:'— ไม่ระบุ —' }, ...scoped2(S.formats,f.format).map(x=>({ value:x.id, label:x.name }))];
     const sizeOpts=[{ value:'', label:'— ไม่ระบุ —' }, ...scoped2(S.sizes,f.size).map(x=>({ value:x.id, label:x.name }))];
     const jobTypeOpts=(fMed==='offline')?[{ value:'central', label:'งานกลาง' }]:this.jobTypes.map(j=>({ value:j.id, label:j.label }));
