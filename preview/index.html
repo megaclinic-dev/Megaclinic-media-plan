@@ -1424,7 +1424,7 @@
           <sc-if value="{{ tabDetail }}" hint-placeholder-val="{{ true }}">
           <div style="padding:20px 22px; display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
             <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">ชื่องาน <span style="color:#EF4444;">*</span></span><input value="{{ form.title }}" onChange="{{ onFTitle }}" placeholder="เช่น โปรโมชั่นกลางเดือน" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
-            <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">รายละเอียดงาน</span><textarea value="{{ form.details }}" onChange="{{ onFDetails }}" rows="5" placeholder="รายละเอียดงาน / โน้ต / สิ่งที่ต้องระวัง..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></label>
+            <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">รายละเอียด</span><textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="5" placeholder="" style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></label>
             <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">งาน Online / Offline <span style="color:#EF4444;">*</span></span>
               <div style="display:flex; gap:8px;"><sc-for list="{{ mediumPick }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.onClick }}" style="{{ x.style }}">{{ x.label }}</button></sc-for></div>
               <div style="font-size:11px; color:#94A3B8; margin-top:6px;">รูปแบบงาน / Size / ประเภท / หัตถการ จะแสดงเฉพาะรายการของงานประเภทที่เลือก</div></div>
@@ -1524,9 +1524,9 @@
                   </div>
                 </sc-for>
               </div>
-              <div style="border:1.5px solid #FBCFE8; background:#FDF2F8; border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:8px;">
-                <div style="display:flex; align-items:center; gap:8px;"><span style="font-size:12.5px; font-weight:700; color:#DB2777;">💬 คอมเมนต์</span><sc-if value="{{ cmtNew }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px; font-weight:800; color:#fff; background:#DB2777; padding:3px 9px; border-radius:99px;">● มีคอมเมนต์ใหม่</span></sc-if></div>
-                <textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="3" placeholder="คอมเมนต์/ฟีดแบ็กเกี่ยวกับรูป Draft..." style="width:100%; font-size:14px; padding:12px; border:1px solid #FBCFE8; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A; background:#fff;"></textarea></div>
+              <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
+              <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">รายละเอียดอื่นๆ</span>
+                <textarea value="{{ form.details }}" onChange="{{ onFDetails }}" rows="4" placeholder="โน้ต / รายละเอียดเพิ่มเติม / สิ่งที่ต้องระวัง..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
             </div>
           </sc-if>
           <sc-if value="{{ tabStatus }}" hint-placeholder-val="{{ false }}">
@@ -1725,7 +1725,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bc';
+    this.APP_VERSION='2026-08-24bd';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2429,7 +2429,7 @@ class Component extends DCLogic {
     cmp('รูปแบบ',fmn(o.format),fmn(n.format)); cmp('Size',szn(o.size),szn(n.size)); cmp('สถานะ',sn(o.status),sn(n.status));
     const psn=v=>((v||'notset')==='done')?'ตั้ง/ลงแล้ว':'ยังไม่ได้ตั้ง/ลง'; cmp('สถานะการลงโพส',psn(o.postStatus),psn(n.postStatus));
     const txt=(label,a,b)=>{ if((a||'')!==(b||'')) out.push({ f:label, from:(a||'—'), to:(b||'—'), long:true }); };
-    txt('ชื่อ Link Draft',o.imgDesc,n.imgDesc); txt('คอมเมนต์',o.imgComment,n.imgComment); txt('แคปชั่น',o.caption,n.caption); txt('รายละเอียดงาน',o.details,n.details); txt('Link ที่เก็บงาน',o.link,n.link); txt('Link ลงงาน',o.postLink,n.postLink); txt('ก้อนเด้ง',o.lineBounce,n.lineBounce);
+    txt('ชื่อ Link Draft',o.imgDesc,n.imgDesc); txt('รายละเอียด',o.imgComment,n.imgComment); txt('แคปชั่น',o.caption,n.caption); txt('รายละเอียดอื่นๆ',o.details,n.details); txt('Link ที่เก็บงาน',o.link,n.link); txt('Link ลงงาน',o.postLink,n.postLink); txt('ก้อนเด้ง',o.lineBounce,n.lineBounce);
     const ob=o.brief||{}, nb=n.brief||{}; const gnn=id=>id?((S.adGenders||[]).find(x=>x.id===id)||{}).name||id:'—'; txt('Ad Name',ob.adName,nb.adName); txt('Age',ob.age,nb.age); cmp('Gender',gnn(ob.gender),gnn(nb.gender)); txt('Greeting Message',ob.greeting,nb.greeting); txt('Question',ob.question,nb.question); txt('Question 2',ob.question2,nb.question2); txt('Question 3',ob.question3,nb.question3); txt('Question 4',ob.question4,nb.question4); txt('Question 5',ob.question5,nb.question5); txt('Follow-up message',ob.followup,nb.followup); txt('Headline',ob.headline,nb.headline); txt('Comment ADS',ob.commentAds,nb.commentAds);
     if((o.images||[]).length!==(n.images||[]).length) out.push({ f:'รูปภาพ', from:(o.images||[]).length+' ไฟล์', to:(n.images||[]).length+' ไฟล์' });
     if((o.aw||[]).length!==(n.aw||[]).length) out.push({ f:'ไฟล์ AW/VDO', from:(o.aw||[]).length+' ไฟล์', to:(n.aw||[]).length+' ไฟล์' });
@@ -2539,7 +2539,7 @@ class Component extends DCLogic {
     const nmM=(list,ids)=>(ids||[]).filter(x=>x!=='__none__').map(id=>nm(list,id)).filter(Boolean).join(', ');
     return [ nmM(S.channels,b.platforms), nmM(S.kols,b.kols), nmM(S.doctors,b.doctors), nmM(S.prices,b.prices), nm(S.adPostTypes,b.postType), nm(S.adFunnels,b.funnel), nm(S.adCampaigns,b.campaign), nm(S.adAudiences,b.audience), nm(S.adObjectives,b.objective), nm(S.adStatuses,b.adStatus), b.adStart||'', b.adEnd||'', (b.note||'').replace(/\n/g,' '), (b.remark||'').replace(/\n/g,' '), this.buildAdName(t) ]; }
   isAdsRow(t){ const b=t.brief||{}; const pf=(b.platforms||[]).some(x=>x&&x!=='__none__'); const stt=this.state.adStatuses.find(s=>s.id===b.adStatus); return pf && !this.isNoAds(stt); }
-  taskExportHead(){ return ['วันลงงาน','เวลาลงงาน','วันเริ่มทำงาน','ระยะเวลา (วัน)','Online/Offline','วันส่งมอบงาน','สาขา (จำนวนชิ้น)','ชิ้นรวม','ช่องทาง','ประเภทงาน','ประเภทคอนเทนต์','หัตถการ','ชื่องาน','รูปแบบงาน','Size งาน','งาน Resize','Creative','Graphic','สถานะ','ชื่อ Link Draft','คอมเมนต์','แคปชั่น','รายละเอียดงาน','Link ที่เก็บงาน','Link ลงงาน','ก้อนเด้ง','จำนวนรูป','จำนวนไฟล์ AW'].concat(this.briefHeaders()); }
+  taskExportHead(){ return ['วันลงงาน','เวลาลงงาน','วันเริ่มทำงาน','ระยะเวลา (วัน)','Online/Offline','วันส่งมอบงาน','สาขา (จำนวนชิ้น)','ชิ้นรวม','ช่องทาง','ประเภทงาน','ประเภทคอนเทนต์','หัตถการ','ชื่องาน','รูปแบบงาน','Size งาน','งาน Resize','Creative','Graphic','สถานะ','ชื่อ Link Draft','รายละเอียด','แคปชั่น','รายละเอียดอื่นๆ','Link ที่เก็บงาน','Link ลงงาน','ก้อนเด้ง','จำนวนรูป','จำนวนไฟล์ AW'].concat(this.briefHeaders()); }
   taskExportRow(t){ const S=this.state;
     const cn=id=>id==='other'?'อื่นๆ':((S.channels.find(c=>c.id===id)||{}).name||''); const pn=id=>(S.people.find(p=>p.id===id)||{}).name||''; const sn=k=>(S.statuses.find(s=>s.id===k)||{}).label||k; const ctn=id=>(S.contentTypes.find(c=>c.id===id)||{}).name||''; const prn=id=>(S.procedures.find(c=>c.id===id)||{}).name||''; const jn=id=>(this.jobTypes.find(j=>j.id===id)||{}).label||id; const fmn=id=>(S.formats.find(x=>x.id===id)||{}).name||''; const szn=id=>(S.sizes.find(x=>x.id===id)||{}).name||''; const mdn=id=>(this.mediums.find(x=>x.id===id)||{}).label||''; const brn=q=>{ const s=this.branchText(q,S.branches); return s==='—'?'':s; };
     const dur=(a,b)=>{ if(!a||!b) return ''; return Math.round((this.parse(b)-this.parse(a))/86400000)+1; };
@@ -3091,7 +3091,7 @@ class Component extends DCLogic {
     let _cmtNew=false; try{ const _cid=f.id, _cv=(f.imgComment||'').trim(); if(_cid&&_cv) _cmtNew=(localStorage.getItem('mp.cmtseen.'+_cid)!==_cv); }catch(e){}
     const _tabDefs=[['detail','รายละเอียดงาน','cre'],['images','Draft'+((f.images||[]).length?' ('+f.images.length+')':''),'cre'],['status','สถานะงาน'+((f.aw||[]).length?' ('+f.aw.length+')':''),'gra'],['aw','ลงโพส','cre'],['brief','Brief Ads','cre']];
     if(_adsCtx) _tabDefs.push(['adstab','📣 Ads','ads']);
-    const taskTabs=_tabDefs.map(([k,l,role])=>({ label:l, onClick:()=>this.setTab(k), style:ttab(formTab===k,role), hasNew:(k==='images'&&_cmtNew) }));
+    const taskTabs=_tabDefs.map(([k,l,role])=>({ label:l, onClick:()=>this.setTab(k), style:ttab(formTab===k,role), hasNew:false }));
     const brf=f.brief||this.blankBrief();
     const _pf=this._briefPlatFlags(brf);
     const briefDate=f.date||'';
