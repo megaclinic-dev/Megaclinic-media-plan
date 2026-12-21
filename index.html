@@ -1190,8 +1190,10 @@
             <select value="{{ fnProc }}" onChange="{{ onFnProc }}" style="font-size:13px; padding:7px 11px; border:1px solid #E2E8F0; border-radius:9px; background:#fff; max-width:180px;">
               <sc-for list="{{ fnProcOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
             </select>
-            <span style="margin-left:auto; font-size:12px; color:#94A3B8;">{{ fnCount }} โพสต์ในช่วงนี้</span>
+            <button onClick="{{ onToggleFnSum }}" style="{{ fnSumBtnStyle }}">{{ fnSumBtnLabel }}</button>
+            <span style="font-size:12px; color:#94A3B8;">{{ fnCount }} โพสต์ในช่วงนี้</span>
           </div>
+          <sc-if value="{{ fnSumShow }}" hint-placeholder-val="{{ true }}">
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px;">
             <sc-for list="{{ fnTiles }}" as="ft" hint-placeholder-count="4">
               <div style="border-radius:12px; padding:15px 18px; background:#F6F8FB; border-left:4px solid {{ ft.accent }};">
@@ -1240,6 +1242,7 @@
               </sc-for>
             </div>
           </div>
+          </sc-if>
           <div style="background:#fff; border:1px solid #E2E8F0; border-radius:16px; overflow-x:auto;">
             <table style="border-collapse:collapse; width:100%; min-width:1040px;">
               <thead>
@@ -1725,7 +1728,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24be';
+    this.APP_VERSION='2026-08-24bf';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1975,6 +1978,7 @@ class Component extends DCLogic {
   toggleFiltMin(){ const on=!this.state.filtMin; try{ document.body.classList.toggle('mp-filtmin', on); }catch(e){} this.setState({ filtMin:on }); }
   toggleStatMin(){ const on=!this.state.statMin; try{ document.body.classList.toggle('mp-statmin', on); }catch(e){} this.setState({ statMin:on }); }
   toggleWlMin(){ const on=!this.state.wlMin; try{ document.body.classList.toggle('mp-wlmin', on); }catch(e){} this.setState({ wlMin:on }); }
+  toggleFnSum(){ this.setState({ fnSumMin:!this.state.fnSumMin }); }
   toggleSumMin(){ const on=!this.state.sumMin; try{ document.body.classList.toggle('mp-summin', on); }catch(e){} this.setState({ sumMin:on }); }
   pickSum(dim,id){ this.setState({ [dim]: this.state[dim]===id?'all':id }); }
   clearSumFilters(){ this.setState({ fCtype:'all', fProc:'all', fFormat:'all' }); }
@@ -3183,6 +3187,7 @@ class Component extends DCLogic {
       noAccess:!viewAllowed,
       isPlan:viewAllowed&&S.view==='plan', isTable:viewAllowed&&S.view==='table', isReport:viewAllowed&&S.view==='report', isFunnelres:viewAllowed&&S.view==='funnelres',
       fnTiles, fnRows, fnTotals, fnWowRows, fnWowBars, fnChanOpts, fnProcOpts, fnCtypeOpts, fnCount, fnCanEdit, fnReadonly:!fnCanEdit, fnChan:S.fnChan, fnProc:S.fnProc||'all', fnCtype:S.fnCtype||'all',
+      fnSumShow:!S.fnSumMin, fnSumBtnLabel:(S.fnSumMin?'🔽 แสดงสรุป':'🔼 ซ่อนสรุป'), fnSumBtnStyle:'margin-left:auto; font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;', onToggleFnSum:()=>this.toggleFnSum(),
       onFnChan:e=>this.setState({fnChan:e.target.value}), onFnProc:e=>this.setState({fnProc:e.target.value}), onFnCtype:e=>this.setState({fnCtype:e.target.value}), isTeam:viewAllowed&&S.view==='team', isPerms:viewAllowed&&S.view==='perms', isChannels:viewAllowed&&S.view==='channels', isContent:viewAllowed&&S.view==='content', isProcedure:viewAllowed&&S.view==='procedure', isStatus:viewAllowed&&S.view==='status', isHistory:viewAllowed&&S.view==='history',
       isFormat:viewAllowed&&S.view==='format', isSize:viewAllowed&&S.view==='size',
       formatRows, sizeRows, sizeOpts, branchRows, isBranch:viewAllowed&&S.view==='branch', canBrEdit:can('branch','edit'), canBrDel:can('branch','del'), openAddBranch:()=>this.openAddTag('branch'),
