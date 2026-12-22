@@ -245,6 +245,9 @@
                 <input type="date" value="{{ rangeEnd }}" onChange="{{ onRangeEnd }}" style="font-size:13px; padding:7px 10px; border:1px solid #E2E8F0; border-radius:9px; color:#0F172A;">
               </div>
             </sc-if>
+            <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#EEF2FF,#F5F3FF); border:1px solid #E0E2FF; border-radius:12px; padding:6px 10px;"><span style="font-size:12px; font-weight:800; color:#4F46E5;">🔖 Approve</span><div style="display:inline-flex; gap:6px; flex-wrap:wrap;"><sc-for list="{{ approveChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
+            </sc-if>
           </div>
 
           <div style="margin-bottom:-2px;"><button onClick="{{ onToggleStatMin }}" style="{{ statBtnStyle }}">{{ statBtnLabel }}</button></div>
@@ -501,6 +504,9 @@
                 <span style="color:#94A3B8;">–</span>
                 <input type="date" value="{{ rangeEnd }}" onChange="{{ onRangeEnd }}" style="font-size:13px; padding:7px 10px; border:1px solid #E2E8F0; border-radius:9px;">
               </div>
+            </sc-if>
+            <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-left:auto; display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#EEF2FF,#F5F3FF); border:1px solid #E0E2FF; border-radius:12px; padding:6px 10px;"><span style="font-size:12px; font-weight:800; color:#4F46E5;">🔖 Approve</span><div style="display:inline-flex; gap:6px; flex-wrap:wrap;"><sc-for list="{{ approveChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             </sc-if>
           </div>
           <div style="margin-bottom:6px;"><button onClick="{{ onToggleStatMin }}" style="{{ statBtnStyle }}">{{ statBtnLabel }}</button></div>
@@ -1427,6 +1433,9 @@
           </div>
           <sc-if value="{{ tabDetail }}" hint-placeholder-val="{{ true }}">
           <div style="padding:20px 22px; display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
+            <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
+              <div style="{{ formApproveBarStyle }}"><span style="font-size:13.5px; font-weight:800;">{{ formApproveLabel }}</span><button onClick="{{ onToggleApprove }}" style="{{ formApproveBtnStyle }}">{{ formApproveBtnLabel }}</button></div>
+            </sc-if>
             <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">ชื่องาน <span style="color:#EF4444;">*</span></span><input value="{{ form.title }}" onChange="{{ onFTitle }}" placeholder="เช่น โปรโมชั่นกลางเดือน" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
             <div style="border:1.5px solid #FBCFE8; background:#FDF2F8; border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:8px;"><span style="font-size:12.5px; font-weight:700; color:#DB2777;">รายละเอียด</span><textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="5" placeholder="" style="width:100%; font-size:14px; padding:12px; border:1px solid #FBCFE8; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A; background:#fff;"></textarea></div>
             <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">งาน Online / Offline <span style="color:#EF4444;">*</span></span>
@@ -1729,7 +1738,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bg';
+    this.APP_VERSION='2026-08-24bh';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1764,7 +1773,7 @@ class Component extends DCLogic {
       kols: seed.kols || [], doctors: seed.doctors || [], prices: seed.prices || [],
       fMedium:'all',
       dateMode:'week', weekStart:_ws, calMonth:_today.slice(0,7), rangeStart:_ws, rangeEnd:_we, today:_today,
-      fChannel:'all', fChans:[], fPerson:'all', fStatus:'all', fAdStatus:'all', fPostStatus:'all', fJob:'all', fCtype:'all', fProc:'all', fFormat:'all', selDate:_today, adsDateMode:'post',
+      fChannel:'all', fChans:[], fPerson:'all', fStatus:'all', fAdStatus:'all', fPostStatus:'all', fApprove:'all', fJob:'all', fCtype:'all', fProc:'all', fFormat:'all', selDate:_today, adsDateMode:'post',
       fnFrom:_ws, fnTo:_we, fnChan:'all', fnProc:'all', fnCtype:'all', fnMode:'week',
       adfStatus:[], adfKol:[], adfDoctor:[], adfPrice:[], adfPost:[], adfFunnel:[], adfCamp:[], adfAud:[], adfObj:[], adfProc:[], adfFormat:[], adfSearch:'', adfOpen:'',
       loading:true, loadErr:false, newVer:false, chipView:'name',
@@ -2016,7 +2025,7 @@ class Component extends DCLogic {
 
   setJobType(v){ this.setState(s=>{ const form={ ...s.form, jobType:v, _err:'' }; const k=(form.medium==='offline')?'offline':'online'; if(!s.channels.some(c=>c.id===form.ch&&(c.kind||'online')===k&&(c.jobcat||'online')===v)){ const fc=s.channels.find(c=>(c.kind||'online')===k&&(c.jobcat||'online')===v); form.ch=fc?fc.id:''; } return { form }; }); }
   blankTask(over){ const S=this.state; const jt=(S.fJob!=='all'?S.fJob:'online'); const firstCh=(S.channels.find(c=>(c.kind||'online')==='online'&&(c.jobcat||'online')===jt)||{}).id||'';
-    const base={ title:'', ch:firstCh, date:S.selDate||'2026-07-08', time:'', creative:'', graphic:'', jobType:jt, status:(S.statuses[0]||{}).id||'todo', medium:'online', delivery:'', branchQty:{}, format:'', size:'', resize:false, ctype:'', proc:'', procs:[], imgDesc:'', imgComment:'', caption:'', details:'', link:'', postLink:'', lineBounce:'', postStatus:'notset', images:[], aw:[], start:(S.selDate||'2026-07-08'), brief:this.blankBrief(), funres:this.blankFunnel(), tab:'detail' };
+    const base={ title:'', ch:firstCh, date:S.selDate||'2026-07-08', time:'', creative:'', graphic:'', jobType:jt, status:(S.statuses[0]||{}).id||'todo', medium:'online', delivery:'', branchQty:{}, format:'', size:'', resize:false, ctype:'', proc:'', procs:[], imgDesc:'', imgComment:'', caption:'', details:'', link:'', postLink:'', lineBounce:'', postStatus:'notset', approved:false, images:[], aw:[], start:(S.selDate||'2026-07-08'), brief:this.blankBrief(), funres:this.blankFunnel(), tab:'detail' };
     base.brief.adStatus=((S.adStatuses.find(s=>this.isNoAds(s))||S.adStatuses[0]||{}).id)||'';
     const o=Object.assign(base, over||{});
     const chObj=S.channels.find(c=>c.id===o.ch);
@@ -2067,7 +2076,7 @@ class Component extends DCLogic {
     else if(mode==='all'){ from=(S.tasks||[]).reduce((m,t)=>(t.date&&t.date<m)?t.date:m, td); to=td; }
     this.setState({ fnMode:mode, fnFrom:from, fnTo:to }); }
   normalizeBrief(b){ const n=Object.assign(this.blankBrief(), b||{}); ['platforms','kols','doctors','prices'].forEach(k=>{ if(!Array.isArray(n[k]) ) n[k]=n[k]?[n[k]]:[]; }); if(b && b.price && !(b.prices&&b.prices.length)) n.prices=Array.isArray(b.price)?b.price:[b.price]; return n; }
-  openEditTask(t){ this.openModal('task','edit',{ id:t.id, title:t.title, ch:t.ch, date:t.date, time:t.time||'', creative:t.creative||'', graphic:t.graphic||'', jobType:t.jobType||'online', status:t.status, medium:t.medium||'online', delivery:t.delivery||'', branchQty:Object.assign({}, t.branchQty||{}), format:t.format||'', size:t.size||'', resize:!!t.resize, ctype:t.ctype||'', proc:t.proc||'', procs:this.procIds(t), imgDesc:t.imgDesc||'', imgComment:t.imgComment||'', caption:t.caption||'', details:t.details||'', link:t.link||'', postLink:t.postLink||'', lineBounce:t.lineBounce||'', images:t.images||[], aw:t.aw||[], start:t.start||t.date, postStatus:t.postStatus||'notset', brief:this.normalizeBrief(t.brief), funres:Object.assign(this.blankFunnel(), t.funres||{}), tab:'detail' }); }
+  openEditTask(t){ this.openModal('task','edit',{ id:t.id, title:t.title, ch:t.ch, date:t.date, time:t.time||'', creative:t.creative||'', graphic:t.graphic||'', jobType:t.jobType||'online', status:t.status, medium:t.medium||'online', delivery:t.delivery||'', branchQty:Object.assign({}, t.branchQty||{}), format:t.format||'', size:t.size||'', resize:!!t.resize, ctype:t.ctype||'', proc:t.proc||'', procs:this.procIds(t), imgDesc:t.imgDesc||'', imgComment:t.imgComment||'', caption:t.caption||'', details:t.details||'', link:t.link||'', postLink:t.postLink||'', lineBounce:t.lineBounce||'', images:t.images||[], aw:t.aw||[], start:t.start||t.date, postStatus:t.postStatus||'notset', approved:t.approved, brief:this.normalizeBrief(t.brief), funres:Object.assign(this.blankFunnel(), t.funres||{}), tab:'detail' }); }
   copyTask(t){ const S=this.state; const todo=((S.statuses.find(s=>s.label==='ยังไม่เริ่ม')||S.statuses[0]||{}).id)||'todo';
     const brf=this.normalizeBrief(t.brief); const curAds=S.adStatuses.find(s=>s.id===brf.adStatus)||{};
     const _noAds=S.adStatuses.find(s=>this.isNoAds(s)); if(_noAds) brf.adStatus=_noAds.id;
@@ -2432,6 +2441,7 @@ class Component extends DCLogic {
     cmp('ประเภท',ctn(o.ctype),ctn(n.ctype)); cmp('หัตถการ',pjoin(o),pjoin(n)); cmp('Creative',pn(o.creative),pn(n.creative)); cmp('Graphic',pn(o.graphic),pn(n.graphic));
     const fmn=id=>id?((S.formats.find(x=>x.id===id)||{}).name||id):'—'; const szn=id=>id?((S.sizes.find(x=>x.id===id)||{}).name||id):'—';
     cmp('รูปแบบ',fmn(o.format),fmn(n.format)); cmp('Size',szn(o.size),szn(n.size)); cmp('สถานะ',sn(o.status),sn(n.status));
+    cmp('สถานะ Approve',(o.approved===false?'รอ Approve':'Approved แล้ว'),(n.approved===false?'รอ Approve':'Approved แล้ว'));
     const psn=v=>((v||'notset')==='done')?'ตั้ง/ลงแล้ว':'ยังไม่ได้ตั้ง/ลง'; cmp('สถานะการลงโพส',psn(o.postStatus),psn(n.postStatus));
     const txt=(label,a,b)=>{ if((a||'')!==(b||'')) out.push({ f:label, from:(a||'—'), to:(b||'—'), long:true }); };
     txt('ชื่อ Link Draft',o.imgDesc,n.imgDesc); txt('รายละเอียด',o.imgComment,n.imgComment); txt('แคปชั่น',o.caption,n.caption); txt('รายละเอียดอื่นๆ',o.details,n.details); txt('Link ที่เก็บงาน',o.link,n.link); txt('Link ลงงาน',o.postLink,n.postLink); txt('ก้อนเด้ง',o.lineBounce,n.lineBounce);
@@ -2469,7 +2479,7 @@ class Component extends DCLogic {
         const _pf2=this._briefPlatFlags(brief); if(_pf2.hasChat){ if(!(brief.greeting&&String(brief.greeting).trim())) adReq.push('Greeting Message'); if(!(brief.question&&String(brief.question).trim())) adReq.push('Question'); if(!(brief.followup&&String(brief.followup).trim())) adReq.push('Follow-up message'); } if(_pf2.hasLine){ if(!(brief.headline&&String(brief.headline).trim())) adReq.push('Headline'); }
         if(adReq.length){ this.setState({ form:{ ...f, tab:'brief', _err:'สถานะ "'+(selAdStatus.name||'')+'" ต้องกรอก Brief Ads ให้ครบ: '+adReq.join(', ') } }); return; } }
       const procs=Array.isArray(f.procs)?f.procs:[];
-      const rec={ title:f.title.trim(), ch:f.ch, date:f.date, time:timeN, creative:f.creative||'', graphic:f.graphic||'', jobType:f.jobType||'online', status:f.status, medium:f.medium||'online', delivery:f.delivery||'', branchQty:Object.assign({}, f.branchQty||{}), format:f.format||'', size:f.size||'', resize:!!f.resize, ctype:f.ctype||'', proc:procs[0]||'', procs:procs, imgDesc:f.imgDesc||'', imgComment:f.imgComment||'', caption:f.caption||'', details:f.details||'', link:f.link||'', postLink:f.postLink||'', lineBounce:f.lineBounce||'', postStatus:f.postStatus||'notset', images:f.images||[], aw:f.aw||[], start:f.start||f.date, brief:brief, funres:f.funres||this.blankFunnel() };
+      const rec={ title:f.title.trim(), ch:f.ch, date:f.date, time:timeN, creative:f.creative||'', graphic:f.graphic||'', jobType:f.jobType||'online', status:f.status, medium:f.medium||'online', delivery:f.delivery||'', branchQty:Object.assign({}, f.branchQty||{}), format:f.format||'', size:f.size||'', resize:!!f.resize, ctype:f.ctype||'', proc:procs[0]||'', procs:procs, imgDesc:f.imgDesc||'', imgComment:f.imgComment||'', caption:f.caption||'', details:f.details||'', link:f.link||'', postLink:f.postLink||'', lineBounce:f.lineBounce||'', postStatus:f.postStatus||'notset', approved:f.approved, images:f.images||[], aw:f.aw||[], start:f.start||f.date, brief:brief, funres:f.funres||this.blankFunnel() };
       if (m.mode==='add'){ const t={ id:f.id||('t'+Date.now()), ...rec };
         this.commit({ tasks:[...S.tasks,t], modal:null, form:{} }, 'เพิ่ม', 'งาน "'+t.title+'" ('+chName(t.ch)+')', this.taskDiff({}, rec), { medium:rec.medium, ch:rec.ch }); }
       else { const old=S.tasks.find(t=>t.id===f.id)||{}; const diffs=this.taskDiff(old, rec); const tasks=S.tasks.map(t=>t.id===f.id?{ ...t, ...rec }:t);
@@ -2655,6 +2665,8 @@ class Component extends DCLogic {
     const fct=t=>!S.fCtype||S.fCtype==='all'||t.ctype===S.fCtype;
     const fpr=t=>!S.fProc||S.fProc==='all'||this.procIds(t).indexOf(S.fProc)>=0;
     const ffm=t=>!S.fFormat||S.fFormat==='all'||t.format===S.fFormat;
+    const _isApprover=(actorPos==='Strategy'||actorPos==='PM'); // Strategy+PM เห็นตัวกรอง + กด Approve ได้ (ตรงกับ _relax เดิมของแอป)
+    const fapv=t=> !_isApprover || S.fApprove==='all' || (S.fApprove==='wait' ? t.approved===false : t.approved!==false); // ไม่มีฟิลด์/true = Approved · false = รอ Approve
     const chipView=(S.chipView==='name'||S.chipView==='image')?S.chipView:'name';
     const cvBtn=on=>'font-size:12px;font-weight:700;padding:5px 12px;border-radius:7px;border:none;cursor:pointer;white-space:nowrap;'+(on?'background:#fff;color:#4F46E5;box-shadow:0 1px 2px rgba(15,23,42,.12);':'background:none;color:#64748B;');
     const chipViewTabs=[['name','ชื่อ'],['image','รูป']].map(x=>({ label:x[1], style:cvBtn(chipView===x[0]), onClick:()=>this.setState({ chipView:x[0] }) }));
@@ -2728,7 +2740,7 @@ class Component extends DCLogic {
         items:(d[2]||[]).map(it=>({ label:it.name||it.label, checked:sel.indexOf(it.id)>=0, boxStyle:'width:15px;height:15px;border-radius:4px;flex-shrink:0;border:1px solid '+(sel.indexOf(it.id)>=0?'#4F46E5;background:#4F46E5;':'#CBD5E1;background:#fff;'), onClick:()=>this.toggleAdf(key,it.id) })) };
     }.bind(this));
 
-    const _base8=T.filter(t=>daySet.has(t.date)&&fc(t)&&fp(t)&&fs(t)&&fas(t)&&fpst(t)&&fj(t)&&fm(t)&&ftxt(t));
+    const _base8=T.filter(t=>daySet.has(t.date)&&fc(t)&&fp(t)&&fs(t)&&fas(t)&&fpst(t)&&fj(t)&&fm(t)&&ftxt(t)&&fapv(t));
     const scopedAll=_base8.filter(t=>fct(t)&&fpr(t)&&ffm(t));
     const scoped=scopedAll.filter(t=>!t.resize); const resized=scopedAll.filter(t=>t.resize); const resizeN=resized.length;
     const cntBy=id=>scoped.filter(t=>t.status===id).length; const rCntBy=id=>resized.filter(t=>t.status===id).length;
@@ -2795,6 +2807,13 @@ class Component extends DCLogic {
     const statusChips=[{ id:'all', label:'ทุกสถานะ' }, ...S.statuses].map(s=>({ label:s.label, style:chipBtn(S.fStatus===s.id), onClick:()=> s.id==='all'?this.setState({fStatus:'all'}):this.setStatus(s.id) }));
     const adStatusChips=[{ id:'all', name:'ทุกสถานะ' }, ...S.adStatuses].map(s=>({ label:s.name, style:chipBtn(S.fAdStatus===s.id), onClick:()=>this.setState({ fAdStatus:(S.fAdStatus===s.id&&s.id!=='all')?'all':s.id }) }));
     const postStatusChips=[{ id:'all', label:'ทุกสถานะ' },{ id:'notset', label:'ยังไม่ได้ตั้ง/ลง' },{ id:'done', label:'ตั้ง/ลงแล้ว' }].map(s=>({ label:s.label, style:chipBtn(S.fPostStatus===s.id), onClick:()=>this.setState({ fPostStatus:(S.fPostStatus===s.id&&s.id!=='all')?'all':s.id }) }));
+    const apvChipStyle=(on,id)=>'display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;cursor:pointer;border:1.5px solid '+(on?(id==='wait'?'#F0DFB6':(id==='done'?'#BFEBD8':'#0F172A')):'#E2E8F0')+';'+(on?(id==='wait'?'background:#FEF3C7;color:#92600E;':(id==='done'?'background:#E7F8F1;color:#0B7A55;':'background:#0F172A;color:#fff;')):'background:#fff;color:#475569;');
+    const approveChips=[{ id:'all', label:'ทั้งหมด' },{ id:'wait', label:'⏳ รอ Approve' },{ id:'done', label:'✅ Approved แล้ว' }].map(s=>({ label:s.label, style:apvChipStyle(S.fApprove===s.id,s.id), onClick:()=>this.setState({ fApprove:(S.fApprove===s.id&&s.id!=='all')?'all':s.id }) }));
+    const _fApproved=((S.form||{}).approved!==false); // undefined/true = Approved · false = รอ Approve
+    const formApproveLabel=_fApproved?'✅ Approved แล้ว':'⏳ รอ Approve';
+    const formApproveBarStyle='display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:11px;'+(_fApproved?'background:#E7F8F1;border:1px solid #BFEBD8;color:#0B7A55;':'background:#FEF3C7;border:1px solid #F0DFB6;color:#92600E;');
+    const formApproveBtnLabel=_fApproved?'ยกเลิก Approve':'✅ กด Approve';
+    const formApproveBtnStyle='margin-left:auto;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:9px;cursor:pointer;'+(_fApproved?'background:#fff;color:#92600E;border:1px solid #F0DFB6;':'background:#0B7A55;color:#fff;border:none;');
     const mediumChips=[{ id:'all', label:'Online + Offline' }, ...this.mediums].map(x=>({ label:x.label, style:chipBtn(S.fMedium===x.id), onClick:()=>this.setState(s=>{ const fMedium=s.fMedium===x.id?'all':x.id; let fJob=s.fJob; if(fMedium==='offline' && fJob!=='all' && fJob!=='central') fJob='all'; return { fMedium, fJob, fChans:[] }; }) }));
     const jobTypesForFilter=(S.fMedium==='offline')?this.jobTypes.filter(j=>j.id==='central'):this.jobTypes;
     const jobChips=[{ id:'all', label:'ทุกประเภทงาน' }, ...jobTypesForFilter].map(j=>({ label:j.label, style:chipBtn(S.fJob===j.id), onClick:()=> j.id==='all'?this.setState({fJob:'all'}):this.setJob(j.id) }));
@@ -2813,7 +2832,7 @@ class Component extends DCLogic {
     const gridCols='176px repeat('+days.length+', minmax('+(compact?'48px':'112px')+',1fr))';
 
     // content calendar
-    const calFilter=t=>fc(t)&&fp(t)&&fs(t)&&fas(t)&&fpst(t)&&fj(t)&&fm(t)&&ftxt(t)&&fct(t)&&fpr(t)&&ffm(t);
+    const calFilter=t=>fc(t)&&fp(t)&&fs(t)&&fas(t)&&fpst(t)&&fj(t)&&fm(t)&&ftxt(t)&&fct(t)&&fpr(t)&&ffm(t)&&fapv(t);
     let calS, calE;
     if (S.dateMode==='week'){ calS=S.weekStart; calE=this.addDays(S.weekStart,6); }
     else if (S.dateMode==='custom'){ let s=S.rangeStart,e=S.rangeEnd; if(s>e){ const _t=s; s=e; e=_t; } calS=s; calE=e; }
@@ -3201,7 +3220,7 @@ class Component extends DCLogic {
       modeTabs, showNav:S.dateMode!=='custom', showRange:S.dateMode==='custom', periodLabel,
       prevPeriod:()=>this.shiftPeriod(-1), nextPeriod:()=>this.shiftPeriod(1),
       rangeStart:S.rangeStart, rangeEnd:S.rangeEnd, onRangeStart:e=>this.setState({rangeStart:e.target.value}), onRangeEnd:e=>this.setState({rangeEnd:e.target.value}),
-      statCards, resizeStatCards, channelChips, statusChips, adStatusChips, postStatusChips, peopleOpts, channelSelOpts, chanSelGroups, chanFilterGroups, chanMultiGroups, chanFilterOpen, chanSummary, chanCaret, chanToggleStyle, onToggleChanFilter, chansAllActive, chansAllStyle:chipBtn(chansAllActive), onClearChans:()=>this.clearChans(), fPerson:S.fPerson, fChannel:S.fChannel, onPerson:e=>this.setState({fPerson:e.target.value}), onChannelSel:e=>this.setState({fChannel:e.target.value}),
+      statCards, resizeStatCards, channelChips, statusChips, adStatusChips, postStatusChips, approveChips, showApprove:_isApprover, formApproveLabel, formApproveBarStyle, formApproveBtnLabel, formApproveBtnStyle, onToggleApprove:()=>this.setF('approved', !(((this.state.form||{}).approved)!==false)), peopleOpts, channelSelOpts, chanSelGroups, chanFilterGroups, chanMultiGroups, chanFilterOpen, chanSummary, chanCaret, chanToggleStyle, onToggleChanFilter, chansAllActive, chansAllStyle:chipBtn(chansAllActive), onClearChans:()=>this.clearChans(), fPerson:S.fPerson, fChannel:S.fChannel, onPerson:e=>this.setState({fPerson:e.target.value}), onChannelSel:e=>this.setState({fChannel:e.target.value}),
       personSelStyle:'font-size:13px;padding:7px 11px;border-radius:9px;cursor:pointer;'+((S.fPerson&&S.fPerson!=='all')?'border:2px solid #4F46E5;background:#EEF2FF;color:#4F46E5;font-weight:700;':'border:1px solid #E2E8F0;background:#fff;'),
       fSearch:S.fSearch||'', onFSearch:e=>this.setState({fSearch:e.target.value}), fTeamSearch:S.fTeamSearch||'', onFTeamSearch:e=>this.setState({fTeamSearch:e.target.value}),
       days:dayObjs, matrixRows, gridCols, matrixMinW, workload, openAddTask:()=>this.openAddTask(),
