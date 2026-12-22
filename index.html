@@ -70,6 +70,10 @@
   .mp-fbox { display: flex; flex-direction: column; gap: 6px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 8px 10px; background: #FCFCFD; }
   body.mp-filtmin .mp-frow { display: none !important; }
   body.mp-statmin .mp-statrow { display: none !important; }
+  .mp-form2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow-y: auto; min-height: 0; }
+  .mp-form2col > .mp-f2l { padding: 20px 22px; border-right: 1px solid #EEF2F6; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .mp-form2col > .mp-f2r { padding: 20px 22px; background: #FCFCFD; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (max-width: 800px) { .mp-form2col { grid-template-columns: 1fr; } .mp-form2col > .mp-f2l { border-right: none; border-bottom: 1px solid #EEF2F6; } }
   body.mp-wlmin .mp-workload > *:not(.mp-wlhead) { display: none !important; }
   body.mp-wlmin .mp-wlhead > span { display: none !important; }
   body.mp-wlmin .mp-wlhead { margin-bottom: 0 !important; }
@@ -1414,7 +1418,7 @@
   <!-- ================= MODAL ================= -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModal }}" style="position:fixed; inset:0; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; z-index:70; padding:16px;">
-      <div onClick="{{ stop }}" style="background:#fff; border-radius:18px; width:100%; max-width:480px; box-shadow:0 24px 60px rgba(15,23,42,.28); overflow:hidden; max-height:92vh; display:flex; flex-direction:column;">
+      <div onClick="{{ stop }}" style="background:#fff; border-radius:18px; width:100%; max-width:{{ modalMaxW }}; box-shadow:0 24px 60px rgba(15,23,42,.28); overflow:hidden; max-height:92vh; display:flex; flex-direction:column;">
         <div style="padding:18px 22px; border-bottom:1px solid #EEF2F6; display:flex; align-items:center; flex-shrink:0;">
           <div style="font-size:16px; font-weight:700;">{{ modalTitle }}</div>
           <button onClick="{{ closeModal }}" style="margin-left:auto; width:30px; height:30px; border:none; background:#F1F5F9; border-radius:8px; cursor:pointer; font-size:16px; color:#64748B;">✕</button>
@@ -1432,7 +1436,7 @@
             <sc-for list="{{ taskTabs }}" as="tb" hint-placeholder-count="5"><button onClick="{{ tb.onClick }}" style="{{ tb.style }}">{{ tb.label }}<sc-if value="{{ tb.hasNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:3px; right:4px; width:8px; height:8px; border-radius:50%; background:#EF4444; box-shadow:0 0 0 2px #fff;"></span></sc-if></button></sc-for>
           </div>
           <sc-if value="{{ tabDetail }}" hint-placeholder-val="{{ true }}">
-          <div style="padding:20px 22px; display:flex; flex-direction:column; gap:14px; overflow-y:auto;">
+          <div class="mp-form2col"><div class="mp-f2l">
             <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
               <div style="{{ formApproveBarStyle }}"><span style="font-size:13.5px; font-weight:800;">{{ formApproveLabel }}</span><button onClick="{{ onToggleApprove }}" style="{{ formApproveBtnStyle }}">{{ formApproveBtnLabel }}</button></div>
             </sc-if>
@@ -1534,9 +1538,7 @@
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><button onClick="{{ onFResize }}" style="{{ resizeBtnStyle }}">{{ resizeBtnLabel }}</button><span style="font-size:11px; color:#94A3B8;">ติ๊กถ้าเป็นงาน Resize — จะแยกนับกับงานปกติ (การ์ดสรุป + Workload)</span></div>
           </div>
-          </sc-if>
-          <sc-if value="{{ tabImages }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+          <div class="mp-f2r">
               <div style="{{ draftBarStyle }}">{{ draftBarLabel }}</div>
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">ชื่อ / Link Draft</span>
                 <textarea value="{{ form.imgDesc }}" onChange="{{ onFImgDesc }}" rows="3" placeholder="ชื่อ หรือวางลิงก์ไฟล์ Draft..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
@@ -1556,6 +1558,7 @@
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">รายละเอียดอื่นๆ</span>
                 <textarea value="{{ form.details }}" onChange="{{ onFDetails }}" rows="4" placeholder="โน้ต / รายละเอียดเพิ่มเติม / สิ่งที่ต้องระวัง..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
             </div>
+          </div>
           </sc-if>
           <sc-if value="{{ tabStatus }}" hint-placeholder-val="{{ false }}">
             <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
@@ -1753,7 +1756,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bi';
+    this.APP_VERSION='2026-08-24bj';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -3129,7 +3132,7 @@ class Component extends DCLogic {
     const ROLEC={cre:{c:'#DB2777',bg:'#FDF2F8'},gra:{c:'#2563EB',bg:'#EFF6FF'},ads:{c:'#7C3AED',bg:'#F5F3FF'}};
     const ttab=(active,role)=>{ const r=ROLEC[role]||ROLEC.cre; const sz=_adsCtx?'font-size:11.5px;padding:7px 9px;border-radius:9px 9px 0 0;':'font-size:13px;padding:9px 13px;border-radius:10px 10px 0 0;'; return 'flex:0 0 auto;position:relative;font-weight:700;border:none;cursor:pointer;white-space:nowrap;font-family:inherit;'+sz+(active?('background:'+r.c+';color:#fff;'):('background:'+r.bg+';color:'+r.c+';')); };
     let _cmtNew=false; try{ const _cid=f.id, _cv=(f.imgComment||'').trim(); if(_cid&&_cv) _cmtNew=(localStorage.getItem('mp.cmtseen.'+_cid)!==_cv); }catch(e){}
-    const _tabDefs=[['detail','รายละเอียดงาน','cre'],['images','Draft'+((f.images||[]).length?' ('+f.images.length+')':''),'cre'],['status','สถานะงาน'+((f.aw||[]).length?' ('+f.aw.length+')':''),'gra'],['aw','ลงโพส','cre'],['brief','Brief Ads','cre']];
+    const _tabDefs=[['detail','รายละเอียด + Draft'+((f.images||[]).length?' ('+f.images.length+')':''),'cre'],['status','สถานะงาน'+((f.aw||[]).length?' ('+f.aw.length+')':''),'gra'],['aw','ลงโพส','cre'],['brief','Brief Ads','cre']];
     if(_adsCtx) _tabDefs.push(['adstab','📣 Ads','ads']);
     const taskTabs=_tabDefs.map(([k,l,role])=>({ label:l, onClick:()=>this.setTab(k), style:ttab(formTab===k,role), hasNew:false }));
     // --- บรีฟละเอียด: ลิงก์แนบ (สูงสุด 5, กดเปิดได้) ---
@@ -3272,6 +3275,7 @@ class Component extends DCLogic {
       isConfirm:!!m&&m.kind==='confirm', confirmMsg:m&&m.msg, confirmYes:()=>{ if(m&&m.onYes)m.onYes(); }, confirmYesLabel:(m&&m.yesLabel)||'ยืนยันลบ', confirmYesBg:(m&&m.yesBg)||'#EF4444',
       confirmHasAlt:!!(m&&m.onAlt), confirmAlt:()=>{ if(m&&m.onAlt)m.onAlt(); }, confirmAltLabel:(m&&m.altLabel)||'', confirmAltBg:(m&&m.altBg)||'#4F46E5',
       isTaskForm:!!m&&m.kind==='task', isPersonForm:!!m&&m.kind==='person', isChannelForm:!!m&&m.kind==='channel', isTagForm:!!m&&m.kind==='tag',
+      modalMaxW:(!!m&&m.kind==='task')?'900px':'480px',
       tagFieldLabel:(m&&m.kind==='tag')?({ contentType:'ชื่อประเภทคอนเทนต์', status:'ชื่อสถานะ', procedure:'ชื่อหัตถการ', format:'ชื่อรูปแบบงาน', size:'ชื่อ Size งาน', branch:'ชื่อสาขา' }[m.entity]||('ชื่อ '+((this.adsMeta()[m.entity]||{}).label||''))):'ชื่อ',
       showTagDates, onFTagStart:e=>this.setF('start',e.target.value), onFTagExpiry:e=>this.setF('expiry',e.target.value),
       form:f, saveModal:()=>this.saveModal(),
