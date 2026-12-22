@@ -75,6 +75,19 @@
   .mp-form2col > .mp-f2r { padding: 20px 22px; background: #FCFCFD; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   @media (max-width: 800px) { .mp-form2col { grid-template-columns: 1fr; } .mp-form2col > .mp-f2l { border-right: none; border-bottom: 1px solid #EEF2F6; } }
   .mp-req { background: #FFFCF3 !important; border: 1px solid #F0DFB6 !important; border-left: 3px solid #EAC98A !important; }
+  .mp-iv-stage.scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .mp-iv-stage.scroll > .mp-ivt { flex: 0 0 min(470px, 80%); height: 330px; scroll-snap-align: start; }
+  .mp-iv-stage.all { display: flex; flex-direction: column; gap: 12px; }
+  .mp-iv-stage.all > .mp-ivt { width: 100%; height: 300px; }
+  .mp-iv-stage.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mp-iv-stage.grid > .mp-ivt { height: 140px; }
+  .mp-ivt { position: relative; border-radius: 11px; overflow: hidden; border: 1px solid #E2E8F0; background: #F1F5F9; cursor: grab; }
+  .mp-ivt:active { cursor: grabbing; }
+  .mp-ivt > img, .mp-ivt > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mp-ivt-grip { position: absolute; top: 8px; left: 10px; font-size: 13px; color: #fff; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .mp-ivt-no { position: absolute; top: 7px; right: 10px; font-size: 11px; color: #475569; font-weight: 800; background: rgba(255,255,255,.82); border-radius: 7px; padding: 1px 7px; }
+  .mp-ivt-acts { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px; }
+  .mp-ivt-acts > button { width: 26px; height: 26px; border: none; border-radius: 7px; background: rgba(15,23,42,.62); color: #fff; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   body.mp-wlmin .mp-workload > *:not(.mp-wlhead) { display: none !important; }
   body.mp-wlmin .mp-wlhead > span { display: none !important; }
   body.mp-wlmin .mp-wlhead { margin-bottom: 0 !important; }
@@ -1580,25 +1593,39 @@
           </sc-if>
           <sc-if value="{{ tabStatus }}" hint-placeholder-val="{{ false }}">
             <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+              <div style="font-size:12.5px; color:#0E7C5A; background:#E7F8F1; border:1px solid #BFEBD8; border-radius:10px; padding:9px 12px; line-height:1.5;">👥 กรอกโดย <b>Creative / Graphic</b> · <b>Strategy/PM</b> แก้ได้ — แก้ได้ทั้ง 2 มุมมองนี้</div>
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">สถานะงาน <sc-if value="{{ reqStrict }}" hint-placeholder-val="{{ true }}"><span style="color:#EF4444;">*</span></sc-if></span><div style="display:flex; gap:8px; flex-wrap:wrap;"><sc-for list="{{ statusPick }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
               <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:#4F46E5; background:#EEF2FF; border:1px dashed #C7D2FE; border-radius:10px; padding:11px 16px; cursor:pointer; align-self:flex-start; white-space:nowrap; width:auto; flex-shrink:0;">＋ อัปโหลดรูปงาน (AW / VDO)<input type="file" accept="image/*,video/*" multiple onChange="{{ onUploadAW }}" style="display:none;"></label>
               <div style="font-size:11px; color:#94A3B8; margin-top:-6px;">หรือ <b>ลากไฟล์มาวาง</b> ในหน้านี้ได้เลย (รูป/วิดีโอ)</div>
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                <sc-for list="{{ awList }}" as="im" hint-placeholder-count="0">
-                  <div draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}" style="border:1px solid #EEF2F6; border-radius:10px; overflow:hidden; background:#fff;">
-                    <div style="display:flex; align-items:center; gap:11px; padding:9px 11px; cursor:grab;">
-                      <span title="ลากเพื่อสลับลำดับ" style="color:#CBD5E1; font-size:15px; flex-shrink:0; cursor:grab;">⠿</span>
-                      {{ im.awThumb }}
-                      <span style="flex:1; font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ im.name }}</span>
-                      <sc-if value="{{ im.hasName }}" hint-placeholder-val="{{ false }}"><button onClick="{{ im.onCopyName }}" title="คัดลอกชื่อไฟล์" style="font-size:12px; font-weight:600; color:#4F46E5; background:#EEF2FF; border:1px solid #C7D2FE; padding:5px 9px; border-radius:8px; cursor:pointer; white-space:nowrap;">📋 ชื่อ</button></sc-if>
-                      <button onClick="{{ im.onDownload }}" style="font-size:12px; font-weight:600; color:#4F46E5; background:#fff; border:1px solid #C7D2FE; padding:5px 10px; border-radius:8px; cursor:pointer;">ดาวน์โหลด</button>
-                      <button onClick="{{ im.onRemove }}" style="width:24px; height:24px; border:1px solid #FECACA; border-radius:7px; background:#fff; color:#EF4444; font-size:12px; cursor:pointer;">✕</button>
-                    </div>
-                    <sc-if value="{{ im.hasMedia }}" hint-placeholder-val="{{ false }}"><div style="padding:0 11px 11px;">{{ im.media }}</div></sc-if>
+              <sc-if value="{{ awHasAw }}" hint-placeholder-val="{{ false }}">
+              <div style="margin:2px 0;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+                  <span style="font-size:12.5px; font-weight:800; color:#475569;">🖼️ รูปงานที่อัปโหลด · {{ awCount }} รูป</span>
+                  <div style="display:flex; gap:6px;">
+                    <button onClick="{{ onAwViewScroll }}" style="{{ awModeScrollStyle }}">⇄ เลื่อน</button>
+                    <button onClick="{{ onAwViewAll }}" style="{{ awModeAllStyle }}">≡ ทั้งหมด</button>
+                    <button onClick="{{ onAwViewGrid }}" style="{{ awModeGridStyle }}">▦ Grid</button>
                   </div>
-                </sc-for>
+                </div>
+                <div class="{{ awStageClass }}">
+                  <sc-for list="{{ awList }}" as="im" hint-placeholder-count="0">
+                    <div class="mp-ivt" draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}">
+                      <sc-if value="{{ im.isImg }}" hint-placeholder-val="{{ true }}"><img src="{{ im.data }}" draggable="false"></sc-if>
+                      <sc-if value="{{ im.isVid }}" hint-placeholder-val="{{ false }}">{{ im.media }}</sc-if>
+                      <span class="mp-ivt-grip">⠿</span>
+                      <span class="mp-ivt-no">#{{ im.n }}</span>
+                      <div class="mp-ivt-acts">
+                        <sc-if value="{{ im.hasName }}" hint-placeholder-val="{{ false }}"><button onClick="{{ im.onCopyName }}" title="คัดลอกชื่อไฟล์">📋</button></sc-if>
+                        <button onClick="{{ im.onDownload }}" title="ดาวน์โหลดรูปนี้">⬇</button>
+                        <button onClick="{{ im.onRemove }}" title="ลบรูปนี้">✕</button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="font-size:11px; color:#AEB8C4; margin-top:9px;">{{ awHint }}</div>
               </div>
+              </sc-if>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">Link เก็บงาน <span style="color:#94A3B8; font-weight:500;">· Google Drive / ที่เก็บไฟล์งาน</span></span>
                 <input value="{{ form.link }}" onChange="{{ onFLink }}" placeholder="วางลิงก์ Google Drive / ที่เก็บไฟล์งาน" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;">
@@ -1774,7 +1801,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bm';
+    this.APP_VERSION='2026-08-24bn';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1812,7 +1839,7 @@ class Component extends DCLogic {
       fChannel:'all', fChans:[], fPerson:'all', fStatus:'all', fAdStatus:'all', fPostStatus:'all', fApprove:'all', fJob:'all', fCtype:'all', fProc:'all', fFormat:'all', selDate:_today, adsDateMode:'post',
       fnFrom:_ws, fnTo:_we, fnChan:'all', fnProc:'all', fnCtype:'all', fnMode:'week',
       adfStatus:[], adfKol:[], adfDoctor:[], adfPrice:[], adfPost:[], adfFunnel:[], adfCamp:[], adfAud:[], adfObj:[], adfProc:[], adfFormat:[], adfSearch:'', adfOpen:'',
-      loading:true, loadErr:false, newVer:false, chipView:'name', drGal:false, drGalI:0,
+      loading:true, loadErr:false, newVer:false, chipView:'name', drGal:false, drGalI:0, awView:'scroll',
       modal:null, form:{}
     };
   }
@@ -3207,8 +3234,9 @@ class Component extends DCLogic {
       const thumb=isVid?React.createElement('video',{src:d,controls:true,preload:'metadata',playsInline:true,style:{width:'100%',maxHeight:'480px',borderRadius:'10px',background:'#000',display:'block'}}):(isImg?React.createElement('img',{src:d,style:{width:'100%',height:'auto',display:'block'}}):null);
       const media=thumb;
       const awThumb=isVid?React.createElement('span',{style:{width:'40px',height:'40px',borderRadius:'7px',background:'#0F172A',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',flexShrink:0}},'🎞️'):(isImg?React.createElement('img',{src:d,style:{width:'40px',height:'40px',objectFit:'cover',borderRadius:'7px',flexShrink:0}}):React.createElement('span',{style:{width:'40px',height:'40px',borderRadius:'7px',background:'#F1F5F9',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',flexShrink:0}},'📄'));
-      return { data:d, name:im.name, hasName:!!(im.name&&String(im.name).trim()), isImg, notImg:!isImg, isVid, media, hasMedia:!!media, thumb, awThumb, onDownload:()=>this.downloadAttach(im), onCopyName:(e)=>this._copyBtn(e, im.name||''), onRemove:()=>this.removeAttach(field,i), onDragStart:(e)=>{ this._dragMedia={field:field,i:i}; if(e&&e.dataTransfer){ e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain', field+':'+i); }catch(_){} } }, onRowDrop:(e)=>{ if(e&&e.preventDefault) e.preventDefault(); if(e&&e.stopPropagation) e.stopPropagation(); this.dropMedia(field,i); } }; });
+      return { data:d, n:i+1, name:im.name, hasName:!!(im.name&&String(im.name).trim()), isImg, notImg:!isImg, isVid, media, hasMedia:!!media, thumb, awThumb, onDownload:()=>this.downloadAttach(im), onCopyName:(e)=>this._copyBtn(e, im.name||''), onRemove:()=>this.removeAttach(field,i), onDragStart:(e)=>{ this._dragMedia={field:field,i:i}; if(e&&e.dataTransfer){ e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain', field+':'+i); }catch(_){} } }, onRowDrop:(e)=>{ if(e&&e.preventDefault) e.preventDefault(); if(e&&e.stopPropagation) e.stopPropagation(); this.dropMedia(field,i); } }; });
     const imgList=mkAtt('images'), awList=mkAtt('aw'), briefImgList=mkAtt('briefImages');
+    const _awMs=on=>'font-size:12px; font-weight:700; padding:6px 12px; border-radius:99px; cursor:pointer;'+(on?'background:#4F46E5; color:#fff; border:1px solid #4F46E5;':'background:#fff; color:#64748B; border:1px solid #E2E8F0;');
     const _awArr=f.aw||[]; const _gN=_awArr.length;
     const _gi=_gN?Math.min(Math.max(S.drGalI||0,0),_gN-1):0;
     const _gItem=_gN?awList[_gi]:null;
@@ -3253,6 +3281,10 @@ class Component extends DCLogic {
       onDrGalPrev:()=>this.setState(s=>{ const n=((this.state.form||{}).aw||[]).length; if(!n) return {}; return { drGalI:(((s.drGalI||0)-1)%n+n)%n }; }),
       onDrGalNext:()=>this.setState(s=>{ const n=((this.state.form||{}).aw||[]).length; if(!n) return {}; return { drGalI:(((s.drGalI||0)+1)%n) }; }),
       onDrGalDownload:()=>{ const a=((this.state.form||{}).aw)||[]; const i=Math.min(this.state.drGalI||0,Math.max(0,a.length-1)); if(a[i]) this.downloadAttach(a[i]); },
+      awCount:awList.length, awHasAw:awList.length>0, awStageClass:'mp-iv-stage '+(S.awView||'scroll'),
+      awHint:({scroll:'ลากรูปเพื่อสลับลำดับ · เลื่อนซ้าย–ขวาดูรูปถัดไป', all:'ลากรูปเพื่อสลับลำดับ · แสดงทุกรูปแนวยาว', grid:'ลากรูปเพื่อสลับลำดับ · ตาราง 3 คอลัมน์'})[S.awView||'scroll'],
+      awModeScrollStyle:_awMs((S.awView||'scroll')==='scroll'), awModeAllStyle:_awMs((S.awView||'scroll')==='all'), awModeGridStyle:_awMs((S.awView||'scroll')==='grid'),
+      onAwViewScroll:()=>this.setState({awView:'scroll'}), onAwViewAll:()=>this.setState({awView:'all'}), onAwViewGrid:()=>this.setState({awView:'grid'}),
       onFImgDesc:e=>this.setF('imgDesc',e.target.value), onFImgComment:e=>{ const v=e.target.value; try{ const ff=this.state.form||{}; if(ff.id) localStorage.setItem('mp.cmtseen.'+ff.id,(v||'').trim()); }catch(_){} this.setF('imgComment',v); }, onFCaption:e=>this.setF('caption',e.target.value), onFDetails:e=>this.setF('details',e.target.value), onFLink:e=>this.setF('link',e.target.value), onFPostLink:e=>this.setF('postLink',e.target.value), onFLineBounce:e=>this.setF('lineBounce',e.target.value), showBounce:/line/i.test(((S.channels.find(c=>c.id===((S.form||{}).ch))||{}).name)||''), notBounce:!/line/i.test(((S.channels.find(c=>c.id===((S.form||{}).ch))||{}).name)||''), onFStart:e=>this.setF('start',e.target.value), durationLabel,
       onFCreative:e=>this.setF('creative',e.target.value), onFGraphic:e=>this.setF('graphic',e.target.value), onFJob:e=>this.setJobType(e.target.value), onFColorInput:e=>this.setF('color',e.target.value),
       ...this._csView(),
