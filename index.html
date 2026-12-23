@@ -117,6 +117,15 @@
   .mp-iv-stage.grid > .mp-ivt > img, .mp-iv-stage.grid > .mp-ivt > video { height: 100%; object-fit: contain; }
   .mp-iv-ro .mp-ivt { cursor: default; }
   .mp-iv-stage.mp-iv-ro.scroll > .mp-ivt { flex: 0 0 100%; }
+  .mp-iv-stage.mp-iv-ro.scroll { scroll-behavior: smooth; }
+  .mp-iv-stage.mp-iv-ro.scroll::-webkit-scrollbar { height: 9px; }
+  .mp-iv-stage.mp-iv-ro.scroll::-webkit-scrollbar-track { background: #EEF2F6; border-radius: 99px; }
+  .mp-iv-stage.mp-iv-ro.scroll::-webkit-scrollbar-thumb { background: #A5B4FC; border-radius: 99px; }
+  .mp-iv-stage.mp-iv-ro.scroll::-webkit-scrollbar-thumb:hover { background: #818CF8; }
+  .mp-csnav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(15,23,42,.6); color: #fff; font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(15,23,42,.3); z-index: 2; }
+  .mp-csnav:hover { background: rgba(79,70,229,.92); }
+  .mp-csnav-l { left: 8px; } .mp-csnav-r { right: 8px; }
+  .mp-cscount { position: absolute; top: 10px; right: 10px; font-size: 12px; font-weight: 800; color: #fff; background: rgba(15,23,42,.66); border-radius: 99px; padding: 3px 11px; z-index: 2; }
   .mp-ivt-grip { position: absolute; top: 8px; left: 10px; font-size: 13px; color: #fff; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
   .mp-ivt-no { position: absolute; top: 7px; right: 10px; font-size: 11px; color: #475569; font-weight: 800; background: rgba(255,255,255,.82); border-radius: 7px; padding: 1px 7px; }
   .mp-ivt-acts { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px; }
@@ -1439,9 +1448,17 @@
                     <sc-if value="{{ csDetail.manyImgs }}" hint-placeholder-val="{{ false }}">
                       <div style="display:flex; gap:6px; justify-content:flex-end; margin-bottom:9px; flex-wrap:wrap;"><button onClick="{{ csDetail.onViewScroll }}" style="{{ csDetail.mScrollStyle }}">⇄ เลื่อน</button><button onClick="{{ csDetail.onViewAll }}" style="{{ csDetail.mAllStyle }}">≡ ทั้งหมด</button><button onClick="{{ csDetail.onViewGrid }}" style="{{ csDetail.mGridStyle }}">▦ Grid</button></div>
                     </sc-if>
-                    <div class="{{ csDetail.stageClass }}"><sc-for list="{{ csDetail.images }}" as="im" hint-placeholder-count="1">
-                      <div class="mp-ivt"><sc-if value="{{ im.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ im.url }}" controls="controls" preload="metadata" style="background:#000;"></video></sc-if><sc-if value="{{ im.notVid }}" hint-placeholder-val="{{ true }}"><img src="{{ im.url }}"></sc-if></div>
-                    </sc-for></div>
+                    <div style="position:relative;">
+                      <div id="mpCsIvStage" class="{{ csDetail.stageClass }}" onScroll="{{ csDetail.onStageScroll }}"><sc-for list="{{ csDetail.images }}" as="im" hint-placeholder-count="1">
+                        <div class="mp-ivt"><sc-if value="{{ im.vid }}" hint-placeholder-val="{{ false }}"><video src="{{ im.url }}" controls="controls" preload="metadata" style="background:#000;"></video></sc-if><sc-if value="{{ im.notVid }}" hint-placeholder-val="{{ true }}"><img src="{{ im.url }}"></sc-if></div>
+                      </sc-for></div>
+                      <sc-if value="{{ csDetail.scrollNav }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ csDetail.onImgPrev }}" class="mp-csnav mp-csnav-l" title="รูปก่อนหน้า">‹</button>
+                        <button onClick="{{ csDetail.onImgNext }}" class="mp-csnav mp-csnav-r" title="รูปถัดไป">›</button>
+                        <span id="mpCsCounter" class="mp-cscount">{{ csDetail.imgCounter }}</span>
+                      </sc-if>
+                    </div>
+                    <sc-if value="{{ csDetail.scrollNav }}" hint-placeholder-val="{{ false }}"><div style="text-align:center; font-size:12px; font-weight:600; color:#6366F1; margin-top:7px;">⟵ ปัดหรือกดลูกศรเพื่อดูรูปถัดไป ⟶</div></sc-if>
                   </div>
                 </sc-if>
                 <sc-if value="{{ csDetail.noImgs }}" hint-placeholder-val="{{ true }}"><div style="font-size:16px; font-weight:800; color:#B45309; background:#FEF3C7; border:1.5px solid #FCD34D; border-radius:12px; padding:20px 16px; text-align:center; line-height:1.4;">🖼️ ยังไม่มีรูปงานที่เสร็จแล้ว</div></sc-if>
@@ -1854,7 +1871,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cw';
+    this.APP_VERSION='2026-08-24cx';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2553,6 +2570,13 @@ class Component extends DCLogic {
       out.csDetail.manyImgs=allImgs.length>1;
       out.csDetail.mScrollStyle=_csMs(_cv==='scroll'); out.csDetail.mAllStyle=_csMs(_cv==='all'); out.csDetail.mGridStyle=_csMs(_cv==='grid');
       out.csDetail.onViewScroll=()=>this.setState({csImgView:'scroll'}); out.csDetail.onViewAll=()=>this.setState({csImgView:'all'}); out.csDetail.onViewGrid=()=>this.setState({csImgView:'grid'});
+      // โหมดเลื่อน: ลูกศรซ้าย-ขวา + ป้ายบอกจำนวนรูป ให้เห็นชัดว่าปัดดูรูปถัดไปได้
+      out.csDetail.scrollNav=(_cv==='scroll' && allImgs.length>1);
+      const _nImg=allImgs.length;
+      out.csDetail.imgCounter='1 / '+_nImg;
+      out.csDetail.onImgPrev=()=>{ const el=document.getElementById('mpCsIvStage'); if(el) el.scrollBy({left:-el.clientWidth, behavior:'smooth'}); };
+      out.csDetail.onImgNext=()=>{ const el=document.getElementById('mpCsIvStage'); if(el) el.scrollBy({left:el.clientWidth, behavior:'smooth'}); };
+      out.csDetail.onStageScroll=(e)=>{ const el=e.target; const i=Math.round(el.scrollLeft/Math.max(1,el.clientWidth))+1; const c=document.getElementById('mpCsCounter'); if(c) c.textContent=Math.min(i,_nImg)+' / '+_nImg; };
     } else { out.csDetailOpen=false; out.csDetail=null; }
     return out;
   }
