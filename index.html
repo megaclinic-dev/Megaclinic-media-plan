@@ -1494,7 +1494,7 @@
           <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
             <div style="{{ formApproveFullStyle }}"><span style="{{ formApprovePillStyle }}">{{ formApproveLabel }}</span><button onClick="{{ onToggleApprove }}" style="{{ formApproveFullBtnStyle }}">{{ formApproveBtnLabel }}</button></div>
           </sc-if>
-          <div class="mp-form2col{{ gLockDetail }}{{ cLockDetail }}"><div class="mp-f2l">
+          <div class="mp-form2col{{ gLockDetail }}{{ cLockDetail }}{{ ciLock }}"><div class="mp-f2l">
             <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">ชื่องาน <span class="rq" style="color:#EF4444;">*</span></span><input class="mp-req" value="{{ form.title }}" onChange="{{ onFTitle }}" placeholder="เช่น โปรโมชั่นกลางเดือน" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
             <div style="border:1.5px solid #FBCFE8; background:#FDF2F8; border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:8px;"><button class="mp-gview" onClick="{{ onToggleBrief }}" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; background:transparent; border:none; padding:0; cursor:pointer;"><span style="font-size:12.5px; font-weight:700; color:#DB2777;">บรีฟละเอียด</span><span style="font-size:11px; font-weight:800; color:#DB2777; background:#fff; border:1px solid #FBCFE8; border-radius:99px; padding:3px 10px;">{{ briefToggleLabel }}</span></button><sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="5" placeholder="" style="width:100%; font-size:14px; padding:12px; border:1px solid #FBCFE8; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A; background:#fff;"></textarea><label style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; font-size:12.5px; font-weight:700; color:#DB2777; background:#fff; border:1.5px dashed #FBCFE8; border-radius:10px; padding:14px 12px; cursor:pointer;">＋ แนบรูปบรีฟ<span style="font-size:10.5px; font-weight:500; color:#DB2777; opacity:.75;">(ลากวางรูป / หรือวางลิงก์รูป)</span><input type="file" accept="image/*" multiple onChange="{{ onUploadBriefImg }}" style="display:none;"></label><sc-if value="{{ briefImgHas }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:10px;"><sc-for list="{{ briefImgList }}" as="im" hint-placeholder-count="0"><div draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid #FBCFE8; background:#fff; cursor:grab;"><img src="{{ im.data }}" draggable="false" style="width:100%; height:auto; display:block;"><span title="ลากเพื่อสลับลำดับ" style="position:absolute; top:4px; left:4px; width:22px; height:22px; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;">⠿</span><button onClick="{{ im.onDownload }}" title="ดาวน์โหลดรูปนี้" style="position:absolute; bottom:4px; left:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer;">⬇</button><button onClick="{{ im.onRemove }}" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; cursor:pointer;">✕</button></div></sc-for></div></sc-if></sc-if></div>
             <sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><div style="background:#FDF2F8; border:1px solid #FBCFE8; border-radius:12px; padding:11px 12px;">
@@ -1634,9 +1634,9 @@
           </sc-if>
           </sc-if>
           <sc-if value="{{ tabStatus }}" hint-placeholder-val="{{ false }}">
-            <div class="{{ gLockStatus }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+            <div class="{{ lockStatusCls }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
               <div style="font-size:12.5px; color:#0E7C5A; background:#E7F8F1; border:1px solid #BFEBD8; border-radius:10px; padding:9px 12px; line-height:1.5;">👥 กรอกโดย <b>Creative / Graphic</b> · <b>Strategy/PM</b> แก้ได้ — แก้ได้ทั้ง 2 มุมมองนี้</div>
-              <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">สถานะงาน <sc-if value="{{ reqStrict }}" hint-placeholder-val="{{ true }}"><span class="rq" style="color:#EF4444;">*</span></sc-if></span><div style="display:flex; gap:8px; flex-wrap:wrap;"><sc-for list="{{ statusPick }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
+              <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">สถานะงาน <sc-if value="{{ reqStatus }}" hint-placeholder-val="{{ true }}"><span class="rq" style="color:#EF4444;">*</span></sc-if></span><div style="display:flex; gap:8px; flex-wrap:wrap;"><sc-for list="{{ statusPick }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
               <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:#4F46E5; background:#EEF2FF; border:1px dashed #C7D2FE; border-radius:10px; padding:11px 16px; cursor:pointer; align-self:flex-start; white-space:nowrap; width:auto; flex-shrink:0;">＋ อัปโหลดรูปงาน (AW / VDO)<input type="file" accept="image/*,video/*" multiple onChange="{{ onUploadAW }}" style="display:none;"></label>
               <div style="font-size:11px; color:#94A3B8; margin-top:-6px;">หรือ <b>ลากไฟล์มาวาง</b> ในหน้านี้ได้เลย (รูป/วิดีโอ)</div>
@@ -1675,7 +1675,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ tabAW }}" hint-placeholder-val="{{ false }}">
-            <div class="{{ gLockOther }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+            <div class="{{ lockOtherCls }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">สถานะการลงโพส</span>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;"><sc-for list="{{ postStatusPick }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
@@ -1691,7 +1691,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ tabBrief }}" hint-placeholder-val="{{ false }}">
-            <div class="{{ gLockOther }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:16px;">
+            <div class="{{ lockOtherCls }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:16px;">
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:7px;">สถานะ ADS</span>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ briefAdStatusPick }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <sc-if value="{{ adsNoAds }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px; color:#64748B; background:#F8FAFC; border:1px solid #EEF2F6; border-radius:10px; padding:11px 13px; line-height:1.6;">สถานะ <b>"ไม่ยิงแอด"</b> — ไม่ต้องกรอกข้อมูลโฆษณา · ถ้าจะยิงแอด เปลี่ยนสถานะเป็น "ยิงแอด" ด้านบน</div></sc-if>
@@ -1741,7 +1741,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ tabAds }}" hint-placeholder-val="{{ false }}">
-            <div class="{{ gLockOther }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:15px;">
+            <div class="{{ lockOtherCls }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:15px;">
               <sc-if value="{{ canAdsEdit }}" hint-placeholder-val="{{ true }}">
                 <div style="font-size:11px; font-weight:800; letter-spacing:.05em; color:#7C3AED; text-transform:uppercase;">สถานะ & ช่วงเวลายิงแอด</div>
                 <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">Ads Status <span style="color:#94A3B8; font-weight:500;">· ค่าตั้งต้น = Off</span></span>
@@ -1843,14 +1843,14 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cp';
+    this.APP_VERSION='2026-08-24cq';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
     this.mediums = [ {id:'online',label:'Online'}, {id:'offline',label:'Offline'} ];
     this.SIZES = ['1:1 (1080×1080)','4:5 (1080×1350)','9:16 (1080×1920)','16:9 (1920×1080)','Cover / Banner','อื่นๆ'];
     this.jobTypes = [ {id:'online',label:'ช่องทางต่างๆ'}, {id:'central',label:'งานกลาง'}, {id:'kol',label:'KOL'} ];
-    this.positions = ['Creative','Graphic','Planner','Strategy','ADS'];
+    this.positions = ['Creative','Creative Inter','Graphic','Planner','Strategy','ADS'];
     this.CTYPES = ['โปรโมชั่น','ให้ความรู้','รีวิว/รีวิวจริง','Before/After','โปรไฟล์แพทย์','Testimonial','โปรโมทหัตถการ'];
     this.PROCS = ['โบท็อกซ์','ฟิลเลอร์','เลเซอร์','ร้อยไหม','ดูดไขมัน','ทรีตเมนต์ผิว','ปรับรูปหน้า'];
     const saved = this.load();
@@ -1929,6 +1929,9 @@ class Component extends DCLogic {
     if(!s.statuses) s.statuses=this.defaultStatuses();
     if(!s.perms) s.perms=this.defaultPerms();
     if(!s.positions) s.positions=[...new Set([...this.positions, ...(s.people||[]).map(p=>p.position).filter(Boolean)])];
+    // ตำแหน่ง Creative Inter: ให้มีในรายการ + โคลนสิทธิ์หน้าจาก Creative (เหมือน Creative ปกติทุกหน้า; สิทธิ์เพิ่ม/แก้งานพิเศษคุมที่โค้ดตามตำแหน่ง)
+    if(s.positions && s.positions.indexOf('Creative Inter')<0) s.positions=[...s.positions,'Creative Inter'];
+    if(s.perms && !s.perms['Creative Inter']){ const _src=s.perms['Creative']; if(_src) s.perms['Creative Inter']=JSON.parse(JSON.stringify(_src)); }
     s.perms=this.ensureTeamAccess(s.perms, s.positions, s.people);
     this.migrateFormats(s);
     return s; } catch(e){ return null; } }
@@ -2130,7 +2133,8 @@ class Component extends DCLogic {
 
   setJobType(v){ this.setState(s=>{ const form={ ...s.form, jobType:v, _err:'' }; const k=(form.medium==='offline')?'offline':'online'; if(!s.channels.some(c=>c.id===form.ch&&(c.kind||'online')===k&&(c.jobcat||'online')===v)){ const fc=s.channels.find(c=>(c.kind||'online')===k&&(c.jobcat||'online')===v); form.ch=fc?fc.id:''; } return { form }; }); }
   blankTask(over){ const S=this.state; const jt=(S.fJob!=='all'?S.fJob:'online'); const firstCh=(S.channels.find(c=>(c.kind||'online')==='online'&&(c.jobcat||'online')===jt)||{}).id||'';
-    const base={ title:'', ch:firstCh, date:S.selDate||'2026-07-08', time:'', creative:'', graphic:'', jobType:jt, status:(S.statuses[0]||{}).id||'todo', medium:'online', delivery:'', branchQty:{}, format:'', size:'', resize:false, ctype:'', proc:'', procs:[], imgDesc:'', imgComment:'', caption:'', details:'', storyboard:'', link:'', postLink:'', lineBounce:'', postStatus:'notset', approved:false, briefLinks:[], briefImages:[], images:[], aw:[], start:(S.selDate||'2026-07-08'), brief:this.blankBrief(), funres:this.blankFunnel(), tab:'detail' };
+    const _apB=((S.people.find(p=>p.id===S.actor)||{}).position)||''; const _ciB=(_apB==='Creative Inter'); // Creative Inter: งานใหม่เป็นของตัวเอง + Approved ทันที (ไม่ต้องรอใคร approve → Graphic เห็นเลย)
+    const base={ title:'', ch:firstCh, date:S.selDate||'2026-07-08', time:'', creative:(_ciB?S.actor:''), graphic:'', jobType:jt, status:(S.statuses[0]||{}).id||'todo', medium:'online', delivery:'', branchQty:{}, format:'', size:'', resize:false, ctype:'', proc:'', procs:[], imgDesc:'', imgComment:'', caption:'', details:'', storyboard:'', link:'', postLink:'', lineBounce:'', postStatus:'notset', approved:(_ciB?true:false), briefLinks:[], briefImages:[], images:[], aw:[], start:(S.selDate||'2026-07-08'), brief:this.blankBrief(), funres:this.blankFunnel(), tab:'detail' };
     base.brief.adStatus=((S.adStatuses.find(s=>this.isNoAds(s))||S.adStatuses[0]||{}).id)||'';
     const o=Object.assign(base, over||{});
     const chObj=S.channels.find(c=>c.id===o.ch);
@@ -2568,10 +2572,11 @@ class Component extends DCLogic {
     if(!this._loadComplete){ const w='⚠️ ข้อมูลยังโหลดไม่ครบ ระบบกำลังโหลดใหม่เพื่อกันข้อมูลหาย กรุณารอ 2–3 วินาทีแล้วกดเซฟอีกครั้ง'; if(f){ this.setState({ form:{ ...f, _err:w } }); } else { alert(w); } try{ this._retryLoad&&this._retryLoad(); }catch(e){} return; }
     const chName=id=>id==='other'?'อื่นๆ':(S.channels.find(c=>c.id===id)||{}).name;
     if (m.kind==='task'){
-      const _apos=((S.people.find(p=>p.id===S.actor)||{}).position)||''; const _relax=(_apos==='PM'||_apos==='Strategy');
+      const _apos=((S.people.find(p=>p.id===S.actor)||{}).position)||''; const _relax=(_apos==='PM'||_apos==='Strategy'); const _ciA=(_apos==='Creative Inter');
       var req = _relax
         ? [['title','ชื่องาน'],['medium','งาน Online/Offline'],['jobType','ประเภทงาน'],['ctype','ประเภทคอนเทนต์'],['ch','ช่องทาง'],['date','วันลงงาน'],['creative','Creative'],['format','รูปแบบงาน']]
         : [['title','ชื่องาน'],['medium','งาน Online/Offline'],['jobType','ประเภทงาน'],['ctype','ประเภทคอนเทนต์'],['ch','ช่องทาง'],['date','วันลงงาน'],['time','เวลาลงงาน'],['creative','Creative'],['graphic','Graphic'],['status','สถานะ'],['format','รูปแบบงาน']];
+      if(_ciA){ req=req.filter(function(x){ return x[0]!=='status'; }); } // Creative Inter: ไม่บังคับสถานะงาน (ที่เหลือบังคับตามรายการ)
       var miss=req.filter(function(x){ var v=f[x[0]]; return !v || (typeof v==='string' && !v.trim()); }).map(function(x){ return x[1]; });
       if(!_relax && !this.procIds(f).length) miss.push('หัตถการ');
       if(miss.length){ this.setState({ form:{ ...f, _err:'กรุณากรอกให้ครบ: '+miss.join(', ') } }); return; }
@@ -2754,7 +2759,7 @@ class Component extends DCLogic {
     const ctMap={}; S.contentTypes.forEach(c=>ctMap[c.id]=c);
     const prMap={}; S.procedures.forEach(c=>prMap[c.id]=c);
     const init=n=>(n||'').slice(0,2).toUpperCase();
-    const getP=(pos,area,act)=>{ const p=(S.perms||{})[pos]; if(!p||!p[area]) return false; return p[area][act]!==false; };
+    const getP=(pos,area,act)=>{ let p=(S.perms||{})[pos]; if(!p && pos==='Creative Inter') p=(S.perms||{})['Creative']; /* Creative Inter: สิทธิ์หน้าเหมือน Creative ปกติ (ถ้ายังไม่ตั้งแยก) */ if(!p||!p[area]) return false; return p[area][act]!==false; };
     const actorPos=(pMap[S.actor]||{}).position||'';
     const _relaxForm=(actorPos==='PM'||actorPos==='Strategy');
     const can=(area,act)=>getP(actorPos,area,act);
@@ -3272,6 +3277,24 @@ class Component extends DCLogic {
     const cLockDetail = _isCreative ? ' mp-glock mp-cform' : '';
     const cBannerStyle = _fApproved ? gApprovedBarStyle : gPendingBarStyle;
     const cBannerLabel = '🎨 Draft / Storyboard · '+(_fApproved?'✅ Approved แล้ว':'⏳ รอ Approve');
+    // ===== สิทธิ์ตำแหน่ง Creative Inter (actorPos==='Creative Inter') =====
+    // เหมือน Creative ปกติในหน้าอื่น แต่ในแผนงาน/ปฏิทิน: เพิ่ม/แก้งานตัวเองได้เต็ม, ไม่มี approve, ขึ้นให้ Graphic เห็นเลย
+    // "งานของตัวเอง" = งานที่ช่อง Creative เป็นคนตำแหน่ง Creative Inter (หรือกำลังเพิ่มใหม่) · งานของ Creative ปกติ/คนอื่น → ดูอย่างเดียว
+    const _isCreativeInter = (actorPos==='Creative Inter');
+    const _ciTaskPos = ((S.people.find(p=>p.id===f.creative)||{}).position)||'';
+    const _ciOwned = _isCreativeInter && ( (!!m && m.mode==='add') || _ciTaskPos==='Creative Inter' );
+    const _ciViewOnly = _isCreativeInter && !!m && m.kind==='task' && m.mode==='edit' && !_ciOwned;
+    const ciLock = _ciViewOnly ? ' mp-glock' : '';
+    // รวม lock เป็น binding เดียวต่อแท็บ (DC framework ล็อกไม่ติดถ้า class เป็น {{ }} ล้วนหลายตัว)
+    const lockStatusCls = gLockStatus + ciLock;
+    const lockOtherCls = gLockOther + ciLock;
+    const _ciPeople = S.people.filter(p=>!p.left && p.position==='Creative Inter');
+    let creativePick = personPick;
+    if(_isCreativeInter){
+      creativePick = [{ value:'', label:'— ไม่ระบุ —' }, ..._ciPeople.map(p=>({ value:p.id, label:p.name+' · '+p.position }))];
+      const _curCrv = S.people.find(p=>p.id===f.creative); // เปิดดูงานคนอื่น (ล็อก) → คงชื่อ Creative เดิมให้โชว์ ไม่ให้ว่าง
+      if(_curCrv && !creativePick.some(o=>o.value===_curCrv.id)) creativePick.push({ value:_curCrv.id, label:_curCrv.name+' · '+_curCrv.position });
+    }
     // --- บรีฟละเอียด: ลิงก์แนบ (สูงสุด 5, กดเปิดได้) ---
     const _blinks=Array.isArray(f.briefLinks)?f.briefLinks:[];
     const briefLinkRows=_blinks.map((u,i)=>({ value:u,
@@ -3342,8 +3365,9 @@ class Component extends DCLogic {
       actorName:actorP.name||'', actorPosition:actorP.position||'', actorColor:actorP.color||'#4F46E5', actorInit:init(actorP.name),
       isAdmin:can('team','edit'), forceReload:()=>this.doForceReload(),
       taskTabs, sumTitle, sumChannel, sumDateTime, sumCreative, sumGraphic, sumFormat, formSummaryOpen, formSummaryBtnLabel, onToggleFormSummary,
-      isGraphic:_isGraphic, gPending:_gPending, notGPending:!_gPending, gInfo:_gInfo, gLockDetail, gLockOther, gLockStatus, gPendingBarStyle, gApprovedBarStyle, gApprovedTop:(_isGraphic&&!_gPending&&_fApproved), showDraftBar:(!_isGraphic&&!_isCreative), showResizeBtn:(!_isGraphic&&!_isCreative), gShowResizeBadge:((_isGraphic||_isCreative)&&!!f.resize), csLock:(_isGraphic?'mp-glock':''),
+      isGraphic:_isGraphic, gPending:_gPending, notGPending:!_gPending, gInfo:_gInfo, gLockDetail, gLockOther, gLockStatus, gPendingBarStyle, gApprovedBarStyle, gApprovedTop:(_isGraphic&&!_gPending&&_fApproved), showDraftBar:(!_isGraphic&&!_isCreative&&!_isCreativeInter), showResizeBtn:(!_isGraphic&&!_isCreative), gShowResizeBadge:((_isGraphic||_isCreative)&&!!f.resize), csLock:(_isGraphic?'mp-glock':''),
       isCreative:_isCreative, cLockDetail, cBannerTop:_isCreative, cBannerStyle, cBannerLabel, cTimeOpen:_cTimeOpen, cTimeClosed:!_cTimeOpen, showApproveFilter:_canApvFilter, cEditDelivery:(_isCreative?'mp-cedit':''), cUpRight:(_isCreative?' mp-cup':''),
+      isCreativeInter:_isCreativeInter, ciLock, lockStatusCls, lockOtherCls,
       cmtNew:_cmtNew, tabDetail:formTab==='detail', tabImages:formTab==='images', tabStatus:formTab==='status', tabAW:formTab==='aw', tabBrief:formTab==='brief', tabAds:formTab==='adstab',
       briefLinkRows, briefLinkCount, briefLinkCanAdd, briefLinkFull, onBriefLinkAdd:()=>{ const a=((this.state.form.briefLinks)||[]).slice(); if(a.length<5){ a.push(''); this.setF('briefLinks', a); } }, draftBarLabel, draftBarStyle,
       canAdsEdit:can('adstab','edit'), adsReadonly:!can('adstab','edit'),
@@ -3389,8 +3413,8 @@ class Component extends DCLogic {
       statMin:!!S.statMin, statBtnLabel:(S.statMin?'🔽 แสดงสรุปงาน':'🔼 ซ่อนสรุปงาน'), statBtnStyle:'font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;', onToggleStatMin:()=>this.toggleStatMin(),
       sumMin:!!S.sumMin, sumBtnCaret:(S.sumMin?'»':'«'), onToggleSumMin:()=>this.toggleSumMin(), planSumCtype, planSumProc, planSumFormat, planSumEmpty, planSumActive, onClearSum:()=>this.clearSumFilters(),
       newPos:S.newPos, onNewPos:e=>this.setState({ newPos:e.target.value }), onNewPosKey:e=>{ if(e.key==='Enter') this.addPosition(); }, addPosition:()=>this.addPosition(),
-      canTeamEdit:can('team','edit'), canTeamDel:can('team','del'), canChEdit:can('channels','edit'), canChDel:can('channels','del'), canCtEdit:can('content','edit'), canCtDel:can('content','del'), canPrEdit:can('procedure','edit'), canPrDel:can('procedure','del'), canStEdit:can('status','edit'), canStDel:can('status','del'), canSaveTask:(_isGraphic ? (formTab==='status' && _fApproved) : can(curArea,'edit')),
-      reqStrict:!_relaxForm, reqRelax:_relaxForm,
+      canTeamEdit:can('team','edit'), canTeamDel:can('team','del'), canChEdit:can('channels','edit'), canChDel:can('channels','del'), canCtEdit:can('content','edit'), canCtDel:can('content','del'), canPrEdit:can('procedure','edit'), canPrDel:can('procedure','del'), canStEdit:can('status','edit'), canStDel:can('status','del'), canSaveTask:(_isGraphic ? (formTab==='status' && _fApproved) : (_ciViewOnly ? false : can(curArea,'edit'))),
+      reqStrict:!_relaxForm, reqRelax:_relaxForm, reqStatus:(!_relaxForm && !_isCreativeInter),
       navSections, chipViewTabs, actor:S.actor, people:S.people,
       viewTitle:titles[S.view][0], viewSubtitle:titles[S.view][1],
       syncText:({saving:'⟳ กำลังบันทึก…',saved:'✓ บันทึกแล้ว',error:'⚠ บันทึกไม่สำเร็จ กำลังลองใหม่'}[S.syncStatus||'idle'])||'', syncShow:!!({saving:1,saved:1,error:1}[S.syncStatus]), syncColor:({saving:'#B45309',saved:'#15803D',error:'#B91C1C'}[S.syncStatus])||'#64748B', syncBg:({saving:'#FEF3C7',saved:'#F0FDF4',error:'#FEF2F2'}[S.syncStatus])||'#fff',
@@ -3438,9 +3462,9 @@ class Component extends DCLogic {
       showTagDates, onFTagStart:e=>this.setF('start',e.target.value), onFTagExpiry:e=>this.setF('expiry',e.target.value),
       form:f, saveModal:()=>this.saveModal(),
       canDeleteTask:!!m&&m.kind==='task'&&m.mode==='edit'&&can(curArea,'del'), deleteTaskFromForm:()=>{ const t=S.tasks.find(x=>x.id===f.id); if(t) this.askDeleteTask(t); },
-      canCopyTask:!!m&&m.kind==='task'&&m.mode==='edit'&&can(curArea,'edit')&&!_isGraphic&&!_isCreative, copyFromForm:()=>{ const t=S.tasks.find(x=>x.id===f.id); if(t) this.copyTask(t); },
+      canCopyTask:!!m&&m.kind==='task'&&m.mode==='edit'&&can(curArea,'edit')&&!_isGraphic&&!_isCreative&&!_ciViewOnly, copyFromForm:()=>{ const t=S.tasks.find(x=>x.id===f.id); if(t) this.copyTask(t); },
       channelOpts, formatOpts, contentOpts, statusPick, postStatusPick, palette, positionOpts:positionsUsed, groupOpts,
-      cbChannel:this._mkCb('form.ch', f.ch, channelOpts, v=>this.setF('ch',v)), cbCtype:this._mkCb('form.ctype', f.ctype, contentOpts, v=>this.setF('ctype',v)), cbCreative:this._mkCb('form.creative', f.creative, personPick, v=>this.setF('creative',v)), cbGraphic:this._mkCb('form.graphic', f.graphic, personPick, v=>this.setF('graphic',v)), cbFormat:this._mkCb('form.format', f.format, formatOpts, v=>this.setF('format',v)), cbSize:this._mkCb('form.size', f.size, sizeOpts, v=>this.setF('size',v)),
+      cbChannel:this._mkCb('form.ch', f.ch, channelOpts, v=>this.setF('ch',v)), cbCtype:this._mkCb('form.ctype', f.ctype, contentOpts, v=>this.setF('ctype',v)), cbCreative:this._mkCb('form.creative', f.creative, creativePick, v=>this.setF('creative',v)), cbGraphic:this._mkCb('form.graphic', f.graphic, personPick, v=>this.setF('graphic',v)), cbFormat:this._mkCb('form.format', f.format, formatOpts, v=>this.setF('format',v)), cbSize:this._mkCb('form.size', f.size, sizeOpts, v=>this.setF('size',v)),
       onFTitle:e=>this.setF('title',e.target.value), onFChannel:e=>this.setF('ch',e.target.value), onFDate:e=>this.setF('date',e.target.value),
       tpOpen:!!S.tpOpen, onTpToggle:()=>this.setState({tpOpen:!this.state.tpOpen}), onTpClose:()=>this.setState({tpOpen:false}), onTpFocus:()=>{ if(!this.state.tpOpen) this.setState({tpOpen:true}); },
       tpText:((f.time||'').replace(':','.')),
