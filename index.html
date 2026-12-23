@@ -53,10 +53,11 @@
   .mp-cform .mp-cedit, .mp-cform .mp-cedit * { pointer-events: auto !important; }
   .mp-cform .mp-cedit input, .mp-cform .mp-cedit textarea, .mp-cform .mp-cedit select { background: #fff !important; color: #0F172A !important; }
   .mp-cform .mp-cedit button { opacity: 1 !important; cursor: pointer !important; }
-  .mp-cform .mp-cedit { background: #FFFBEB !important; border-radius: 12px !important; box-shadow: 0 0 0 2px #FBBF24 !important; padding: 11px 12px !important; }
+  /* ช่องที่ Creative กรอกได้ — ใช้สไตล์เดียวกับ required ของ Planning/Strategy (.mp-req): ครีมอ่อน + แถบซ้ายอำพัน */
+  .mp-cform .mp-cedit { background: #FFFCF3 !important; border: 1px solid #F0DFB6 !important; border-left: 3px solid #EAC98A !important; border-radius: 10px !important; box-shadow: none !important; padding: 11px 12px !important; }
   .mp-cform .mp-cedit .rq { display: inline !important; }  /* โชว์ * เฉพาะช่องบังคับที่ Creative กรอกได้ */
-  /* ช่องล็อกที่จับคู่กับช่องเหลือง → ใส่กรอบเทาให้ขนาดเท่ากัน */
-  .mp-cform .mp-clkframe { background: #F8FAFC !important; border-radius: 12px !important; box-shadow: 0 0 0 1.5px #E2E8F0 !important; padding: 11px 12px !important; }
+  /* ช่องล็อกที่จับคู่กับช่องกรอก → กรอบเทาเบาๆ ขนาดเท่ากัน */
+  .mp-cform .mp-clkframe { background: #F8FAFC !important; border: 1px solid #E2E8F0 !important; border-left: 3px solid #CBD5E1 !important; border-radius: 10px !important; box-shadow: none !important; padding: 11px 12px !important; }
   /* Creative: ปลดล็อกคอลัมน์ Draft ขวา (อัปโหลดไฟล์/ลิงก์/แกลเลอรี) แบบไม่ไฮไลต์ */
   .mp-cform .mp-cup, .mp-cform .mp-cup * { pointer-events: auto !important; opacity: 1 !important; }
   .mp-cform .mp-cup label, .mp-cform .mp-cup button { cursor: pointer !important; }
@@ -1838,7 +1839,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cn';
+    this.APP_VERSION='2026-08-24co';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
