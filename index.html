@@ -1452,10 +1452,10 @@
         </sc-if>
 
         <sc-if value="{{ isTaskForm }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ formSummaryOpen }}" hint-placeholder-val="{{ false }}"><div style="margin:10px 12px 2px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:9px 13px; font-size:12.5px; color:#475569; line-height:1.9;"><b style="color:#0F172A;">{{ sumTitle }}</b> · {{ sumChannel }} · 📅 {{ sumDateTime }} · 🎨 {{ sumCreative }} · 🖌️ {{ sumGraphic }} · 🎬 {{ sumFormat }}</div></sc-if>
           <div style="display:flex; gap:3px; padding:7px 10px 0; border-bottom:1px solid #EEF2F6; overflow-x:auto; flex-shrink:0;">
             <sc-for list="{{ taskTabs }}" as="tb" hint-placeholder-count="5"><button onClick="{{ tb.onClick }}" style="{{ tb.style }}">{{ tb.label }}<sc-if value="{{ tb.hasNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:3px; right:4px; width:8px; height:8px; border-radius:50%; background:#EF4444; box-shadow:0 0 0 2px #fff;"></span></sc-if></button></sc-for>
           </div>
-          <sc-if value="{{ formSummaryOpen }}" hint-placeholder-val="{{ false }}"><div style="margin:9px 12px 0; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:9px 13px; font-size:12.5px; color:#475569; line-height:1.9;"><b style="color:#0F172A;">{{ sumTitle }}</b> · {{ sumChannel }} · 📅 {{ sumDateTime }} · 🎨 {{ sumCreative }} · 🖌️ {{ sumGraphic }} · 🎬 {{ sumFormat }}</div></sc-if>
           <sc-if value="{{ tabDetail }}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
             <div style="{{ formApproveFullStyle }}"><span style="{{ formApprovePillStyle }}">{{ formApproveLabel }}</span><button onClick="{{ onToggleApprove }}" style="{{ formApproveFullBtnStyle }}">{{ formApproveBtnLabel }}</button></div>
@@ -1806,7 +1806,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bz';
+    this.APP_VERSION='2026-08-24ca';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
