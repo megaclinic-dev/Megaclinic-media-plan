@@ -116,7 +116,7 @@
   .mp-iv-stage.all > .mp-ivt > img, .mp-iv-stage.all > .mp-ivt > video { height: auto; }
   .mp-iv-stage.grid > .mp-ivt > img, .mp-iv-stage.grid > .mp-ivt > video { height: 100%; object-fit: contain; }
   .mp-iv-ro .mp-ivt { cursor: default; }
-  .mp-iv-stage.mp-iv-ro.scroll > .mp-ivt { flex: 0 0 min(360px, 88%); }
+  .mp-iv-stage.mp-iv-ro.scroll > .mp-ivt { flex: 0 0 100%; }
   .mp-ivt-grip { position: absolute; top: 8px; left: 10px; font-size: 13px; color: #fff; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
   .mp-ivt-no { position: absolute; top: 7px; right: 10px; font-size: 11px; color: #475569; font-weight: 800; background: rgba(255,255,255,.82); border-radius: 7px; padding: 1px 7px; }
   .mp-ivt-acts { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px; }
@@ -1854,7 +1854,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cu';
+    this.APP_VERSION='2026-08-24cv';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
