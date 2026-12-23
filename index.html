@@ -40,6 +40,9 @@
   .mp-hamb { display: none; }
   .mp-overlay { display: none; }
   .mp-stickybar { position: sticky; top: -22px; z-index: 15; background: #F1F5F9; margin: 0 -26px; padding: 20px 26px 12px; border-bottom: 1px solid #E2E8F0; box-shadow: 0 6px 10px -8px rgba(15,23,42,.18); }
+  .mp-glock input, .mp-glock textarea, .mp-glock select { pointer-events: none !important; background: #F1F5F9 !important; color: #475569 !important; }
+  .mp-glock button, .mp-glock label[style*="cursor:pointer"] { pointer-events: none !important; opacity: .5 !important; cursor: default !important; }
+  .mp-glock a { pointer-events: auto; }
   @media (max-width: 860px) {
     .mp-sidebar { position: fixed !important; left: 0; top: 0; bottom: 0; height: 100vh !important; z-index: 60; transform: translateX(-100%); transition: transform .22s ease; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
     .mp-root.mp-nav-open .mp-sidebar { transform: translateX(0); }
@@ -1420,7 +1423,7 @@
                 <sc-if value="{{ csDetail.hasDocs }}" hint-placeholder-val="{{ false }}"><div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">Doctor Name</div><div><sc-for list="{{ csDetail.docs }}" as="x" hint-placeholder-count="1"><span style="display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:7px; margin:0 4px 4px 0; background:#E1F5EE; color:#0F6E56;">{{ x.name }}<sc-if value="{{ x.hasWno }}" hint-placeholder-val="{{ false }}"> · {{ x.wno }}</sc-if></span></sc-for></div></div></sc-if>
                 <div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">Link ที่ลงงาน</div><sc-if value="{{ csDetail.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ csDetail.link }}" target="_blank" style="font-size:13px; font-weight:700; color:#4F46E5; word-break:break-all;">↗ {{ csDetail.link }}</a></sc-if><sc-if value="{{ csDetail.noLink }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; color:#94A3B8;">—</span></sc-if></div>
                 <div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">Creative ที่ทำ</div><div style="font-size:14px; font-weight:600; color:#0F172A; line-height:1.5;">🎨 {{ csDetail.creative }}</div></div>
-                <div style="border-top:1px dashed #E2E8F0; padding-top:13px; margin-top:3px;">
+                <div class="{{ csLock }}" style="border-top:1px dashed #E2E8F0; padding-top:13px; margin-top:3px;">
                   <div style="font-size:11px; font-weight:800; color:#4F46E5; margin-bottom:8px;">💬 ก้อนตอบ <span style="color:#94A3B8; font-weight:500;">· CS กรอกได้ · บันทึกอัตโนมัติ</span></div>
                   <div style="font-size:10px; font-weight:800; color:#94A3B8; margin-bottom:4px;">ก้อนตอบ 1</div>
                   <textarea id="csReply1" value="{{ csDetail.reply1 }}" onChange="{{ csDetail.onReply1 }}" rows="3" placeholder="พิมพ์ก้อนตอบสำหรับลูกค้า..." style="width:100%; font-size:13px; padding:9px 11px; border:1px solid #C7D2FE; border-radius:9px; resize:vertical; line-height:1.6; color:#0F172A; margin-bottom:10px; background:#FBFCFF;"></textarea>
@@ -1454,15 +1457,17 @@
           </div>
         </sc-if>
 
-        <sc-if value="{{ isTaskForm }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ showTaskTabs }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex; gap:3px; padding:7px 10px 0; border-bottom:1px solid #EEF2F6; overflow-x:auto; flex-shrink:0;">
             <sc-for list="{{ taskTabs }}" as="tb" hint-placeholder-count="5"><button onClick="{{ tb.onClick }}" style="{{ tb.style }}">{{ tb.label }}<sc-if value="{{ tb.hasNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:3px; right:4px; width:8px; height:8px; border-radius:50%; background:#EF4444; box-shadow:0 0 0 2px #fff;"></span></sc-if></button></sc-for>
           </div>
           <sc-if value="{{ tabDetail }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ gPending }}" hint-placeholder-val="{{ false }}"><div style="padding:22px; display:flex; flex-direction:column; gap:16px; overflow-y:auto;"><div style="{{ gPendingBarStyle }}">🎨 Draft / Storyboard · ⏳ รอ Approve</div><div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:16px 18px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 22px;"><sc-for list="{{ gInfo }}" as="r" hint-placeholder-count="9"><div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:3px;">{{ r.label }}</div><div style="font-size:14px; font-weight:600; color:#0F172A; line-height:1.4; word-break:break-word;">{{ r.value }}</div></div></sc-for></div></div></sc-if>
+          <sc-if value="{{ notGPending }}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
             <div style="{{ formApproveFullStyle }}"><span style="{{ formApprovePillStyle }}">{{ formApproveLabel }}</span><button onClick="{{ onToggleApprove }}" style="{{ formApproveFullBtnStyle }}">{{ formApproveBtnLabel }}</button></div>
           </sc-if>
-          <div class="mp-form2col"><div class="mp-f2l">
+          <div class="mp-form2col{{ gLockDetail }}"><div class="mp-f2l">
             <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">ชื่องาน <span style="color:#EF4444;">*</span></span><input class="mp-req" value="{{ form.title }}" onChange="{{ onFTitle }}" placeholder="เช่น โปรโมชั่นกลางเดือน" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
             <div style="border:1.5px solid #FBCFE8; background:#FDF2F8; border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:8px;"><button onClick="{{ onToggleBrief }}" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; background:transparent; border:none; padding:0; cursor:pointer;"><span style="font-size:12.5px; font-weight:700; color:#DB2777;">บรีฟละเอียด</span><span style="font-size:11px; font-weight:800; color:#DB2777; background:#fff; border:1px solid #FBCFE8; border-radius:99px; padding:3px 10px;">{{ briefToggleLabel }}</span></button><sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="5" placeholder="" style="width:100%; font-size:14px; padding:12px; border:1px solid #FBCFE8; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A; background:#fff;"></textarea><label style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; font-size:12.5px; font-weight:700; color:#DB2777; background:#fff; border:1.5px dashed #FBCFE8; border-radius:10px; padding:14px 12px; cursor:pointer;">＋ แนบรูปบรีฟ<span style="font-size:10.5px; font-weight:500; color:#DB2777; opacity:.75;">(ลากวางรูป / หรือวางลิงก์รูป)</span><input type="file" accept="image/*" multiple onChange="{{ onUploadBriefImg }}" style="display:none;"></label><sc-if value="{{ briefImgHas }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:10px;"><sc-for list="{{ briefImgList }}" as="im" hint-placeholder-count="0"><div draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid #FBCFE8; background:#fff; cursor:grab;"><img src="{{ im.data }}" draggable="false" style="width:100%; height:auto; display:block;"><span title="ลากเพื่อสลับลำดับ" style="position:absolute; top:4px; left:4px; width:22px; height:22px; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;">⠿</span><button onClick="{{ im.onDownload }}" title="ดาวน์โหลดรูปนี้" style="position:absolute; bottom:4px; left:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer;">⬇</button><button onClick="{{ im.onRemove }}" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; cursor:pointer;">✕</button></div></sc-for></div></sc-if></sc-if></div>
             <sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><div style="background:#FDF2F8; border:1px solid #FBCFE8; border-radius:12px; padding:11px 12px;">
@@ -1559,7 +1564,7 @@
               <label style="flex:1; min-width:140px;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">รูปแบบงาน <span style="color:#EF4444;">*</span></span><div class="mp-cb" style="position:relative;"><input class="mp-req" value="{{ cbFormat.value }}" onInput="{{ cbFormat.onInput }}" onFocus="{{ cbFormat.onFocus }}" placeholder="🔍 พิมพ์ค้นหา / กดเลือก" autocomplete="off" style="width:100%; font-size:14px; padding:10px 34px 10px 12px; border:1px solid #E2E8F0; border-radius:10px; background:#fff;"><button onClick="{{ cbFormat.onToggle }}" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); width:26px; height:26px; border:none; background:transparent; cursor:pointer; font-size:10px; color:#64748B;">▼</button><sc-if value="{{ cbFormat.open }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; top:calc(100% + 3px); left:0; right:0; max-height:200px; overflow-y:auto; background:#fff; border:1px solid #E2E8F0; border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:40;"><sc-for list="{{ cbFormat.list }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.onPick }}" style="display:block; width:100%; text-align:left; padding:9px 12px; border:none; border-bottom:1px solid #F1F5F9; background:transparent; cursor:pointer; font-size:13px;">{{ o.label }}</button></sc-for></div></sc-if></div></label>
               <label style="flex:1; min-width:140px;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">Size งาน</span><div class="mp-cb" style="position:relative;"><input value="{{ cbSize.value }}" onInput="{{ cbSize.onInput }}" onFocus="{{ cbSize.onFocus }}" placeholder="🔍 พิมพ์ค้นหา / กดเลือก" autocomplete="off" style="width:100%; font-size:14px; padding:10px 34px 10px 12px; border:1px solid #E2E8F0; border-radius:10px; background:#fff;"><button onClick="{{ cbSize.onToggle }}" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); width:26px; height:26px; border:none; background:transparent; cursor:pointer; font-size:10px; color:#64748B;">▼</button><sc-if value="{{ cbSize.open }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; top:calc(100% + 3px); left:0; right:0; max-height:200px; overflow-y:auto; background:#fff; border:1px solid #E2E8F0; border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); z-index:40;"><sc-for list="{{ cbSize.list }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.onPick }}" style="display:block; width:100%; text-align:left; padding:9px 12px; border:none; border-bottom:1px solid #F1F5F9; background:transparent; cursor:pointer; font-size:13px;">{{ o.label }}</button></sc-for></div></sc-if></div></label>
             </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><button onClick="{{ onFResize }}" style="{{ resizeBtnStyle }}">{{ resizeBtnLabel }}</button><span style="font-size:11px; color:#94A3B8;">ติ๊กถ้าเป็นงาน Resize — จะแยกนับกับงานปกติ (การ์ดสรุป + Workload)</span></div>
+            <sc-if value="{{ showResizeBtn }}" hint-placeholder-val="{{ true }}"><div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><button onClick="{{ onFResize }}" style="{{ resizeBtnStyle }}">{{ resizeBtnLabel }}</button><span style="font-size:11px; color:#94A3B8;">ติ๊กถ้าเป็นงาน Resize — จะแยกนับกับงานปกติ (การ์ดสรุป + Workload)</span></div></sc-if>
           </div>
           <div class="mp-f2r">
               <div style="{{ draftBarStyle }}">{{ draftBarLabel }}</div>
@@ -1598,8 +1603,9 @@
             </div>
           </div>
           </sc-if>
+          </sc-if>
           <sc-if value="{{ tabStatus }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+            <div class="{{ gLockStatus }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
               <div style="font-size:12.5px; color:#0E7C5A; background:#E7F8F1; border:1px solid #BFEBD8; border-radius:10px; padding:9px 12px; line-height:1.5;">👥 กรอกโดย <b>Creative / Graphic</b> · <b>Strategy/PM</b> แก้ได้ — แก้ได้ทั้ง 2 มุมมองนี้</div>
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">สถานะงาน <sc-if value="{{ reqStrict }}" hint-placeholder-val="{{ true }}"><span style="color:#EF4444;">*</span></sc-if></span><div style="display:flex; gap:8px; flex-wrap:wrap;"><sc-for list="{{ statusPick }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
@@ -1640,7 +1646,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ tabAW }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
+            <div class="{{ gLockOther }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">สถานะการลงโพส</span>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;"><sc-for list="{{ postStatusPick }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
@@ -1656,7 +1662,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ tabBrief }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:16px;">
+            <div class="{{ gLockOther }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:16px;">
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:7px;">สถานะ ADS</span>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;"><sc-for list="{{ briefAdStatusPick }}" as="s" hint-placeholder-count="2"><button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
               <sc-if value="{{ adsNoAds }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px; color:#64748B; background:#F8FAFC; border:1px solid #EEF2F6; border-radius:10px; padding:11px 13px; line-height:1.6;">สถานะ <b>"ไม่ยิงแอด"</b> — ไม่ต้องกรอกข้อมูลโฆษณา · ถ้าจะยิงแอด เปลี่ยนสถานะเป็น "ยิงแอด" ด้านบน</div></sc-if>
@@ -1706,7 +1712,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ tabAds }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:15px;">
+            <div class="{{ gLockOther }}" style="padding:20px 22px; overflow-y:auto; display:flex; flex-direction:column; gap:15px;">
               <sc-if value="{{ canAdsEdit }}" hint-placeholder-val="{{ true }}">
                 <div style="font-size:11px; font-weight:800; letter-spacing:.05em; color:#7C3AED; text-transform:uppercase;">สถานะ & ช่วงเวลายิงแอด</div>
                 <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">Ads Status <span style="color:#94A3B8; font-weight:500;">· ค่าตั้งต้น = Off</span></span>
@@ -1808,7 +1814,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cd';
+    this.APP_VERSION='2026-08-24ce';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2087,7 +2093,7 @@ class Component extends DCLogic {
   async _compressStateImages(){ if(this._shrinkDone) return; this._shrinkDone=true; const S=this.state; let changed=false; const tasks=(S.tasks||[]).map(t=>({ ...t }));
     for(const t of tasks){ for(const fld of ['images','aw','briefImages']){ const arr=t[fld]; if(!Array.isArray(arr)) continue; const na=arr.slice(); for(let i=0;i<na.length;i++){ const it=na[i]; if(it&&typeof it.data==='string'&&it.data.indexOf('data:image')===0&&it.data.length>500000){ const d=await this._compressDataUrl(it.data); if(d&&d.length<it.data.length){ na[i]={ ...it, data:d }; changed=true; } } } t[fld]=na; } }
     if(changed){ this.setState({ tasks:tasks }, ()=>this.persist()); } }
-  addFiles(field, files){ const arr=[...files]; if(!arr.length) return; const MAXMB=500; const okType=f=>/^(image|video)\//.test(f.type||''); const good=arr.filter(f=>okType(f)&&f.size<=MAXMB*1024*1024); const skipped=arr.length-good.length; if(skipped){ this.setState({ modal:{ kind:'confirm', title:'บางไฟล์ไม่ผ่าน', yesLabel:'ตกลง', yesBg:'#EF4444', msg:'รับเฉพาะรูปภาพ/วิดีโอ ขนาดไม่เกิน '+MAXMB+'MB — ข้าม '+skipped+' ไฟล์ที่ไม่ผ่าน', onYes:()=>this.setState({ modal:null }) } }); } if(!good.length) return; const tid=this._ensureFormId(); this._syncSet('saving');
+  addFiles(field, files){ const _S0=this.state; const _ap0=((_S0.people.find(p=>p.id===_S0.actor)||{}).position)||''; if(_ap0==='Graphic'){ const _tab0=(_S0.form||{}).tab||'detail'; const _apr0=((_S0.form||{}).approved!==false); if(!(field==='aw'&&_tab0==='status'&&_apr0)) return; } const arr=[...files]; if(!arr.length) return; const MAXMB=500; const okType=f=>/^(image|video)\//.test(f.type||''); const good=arr.filter(f=>okType(f)&&f.size<=MAXMB*1024*1024); const skipped=arr.length-good.length; if(skipped){ this.setState({ modal:{ kind:'confirm', title:'บางไฟล์ไม่ผ่าน', yesLabel:'ตกลง', yesBg:'#EF4444', msg:'รับเฉพาะรูปภาพ/วิดีโอ ขนาดไม่เกิน '+MAXMB+'MB — ข้าม '+skipped+' ไฟล์ที่ไม่ผ่าน', onYes:()=>this.setState({ modal:null }) } }); } if(!good.length) return; const tid=this._ensureFormId(); this._syncSet('saving');
     Promise.all(good.map((f,idx)=>{ const isImg=(f.type||'').indexOf('image')===0; const prep=isImg?this._compressImage(f):new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f); }); return prep.then(dataUrl=>this._uploadMedia(tid, field, idx, dataUrl, f)); }))
       .then(items=>{ this.setState(s=>({ form:{ ...s.form, [field]:[...(s.form[field]||[]), ...items] } })); this._syncSet('saved'); })
       .catch(e=>{ console.error('[addFiles]',e); this._syncSet('error'); }); }
@@ -2529,6 +2535,7 @@ class Component extends DCLogic {
   normTime(s){ s=String(s==null?'':s).trim().replace(/[．。।：\.]/g,':'); let m=/^(\d{1,2}):(\d{2})$/.exec(s); if(!m){ const d=s.replace(/\D/g,''); if(d.length===3) m=[null,d.slice(0,1),d.slice(1)]; else if(d.length===4) m=[null,d.slice(0,2),d.slice(2)]; } if(!m) return ''; const H=+m[1], M=+m[2]; if(H<0||H>23||M<0||M>59) return ''; return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0'); }
   saveModal(){
     const S=this.state, f=S.form, m=S.modal; if(!m) return;
+    if(m.kind==='task'){ const _ap=((S.people.find(p=>p.id===S.actor)||{}).position)||''; if(_ap==='Graphic'){ const _tab=(f||{}).tab||'detail'; const _apr=((f||{}).approved!==false); if(!(_tab==='status'&&_apr)){ return; } } }
     if(!this._loadComplete){ const w='⚠️ ข้อมูลยังโหลดไม่ครบ ระบบกำลังโหลดใหม่เพื่อกันข้อมูลหาย กรุณารอ 2–3 วินาทีแล้วกดเซฟอีกครั้ง'; if(f){ this.setState({ form:{ ...f, _err:w } }); } else { alert(w); } try{ this._retryLoad&&this._retryLoad(); }catch(e){} return; }
     const chName=id=>id==='other'?'อื่นๆ':(S.channels.find(c=>c.id===id)||{}).name;
     if (m.kind==='task'){
@@ -3124,7 +3131,7 @@ class Component extends DCLogic {
       { title:'ADS', keys:['adStatus','adPostType','adFunnel','adCampaign','adAudience','adObjective','adGender'] },
       { title:'SETTING', keys:['team','perms','history'] }
     ].map(sec=>{
-      const items=sec.keys.filter(k=>{ const a=this.navArea(k); return a==null||can(a,'view'); }).map(mkNav);
+      const items=sec.keys.filter(k=>{ if(actorPos==='Graphic'&&k==='funnelres') return false; const a=this.navArea(k); return a==null||can(a,'view'); }).map(mkNav);
       if(sec.title==null) return { title:null, items, showItems:true };
       const hasCurrent=sec.keys.indexOf(S.view)>=0;
       const open=(navOpen[sec.title]!==undefined)?navOpen[sec.title]:hasCurrent;
@@ -3132,7 +3139,7 @@ class Component extends DCLogic {
         onToggle:()=>this.setState(s=>({ navOpen:{ ...(s.navOpen||{}), [sec.title]:!((s.navOpen&&s.navOpen[sec.title]!==undefined)?s.navOpen[sec.title]:hasCurrent) } })),
         headStyle:'display:flex;align-items:center;width:100%;font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.08em;padding:14px 12px 5px;background:transparent;border:none;cursor:pointer;'+(hasCurrent&&!open?'color:#818CF8;':'') };
     }).filter(sec=>sec.items.length);
-    const curArea=this.navArea(S.view); const viewAllowed=curArea==null||can(curArea,'view');
+    const curArea=this.navArea(S.view); const viewAllowed=(curArea==null||can(curArea,'view'))&&!(actorPos==='Graphic'&&S.view==='funnelres');
     const titles={ mytasks:['สรุปงาน','งานของฉันที่ยังไม่เสร็จ · เรียงตามวันที่ลงงาน'], plan:['แผนงาน Media Plan','ตารางลงงานแต่ละช่องทาง'], adsplan:['แผนงาน ADS','เฉพาะงานที่มี Platform Ads · วางตามวันเปิด/ปิดแอด · คลิกงานเพื่อดู Brief Ads'], table:['ปฏิทินคอนเทนต์','ปฏิทินคอนเทนต์ · แยกสีตามช่องทาง · คลิกวันเพื่อเพิ่มงาน'], report:['สรุปภาพรวม','สรุปตามช่วงเวลาและผู้รับผิดชอบที่เลือก'], funnelres:['ผลโพสต์ตาม Funnel','กรอกผล Awareness → Interest · เฉพาะ Organic'], csview:['CS View','ดูงานทั้งหมดแบบอ่านอย่างเดียว · เลือกช่วงเวลา/มุมมอง · คลิกงานเพื่อดูรายละเอียด'], adstable:['แผนงาน Ads','ตารางบรีฟแอด · 1 แถว/1 Platform · กรอง/ค้นหา · คลิกชื่องานเพื่อเปิดฟอร์ม'], team:['ทีมงาน','จัดการพนักงาน'], perms:['สิทธิ์ตามตำแหน่ง','กำหนดสิทธิ์เข้าถึง/แก้ไข/ลบ แต่ละหน้าตามตำแหน่ง'], channels:['ช่องทาง','จัดการช่องทางที่ลงงาน'], content:['ประเภทคอนเทนต์','เพิ่ม/ลด ประเภทคอนเทนต์ได้เอง · แยก Online/Offline'], procedure:['หัตถการ','เพิ่ม/ลด รายการหัตถการได้เอง · แยก Online/Offline'], format:['รูปแบบงาน','เพิ่ม/ลด รูปแบบงานได้เอง · แยก Online/Offline'], size:['Size งาน','เพิ่ม/ลด ขนาดงานได้เอง · แยก Online/Offline'], branch:['สาขา','สาขาที่ส่งมอบงาน Offline'], status:['สถานะงาน','ตั้งสี/ชื่อสถานะได้อิสระ'], history:['ประวัติการแก้ไข','ใครเพิ่ม/แก้ไข/ลบ อะไร (แก้จาก...เป็น...)'], kol:['KOL / KOC','รายชื่อ KOL/KOC · ตั้งวันเริ่มใช้–วันหมดอายุได้'], doctor:['Doctor Name','รายชื่อแพทย์ · ตั้งวันเริ่มใช้–วันหมดอายุได้'], price:['Price','รายการราคา/แพ็กเกจ · ตั้งวันเริ่มใช้–วันหมดอายุได้'], adPostType:['Post Type','ประเภทโพสต์โฆษณา (เช่น ExT, Dark)'], adFunnel:['Funnel','ระดับ Funnel (เช่น Cold, Warm)'], adCampaign:['Campaign','ประเภทแคมเปญ (เช่น AO, Event)'], adAudience:['Type of Audience','ประเภทกลุ่มเป้าหมายโฆษณา'], adObjective:['Objective','วัตถุประสงค์โฆษณา'], adStatus:['สถานะ ADS','สถานะการยิงโฆษณา (เช่น ยังไม่ได้ยิง / ยิง ADS แล้ว)'], adGender:['Gender','เพศของกลุ่มเป้าหมาย · เลือกในฟอร์ม Brief Ads (ไม่บังคับ)'] };
 
     const m=S.modal, f=S.form||{};
@@ -3207,6 +3214,24 @@ class Component extends DCLogic {
     const formSummaryOpen=!!S.showFormSummary;
     const formSummaryBtnLabel=formSummaryOpen?'◀':'▶';
     const onToggleFormSummary=()=>this.setState(s=>({ showFormSummary:!s.showFormSummary }));
+    // ===== สิทธิ์ตำแหน่ง Graphic (scope เฉพาะ actorPos==='Graphic' เท่านั้น) =====
+    const _isGraphic = (actorPos==='Graphic');
+    const _gPending = _isGraphic && !_fApproved;   // Graphic + งานยังรอ Approve → เห็นข้อมูลจำกัด
+    const _gInfo = _isGraphic ? [
+      { label:'ชื่องาน', value:(f.title||'—') },
+      { label:'งาน Online / Offline', value:((this.mediums.find(x=>x.id===f.medium)||{}).label||'—') },
+      { label:'ประเภทงาน', value:((this.jobTypes.find(x=>x.id===f.jobType)||{}).label||'—') },
+      { label:'ช่องทาง', value:_sName(S.channels,f.ch) },
+      { label:'วันลงงาน', value:_sumD(f.date) },
+      { label:'เวลาลงงาน', value:(((f.time||'').replace(':','.'))||'—') },
+      { label:'Creative', value:_sName(S.people,f.creative) },
+      { label:'Graphic', value:_sName(S.people,f.graphic) },
+      { label:'รูปแบบงาน', value:_sName(S.formats,f.format) }
+    ] : [];
+    const gLockDetail = (_isGraphic && !_gPending) ? ' mp-glock' : '';   // Approved → detail อ่านอย่างเดียว
+    const gLockOther  = _isGraphic ? ' mp-glock' : '';                   // ลงโพส/Brief/Ads → อ่านอย่างเดียวเสมอ
+    const gLockStatus = (_isGraphic && !_fApproved) ? ' mp-glock' : '';  // สถานะงาน → แก้ได้เฉพาะหลัง Approve
+    const gPendingBarStyle='display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;font-weight:900;padding:24px 18px;border-radius:14px;background:#FEF3C7;color:#B45309;border:2px solid #FCD34D;text-align:center;box-shadow:0 2px 12px rgba(180,83,9,.14);';
     // --- บรีฟละเอียด: ลิงก์แนบ (สูงสุด 5, กดเปิดได้) ---
     const _blinks=Array.isArray(f.briefLinks)?f.briefLinks:[];
     const briefLinkRows=_blinks.map((u,i)=>({ value:u,
@@ -3276,7 +3301,9 @@ class Component extends DCLogic {
       navOpenClass:S.navOpen?'mp-nav-open':'', toggleNav:()=>this.toggleNav(), closeNav:()=>this.closeNav(), toggleNavMini:()=>this.toggleNavMini(),
       actorName:actorP.name||'', actorPosition:actorP.position||'', actorColor:actorP.color||'#4F46E5', actorInit:init(actorP.name),
       isAdmin:can('team','edit'), forceReload:()=>this.doForceReload(),
-      taskTabs, sumTitle, sumChannel, sumDateTime, sumCreative, sumGraphic, sumFormat, formSummaryOpen, formSummaryBtnLabel, onToggleFormSummary, cmtNew:_cmtNew, tabDetail:formTab==='detail', tabImages:formTab==='images', tabStatus:formTab==='status', tabAW:formTab==='aw', tabBrief:formTab==='brief', tabAds:formTab==='adstab',
+      taskTabs, sumTitle, sumChannel, sumDateTime, sumCreative, sumGraphic, sumFormat, formSummaryOpen, formSummaryBtnLabel, onToggleFormSummary,
+      isGraphic:_isGraphic, gPending:_gPending, notGPending:!_gPending, gInfo:_gInfo, gLockDetail, gLockOther, gLockStatus, gPendingBarStyle, showResizeBtn:!_isGraphic, csLock:(_isGraphic?'mp-glock':''),
+      cmtNew:_cmtNew, tabDetail:formTab==='detail', tabImages:formTab==='images', tabStatus:formTab==='status', tabAW:formTab==='aw', tabBrief:formTab==='brief', tabAds:formTab==='adstab',
       briefLinkRows, briefLinkCount, briefLinkCanAdd, briefLinkFull, onBriefLinkAdd:()=>{ const a=((this.state.form.briefLinks)||[]).slice(); if(a.length<5){ a.push(''); this.setF('briefLinks', a); } }, draftBarLabel, draftBarStyle,
       canAdsEdit:can('adstab','edit'), adsReadonly:!can('adstab','edit'),
       briefAdsOn:(!!brf.adStatus && !this.isNoAds((S.adStatuses||[]).find(s=>s.id===brf.adStatus)||{})), briefAdsOff:!(!!brf.adStatus && !this.isNoAds((S.adStatuses||[]).find(s=>s.id===brf.adStatus)||{})), onBriefAdsToggle:()=>this.toggleBriefAds(),
@@ -3321,7 +3348,7 @@ class Component extends DCLogic {
       statMin:!!S.statMin, statBtnLabel:(S.statMin?'🔽 แสดงสรุปงาน':'🔼 ซ่อนสรุปงาน'), statBtnStyle:'font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;', onToggleStatMin:()=>this.toggleStatMin(),
       sumMin:!!S.sumMin, sumBtnCaret:(S.sumMin?'»':'«'), onToggleSumMin:()=>this.toggleSumMin(), planSumCtype, planSumProc, planSumFormat, planSumEmpty, planSumActive, onClearSum:()=>this.clearSumFilters(),
       newPos:S.newPos, onNewPos:e=>this.setState({ newPos:e.target.value }), onNewPosKey:e=>{ if(e.key==='Enter') this.addPosition(); }, addPosition:()=>this.addPosition(),
-      canTeamEdit:can('team','edit'), canTeamDel:can('team','del'), canChEdit:can('channels','edit'), canChDel:can('channels','del'), canCtEdit:can('content','edit'), canCtDel:can('content','del'), canPrEdit:can('procedure','edit'), canPrDel:can('procedure','del'), canStEdit:can('status','edit'), canStDel:can('status','del'), canSaveTask:can(curArea,'edit'),
+      canTeamEdit:can('team','edit'), canTeamDel:can('team','del'), canChEdit:can('channels','edit'), canChDel:can('channels','del'), canCtEdit:can('content','edit'), canCtDel:can('content','del'), canPrEdit:can('procedure','edit'), canPrDel:can('procedure','del'), canStEdit:can('status','edit'), canStDel:can('status','del'), canSaveTask:(_isGraphic ? (formTab==='status' && _fApproved) : can(curArea,'edit')),
       reqStrict:!_relaxForm, reqRelax:_relaxForm,
       navSections, chipViewTabs, actor:S.actor, people:S.people,
       viewTitle:titles[S.view][0], viewSubtitle:titles[S.view][1],
@@ -3337,7 +3364,7 @@ class Component extends DCLogic {
       onFDelivery:e=>this.setF('delivery',e.target.value),
       canFmEdit:can('format','edit'), canFmDel:can('format','del'), canSzEdit:can('size','edit'), canSzDel:can('size','del'),
       openAddFormat:()=>this.openAddTag('format'), openAddSize:()=>this.openAddTag('size'), onFSize:e=>this.setF('size',e.target.value),
-      showAddTask:(S.view==='plan'||S.view==='table')&&can(curArea,'edit'),
+      showAddTask:(S.view==='plan'||S.view==='table')&&can(curArea,'edit')&&!_isGraphic,
       exportCSV:()=>this.exportCSV(), exportJSON:()=>this.exportJSON(), exportExcel:()=>this.exportExcel(),
       modeTabs, showNav:S.dateMode!=='custom', showRange:S.dateMode==='custom', periodLabel,
       prevPeriod:()=>this.shiftPeriod(-1), nextPeriod:()=>this.shiftPeriod(1),
@@ -3364,13 +3391,13 @@ class Component extends DCLogic {
       modalOpen:!!m, modalTitle, closeModal:()=>this.closeModal(), stop:e=>e.stopPropagation(),
       isConfirm:!!m&&m.kind==='confirm', confirmMsg:m&&m.msg, confirmYes:()=>{ if(m&&m.onYes)m.onYes(); }, confirmYesLabel:(m&&m.yesLabel)||'ยืนยันลบ', confirmYesBg:(m&&m.yesBg)||'#EF4444',
       confirmHasAlt:!!(m&&m.onAlt), confirmAlt:()=>{ if(m&&m.onAlt)m.onAlt(); }, confirmAltLabel:(m&&m.altLabel)||'', confirmAltBg:(m&&m.altBg)||'#4F46E5',
-      isTaskForm:!!m&&m.kind==='task', isPersonForm:!!m&&m.kind==='person', isChannelForm:!!m&&m.kind==='channel', isTagForm:!!m&&m.kind==='tag',
+      isTaskForm:!!m&&m.kind==='task', showTaskTabs:(!!m&&m.kind==='task'&&!_gPending), isPersonForm:!!m&&m.kind==='person', isChannelForm:!!m&&m.kind==='channel', isTagForm:!!m&&m.kind==='tag',
       modalMaxW:(!!m&&m.kind==='task')?'1200px':'480px',
       tagFieldLabel:(m&&m.kind==='tag')?({ contentType:'ชื่อประเภทคอนเทนต์', status:'ชื่อสถานะ', procedure:'ชื่อหัตถการ', format:'ชื่อรูปแบบงาน', size:'ชื่อ Size งาน', branch:'ชื่อสาขา' }[m.entity]||('ชื่อ '+((this.adsMeta()[m.entity]||{}).label||''))):'ชื่อ',
       showTagDates, onFTagStart:e=>this.setF('start',e.target.value), onFTagExpiry:e=>this.setF('expiry',e.target.value),
       form:f, saveModal:()=>this.saveModal(),
       canDeleteTask:!!m&&m.kind==='task'&&m.mode==='edit'&&can(curArea,'del'), deleteTaskFromForm:()=>{ const t=S.tasks.find(x=>x.id===f.id); if(t) this.askDeleteTask(t); },
-      canCopyTask:!!m&&m.kind==='task'&&m.mode==='edit'&&can(curArea,'edit'), copyFromForm:()=>{ const t=S.tasks.find(x=>x.id===f.id); if(t) this.copyTask(t); },
+      canCopyTask:!!m&&m.kind==='task'&&m.mode==='edit'&&can(curArea,'edit')&&!_isGraphic, copyFromForm:()=>{ const t=S.tasks.find(x=>x.id===f.id); if(t) this.copyTask(t); },
       channelOpts, formatOpts, contentOpts, statusPick, postStatusPick, palette, positionOpts:positionsUsed, groupOpts,
       cbChannel:this._mkCb('form.ch', f.ch, channelOpts, v=>this.setF('ch',v)), cbCtype:this._mkCb('form.ctype', f.ctype, contentOpts, v=>this.setF('ctype',v)), cbCreative:this._mkCb('form.creative', f.creative, personPick, v=>this.setF('creative',v)), cbGraphic:this._mkCb('form.graphic', f.graphic, personPick, v=>this.setF('graphic',v)), cbFormat:this._mkCb('form.format', f.format, formatOpts, v=>this.setF('format',v)), cbSize:this._mkCb('form.size', f.size, sizeOpts, v=>this.setF('size',v)),
       onFTitle:e=>this.setF('title',e.target.value), onFChannel:e=>this.setF('ch',e.target.value), onFDate:e=>this.setF('date',e.target.value),
