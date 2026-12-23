@@ -1417,6 +1417,7 @@
                 <sc-if value="{{ csDetail.hasKols }}" hint-placeholder-val="{{ false }}"><div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">KOL / KOC</div><div><sc-for list="{{ csDetail.kols }}" as="x" hint-placeholder-count="1"><span style="display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:7px; margin:0 4px 4px 0; background:#FBEAF0; color:#BE1D56;">{{ x.name }}<sc-if value="{{ x.hasHn }}" hint-placeholder-val="{{ false }}"> · HN {{ x.hn }}</sc-if></span></sc-for></div></div></sc-if>
                 <sc-if value="{{ csDetail.hasDocs }}" hint-placeholder-val="{{ false }}"><div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">Doctor Name</div><div><sc-for list="{{ csDetail.docs }}" as="x" hint-placeholder-count="1"><span style="display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:7px; margin:0 4px 4px 0; background:#E1F5EE; color:#0F6E56;">{{ x.name }}<sc-if value="{{ x.hasWno }}" hint-placeholder-val="{{ false }}"> · {{ x.wno }}</sc-if></span></sc-for></div></div></sc-if>
                 <div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">Link ที่ลงงาน</div><sc-if value="{{ csDetail.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ csDetail.link }}" target="_blank" style="font-size:13px; font-weight:700; color:#4F46E5; word-break:break-all;">↗ {{ csDetail.link }}</a></sc-if><sc-if value="{{ csDetail.noLink }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; color:#94A3B8;">—</span></sc-if></div>
+                <div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">Creative ที่ทำ</div><div style="font-size:14px; font-weight:600; color:#0F172A; line-height:1.5;">🎨 {{ csDetail.creative }}<sc-if value="{{ csDetail.hasGraphic }}" hint-placeholder-val="{{ false }}"> <span style="color:#94A3B8; font-weight:500;">· Graphic:</span> {{ csDetail.graphic }}</sc-if></div></div>
                 <div style="border-top:1px dashed #E2E8F0; padding-top:13px; margin-top:3px;">
                   <div style="font-size:11px; font-weight:800; color:#4F46E5; margin-bottom:8px;">💬 ก้อนตอบ <span style="color:#94A3B8; font-weight:500;">· CS กรอกได้ · บันทึกอัตโนมัติ</span></div>
                   <div style="font-size:10px; font-weight:800; color:#94A3B8; margin-bottom:4px;">ก้อนตอบ 1</div>
@@ -1803,7 +1804,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bu';
+    this.APP_VERSION='2026-08-24bv';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2431,6 +2432,7 @@ class Component extends DCLogic {
     const kolMap={}; (S.kols||[]).forEach(k=>{ kolMap[k.id]=k; });
     const docMap={}; (S.doctors||[]).forEach(k=>{ docMap[k.id]=k; });
     const procMap={}; (S.procedures||[]).forEach(p=>{ procMap[p.id]=p; });
+    const pMap={}; (S.people||[]).forEach(p=>{ pMap[p.id]=p; });
     const monday=s=>{ const d=this.parse(s); return this.addDays(s, -((d.getDay()+6)%7)); };
     let days=[];
     if(period==='week'){ const m=monday(ref); for(let i=0;i<7;i++) days.push(this.addDays(m,i)); }
@@ -2486,6 +2488,7 @@ class Component extends DCLogic {
         caption:(dt.caption||'').trim()||'—',
         procs:names(this.procIds(dt),procMap), kols:(Array.isArray(b.kols)?b.kols:[]).map(id=>kolMap[id]).filter(Boolean).map(k=>({ name:k.name, hn:k.hn||'', hasHn:!!(k.hn&&String(k.hn).trim()) })), docs:(Array.isArray(b.doctors)?b.doctors:[]).map(id=>docMap[id]).filter(Boolean).map(k=>({ name:k.name, wno:k.wno||'', hasWno:!!(k.wno&&String(k.wno).trim()) })),
         link:(dt.postLink||'').trim(), hasLink:!!(dt.postLink&&dt.postLink.trim()), noLink:!(dt.postLink&&dt.postLink.trim()),
+        creative:(pMap[dt.creative]||{}).name||'—', graphic:(pMap[dt.graphic]||{}).name||'', hasGraphic:!!((pMap[dt.graphic]||{}).name),
         reply1:(dt.csReply1||''), reply2:(dt.csReply2||''), onReply1:(e)=>this.setCsReply(dt.id,'csReply1',e.target.value), onReply2:(e)=>this.setCsReply(dt.id,'csReply2',e.target.value),
         onClose:()=>this.closeCsDetail() };
       out.csDetail.hasProcs=out.csDetail.procs.length>0; out.csDetail.hasKols=out.csDetail.kols.length>0; out.csDetail.hasDocs=out.csDetail.docs.length>0;
