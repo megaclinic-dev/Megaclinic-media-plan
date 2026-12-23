@@ -1615,10 +1615,15 @@
                   </div>
                 </sc-for>
               </div>
-              <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">ชื่อ / Link Draft <span style="color:#94A3B8; font-weight:500;">· เช่น ลิงก์ Canva</span></span>
-                <textarea value="{{ form.imgDesc }}" onChange="{{ onFImgDesc }}" rows="2" placeholder="ชื่อ หรือวางลิงก์ไฟล์ Draft / Canva..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
-              <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">รายละเอียดอื่นๆ</span>
-                <textarea value="{{ form.details }}" onChange="{{ onFDetails }}" rows="3" placeholder="โน้ต / รายละเอียดเพิ่มเติม / สิ่งที่ต้องระวัง..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
+              <div class="mp-gview" style="display:flex; align-items:center; justify-content:space-between; gap:8px;"><span style="font-size:12px; font-weight:700; color:#475569;">📝 ชื่อ/Link Draft + รายละเอียดอื่นๆ</span><button onClick="{{ onToggleDNote }}" style="font-size:12px; font-weight:700; padding:5px 12px; border-radius:8px; border:1px solid #E2E8F0; background:#F8FAFC; color:#64748B; cursor:pointer; white-space:nowrap;">{{ dNoteBtnLabel }}</button></div>
+              <sc-if value="{{ dNoteOpen }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">ชื่อ / Link Draft <span style="color:#94A3B8; font-weight:500;">· เช่น ลิงก์ Canva</span></span>
+                    <textarea value="{{ form.imgDesc }}" onChange="{{ onFImgDesc }}" rows="2" placeholder="ชื่อ หรือวางลิงก์ไฟล์ Draft / Canva..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
+                  <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">รายละเอียดอื่นๆ</span>
+                    <textarea value="{{ form.details }}" onChange="{{ onFDetails }}" rows="3" placeholder="โน้ต / รายละเอียดเพิ่มเติม / สิ่งที่ต้องระวัง..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
+                </div>
+              </sc-if>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
               <div class="mp-gview">
                   <button onClick="{{ onDrGalToggle }}" style="width:100%; font-size:13px; font-weight:800; padding:11px 14px; border-radius:11px; border:1.5px solid #C7D2FE; background:#EEF2FF; color:#4F46E5; cursor:pointer;">{{ drGalBtnLabel }}</button>
@@ -1849,7 +1854,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24ct';
+    this.APP_VERSION='2026-08-24cu';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1887,7 +1892,7 @@ class Component extends DCLogic {
       fChannel:'all', fChans:[], fPerson:'all', fStatus:'all', fAdStatus:'all', fPostStatus:'all', fApprove:'all', fJob:'all', fCtype:'all', fProc:'all', fFormat:'all', selDate:_today, adsDateMode:'post',
       fnFrom:_ws, fnTo:_we, fnChan:'all', fnProc:'all', fnCtype:'all', fnMode:'week',
       adfStatus:[], adfKol:[], adfDoctor:[], adfPrice:[], adfPost:[], adfFunnel:[], adfCamp:[], adfAud:[], adfObj:[], adfProc:[], adfFormat:[], adfSearch:'', adfOpen:'',
-      loading:true, loadErr:false, newVer:false, chipView:'name', drGal:false, drGalI:0, awView:'scroll', briefCollapsed:false, showFormSummary:false,
+      loading:true, loadErr:false, newVer:false, chipView:'name', drGal:false, drGalI:0, awView:'scroll', briefCollapsed:false, showFormSummary:false, dNoteOpen:true,
       modal:null, form:{}
     };
   }
@@ -3400,7 +3405,7 @@ class Component extends DCLogic {
       briefAdName:brf.adName||'', onBriefAdName:e=>this.setBrief('adName',e.target.value), briefAge:brf.age||'', onBriefAge:e=>this.setBrief('age',e.target.value), briefGreeting:brf.greeting||'', onBriefGreeting:e=>this.setBrief('greeting',e.target.value), briefQuestion:brf.question||'', onBriefQuestion:e=>this.setBrief('question',e.target.value), briefQuestion2:brf.question2||'', onBriefQuestion2:e=>this.setBrief('question2',e.target.value), briefQuestion3:brf.question3||'', onBriefQuestion3:e=>this.setBrief('question3',e.target.value), briefQuestion4:brf.question4||'', onBriefQuestion4:e=>this.setBrief('question4',e.target.value), briefQuestion5:brf.question5||'', onBriefQuestion5:e=>this.setBrief('question5',e.target.value), briefGender:brf.gender||'', onBriefGender:e=>this.setBrief('gender',e.target.value), briefGenderOpts:[{value:'',label:'— ไม่ระบุ —'}].concat((S.adGenders||[]).map(x=>({value:x.id,label:x.name}))), briefFollowup:brf.followup||'', onBriefFollowup:e=>this.setBrief('followup',e.target.value), briefHeadline:brf.headline||'', onBriefHeadline:e=>this.setBrief('headline',e.target.value), briefCommentAds:brf.commentAds||'', onBriefCommentAds:e=>this.setBrief('commentAds',e.target.value), briefHasChat:_pf.hasChat, briefHasLine:_pf.hasLine,
       onBriefAdStart:e=>this.setBrief('adStart',e.target.value), onBriefAdEnd:e=>this.setBrief('adEnd',e.target.value),
       taskErr:(m&&m.kind==='task')?(f._err||''):'',
-      onUploadImages:e=>this.addFiles('images',e.target.files), onUploadAW:e=>this.addFiles('aw',e.target.files), onUploadBriefImg:e=>this.addFiles('briefImages',e.target.files), imgList, awList, briefImgList, briefImgHas:briefImgList.length>0, briefOpen:!S.briefCollapsed, briefToggleLabel:(S.briefCollapsed?'▼ ขยาย':'▲ ย่อ'), onToggleBrief:()=>this.setState(s=>({briefCollapsed:!s.briefCollapsed})), onFPass:e=>this.setF('pass',e.target.value),
+      onUploadImages:e=>this.addFiles('images',e.target.files), onUploadAW:e=>this.addFiles('aw',e.target.files), onUploadBriefImg:e=>this.addFiles('briefImages',e.target.files), imgList, awList, briefImgList, briefImgHas:briefImgList.length>0, briefOpen:!S.briefCollapsed, briefToggleLabel:(S.briefCollapsed?'▼ ขยาย':'▲ ย่อ'), onToggleBrief:()=>this.setState(s=>({briefCollapsed:!s.briefCollapsed})), dNoteOpen:(S.dNoteOpen!==false), dNoteBtnLabel:(S.dNoteOpen!==false?'ซ่อน ▲':'แสดง ▼'), onToggleDNote:()=>this.setState(s=>({dNoteOpen:s.dNoteOpen===false})), onFPass:e=>this.setF('pass',e.target.value),
       onFStoryboard:e=>this.setF('storyboard',e.target.value),
       drGalHasAw:_gN>0, drGalNoAw:_gN===0, drGalOpen:!!S.drGal && _gN>0, drGalOpenEmpty:!!S.drGal && _gN===0, drGalMulti:_gN>1,
       drGalBtnLabel:(S.drGal?'🙈 ซ่อนรูปงาน':'🖼️ โชว์รูปจาก "สถานะงาน" + แคปชั่น')+(_gN?' ('+_gN+')':''),
