@@ -1819,7 +1819,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cf';
+    this.APP_VERSION='2026-08-24cg';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2779,7 +2779,7 @@ class Component extends DCLogic {
       const cells=dayObjs.map(d=>{ const ct=T.filter(t=>t.date===d.iso&&(isOther?!realIds.has(t.ch):t.ch===c.id)&&fp(t)&&fs(t)&&fas(t)&&fpst(t)&&fj(t)&&fm(t)&&ftxt(t)).sort(tcmp); total+=ct.length;
         const dots=[...new Set(ct.map(t=>st(t.status).color))].slice(0,3);
         const ckey=c.id+'|'+d.iso; const expanded=!!((S.expandedCells||{})[ckey]); const lim=compact?(expanded?ct.length:0):(expanded?ct.length:3);
-        const shown=ct.slice(0,lim).map(t=>{ const p=pMap[t.creative]||pMap[t.graphic]||{}, s=st(t.status); const md=(chipView==='image')?taskMedia(t):null; const img=md?md.src:null; const useName=true;
+        const shown=ct.slice(0,lim).map(t=>{ const p=pMap[t.creative]||pMap[t.graphic]||{}, s=st(t.status); const md=(chipView==='image'&&!(actorPos==='Graphic'&&t.approved===false))?taskMedia(t):null; const img=md?md.src:null; const useName=true;
           return { title:t.title, timeLabel:tlab(t), hasTime:!!tlab(t), tip:t.title+' · '+(tlab(t)||'ไม่ระบุเวลา')+' · '+(p.name||'')+' · '+s.label, color:c.color, tint:c.color+'1A', statusColor:s.color, avatarBg:p.color||'#94A3B8', initials:init(p.name), img:img, useImg:!!img, isVid:!!(md&&md.isVid), notVid:!!(md&&!md.isVid), onVid:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); }, useName:useName, imgFooter:!!img&&!useName, nameMt:(!!img&&useName)?'4px':'0', isResize:!!t.resize, onOpen:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this._skipAdd=true; this.openEditTask(t); } }; });
         const style='min-height:'+(compact?'46px':'54px')+';padding:5px;border-left:1px solid #F1F5F9;display:flex;flex-direction:column;gap:3px;'+((compact&&!expanded)?'align-items:center;justify-content:center;':'')+'cursor:pointer;'+(d.isSel?'background:rgba(79,70,229,.05);':(d.isWe?'background:#FCFDFE;':''))+(d.isToday?'border-left:2px solid #EF4444;border-right:2px solid #EF4444;':'');
         return { compact, wide:!compact, count:ct.length||null, showCount:(compact&&!expanded&&ct.length>0), showChips:(!compact||expanded), dots, tasks:shown,
@@ -2937,7 +2937,7 @@ class Component extends DCLogic {
       if(iso<calS || iso>calE){ calCells.push({ blank:true, day:false, items:[], style:'min-height:120px;background:#FAFBFC;border-right:1px solid #F1F5F9;border-bottom:1px solid #F1F5F9;' }); continue; }
       const dts=T.filter(t=>t.date===iso&&calFilter(t)).slice().sort((a,b)=> (chOrd(a)-chOrd(b)) || tcmp(a,b) || (a.ch<b.ch?-1:(a.ch>b.ch?1:0)));
       const ckey='cal|'+iso; const cexp=!!((S.expandedCells||{})[ckey]);
-      const items=(cexp?dts:dts.slice(0,4)).map(t=>{ const c=chMap[t.ch]||{},p=pMap[t.creative]||pMap[t.graphic]||{},s=st(t.status); const md=(chipView==='image')?taskMedia(t):null; const img=md?md.src:null; const useName=true; return { title:t.title, timeLabel:tlab(t), hasTime:!!tlab(t), isResize:!!t.resize, color:c.color||'#CBD5E1', tint:(c.color||'#CBD5E1')+'1A', statusColor:s.color, initials:init(p.name), img:img, useImg:!!img, isVid:!!(md&&md.isVid), notVid:!!(md&&!md.isVid), onVid:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); }, useName:useName, imgFooter:!!img&&!useName, nameMt:(!!img&&useName)?'4px':'0', onClick:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this.openEditTask(t); } }; });
+      const items=(cexp?dts:dts.slice(0,4)).map(t=>{ const c=chMap[t.ch]||{},p=pMap[t.creative]||pMap[t.graphic]||{},s=st(t.status); const md=(chipView==='image'&&!(actorPos==='Graphic'&&t.approved===false))?taskMedia(t):null; const img=md?md.src:null; const useName=true; return { title:t.title, timeLabel:tlab(t), hasTime:!!tlab(t), isResize:!!t.resize, color:c.color||'#CBD5E1', tint:(c.color||'#CBD5E1')+'1A', statusColor:s.color, initials:init(p.name), img:img, useImg:!!img, isVid:!!(md&&md.isVid), notVid:!!(md&&!md.isVid), onVid:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); }, useName:useName, imgFooter:!!img&&!useName, nameMt:(!!img&&useName)?'4px':'0', onClick:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this.openEditTask(t); } }; });
       const isToday=iso===S.today;
       calCells.push({ blank:false, day:true, dnum:this.parse(iso).getDate(), items, more: (!cexp&&dts.length>4)?dts.length-4:0, expanded: cexp&&dts.length>4, onMore:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this._skipAdd=true; this.setState(s=>{ const ec=Object.assign({},s.expandedCells||{}); if(ec[ckey])delete ec[ckey]; else ec[ckey]=1; return { expandedCells:ec }; }); },
         numStyle:'font-size:12px;font-weight:700;'+(isToday?'background:#EF4444;color:#fff;border-radius:50%;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;':'color:#334155;'),
