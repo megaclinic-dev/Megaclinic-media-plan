@@ -1527,7 +1527,7 @@
                 <div style="font-size:11px; color:#94A3B8; margin-top:7px;">{{ branchSummary }}</div>
               </div>
             </sc-if>
-            <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">วันส่งมอบงาน</span><input type="date" value="{{ form.delivery }}" onChange="{{ onFDelivery }}" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
+            <label class="{{ cEditDelivery }}" style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">วันส่งมอบงาน</span><input type="date" value="{{ form.delivery }}" onChange="{{ onFDelivery }}" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
             <sc-if value="{{ dtUnlocked }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
               <label style="flex:2; min-width:150px;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">วันลงงาน <span class="rq" style="color:#EF4444;">*</span></span><input class="mp-req" type="date" value="{{ form.date }}" onChange="{{ onFDate }}" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
@@ -1831,7 +1831,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cl';
+    this.APP_VERSION='2026-08-24cm';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -3331,7 +3331,7 @@ class Component extends DCLogic {
       isAdmin:can('team','edit'), forceReload:()=>this.doForceReload(),
       taskTabs, sumTitle, sumChannel, sumDateTime, sumCreative, sumGraphic, sumFormat, formSummaryOpen, formSummaryBtnLabel, onToggleFormSummary,
       isGraphic:_isGraphic, gPending:_gPending, notGPending:!_gPending, gInfo:_gInfo, gLockDetail, gLockOther, gLockStatus, gPendingBarStyle, gApprovedBarStyle, gApprovedTop:(_isGraphic&&!_gPending&&_fApproved), showDraftBar:(!_isGraphic&&!_isCreative), showResizeBtn:(!_isGraphic&&!_isCreative), gShowResizeBadge:((_isGraphic||_isCreative)&&!!f.resize), csLock:(_isGraphic?'mp-glock':''),
-      isCreative:_isCreative, cLockDetail, cBannerTop:_isCreative, cBannerStyle, cBannerLabel, cTimeOpen:_cTimeOpen, cTimeClosed:!_cTimeOpen, showApproveFilter:_canApvFilter,
+      isCreative:_isCreative, cLockDetail, cBannerTop:_isCreative, cBannerStyle, cBannerLabel, cTimeOpen:_cTimeOpen, cTimeClosed:!_cTimeOpen, showApproveFilter:_canApvFilter, cEditDelivery:(_isCreative?'mp-cedit':''),
       cmtNew:_cmtNew, tabDetail:formTab==='detail', tabImages:formTab==='images', tabStatus:formTab==='status', tabAW:formTab==='aw', tabBrief:formTab==='brief', tabAds:formTab==='adstab',
       briefLinkRows, briefLinkCount, briefLinkCanAdd, briefLinkFull, onBriefLinkAdd:()=>{ const a=((this.state.form.briefLinks)||[]).slice(); if(a.length<5){ a.push(''); this.setF('briefLinks', a); } }, draftBarLabel, draftBarStyle,
       canAdsEdit:can('adstab','edit'), adsReadonly:!can('adstab','edit'),
