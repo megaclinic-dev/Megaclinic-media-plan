@@ -1843,7 +1843,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cr';
+    this.APP_VERSION='2026-08-24cs';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2782,7 +2782,7 @@ class Component extends DCLogic {
     const fpr=t=>!S.fProc||S.fProc==='all'||this.procIds(t).indexOf(S.fProc)>=0;
     const ffm=t=>!S.fFormat||S.fFormat==='all'||t.format===S.fFormat;
     const _isApprover=(actorPos==='Strategy'||actorPos==='PM'); // Strategy+PM เห็นตัวกรอง + กด Approve ได้ (ตรงกับ _relax เดิมของแอป)
-    const _canApvFilter=(_isApprover||actorPos==='Creative'); // Creative เห็น/กดตัวกรองได้ (ดูอย่างเดียว ไม่มีปุ่ม Approve)
+    const _canApvFilter=(_isApprover||actorPos==='Creative'||actorPos==='Graphic'); // Creative + Graphic เห็น/กดตัวกรองได้ (ดูอย่างเดียว ไม่มีปุ่ม Approve) · Creative Inter ไม่เห็น (งาน auto-approve)
     const fapv=t=> !_canApvFilter || S.fApprove==='all' || (S.fApprove==='wait' ? t.approved===false : t.approved!==false); // ไม่มีฟิลด์/true = Approved · false = รอ Approve
     const chipView=(S.chipView==='name'||S.chipView==='image')?S.chipView:'name';
     const cvBtn=on=>'font-size:12px;font-weight:700;padding:5px 12px;border-radius:7px;border:none;cursor:pointer;white-space:nowrap;'+(on?'background:#fff;color:#4F46E5;box-shadow:0 1px 2px rgba(15,23,42,.12);':'background:none;color:#64748B;');
