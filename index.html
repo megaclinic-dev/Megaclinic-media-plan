@@ -1440,6 +1440,7 @@
       <div onClick="{{ stop }}" style="background:#fff; border-radius:18px; width:100%; max-width:{{ modalMaxW }}; box-shadow:0 24px 60px rgba(15,23,42,.28); overflow:hidden; max-height:92vh; display:flex; flex-direction:column;">
         <div style="padding:18px 22px; border-bottom:1px solid #EEF2F6; display:flex; align-items:center; flex-shrink:0;">
           <div style="font-size:16px; font-weight:700;">{{ modalTitle }}</div>
+          <sc-if value="{{ isTaskForm }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onToggleFormSummary }}" style="margin-left:12px; display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; color:#4F46E5; background:#EEF2FF; border:1px solid #E0E7FF; border-radius:9px; padding:6px 12px; cursor:pointer; flex-shrink:0;">{{ formSummaryBtnLabel }}</button></sc-if>
           <button onClick="{{ closeModal }}" style="margin-left:auto; width:30px; height:30px; border:none; background:#F1F5F9; border-radius:8px; cursor:pointer; font-size:16px; color:#64748B;">✕</button>
         </div>
 
@@ -1454,10 +1455,7 @@
           <div style="display:flex; gap:3px; padding:7px 10px 0; border-bottom:1px solid #EEF2F6; overflow-x:auto; flex-shrink:0;">
             <sc-for list="{{ taskTabs }}" as="tb" hint-placeholder-count="5"><button onClick="{{ tb.onClick }}" style="{{ tb.style }}">{{ tb.label }}<sc-if value="{{ tb.hasNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:3px; right:4px; width:8px; height:8px; border-radius:50%; background:#EF4444; box-shadow:0 0 0 2px #fff;"></span></sc-if></button></sc-for>
           </div>
-          <div style="padding:9px 12px 0;">
-            <button onClick="{{ onToggleFormSummary }}" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:#4F46E5; background:#EEF2FF; border:1px solid #E0E7FF; border-radius:9px; padding:7px 13px; cursor:pointer;">{{ formSummaryBtnLabel }}</button>
-            <sc-if value="{{ formSummaryOpen }}" hint-placeholder-val="{{ false }}"><div style="margin-top:9px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:13px 15px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px 20px;"><sc-for list="{{ formSummary }}" as="r" hint-placeholder-count="7"><div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:2px;">{{ r.label }}</div><div style="font-size:13.5px; font-weight:600; color:#0F172A; line-height:1.4; word-break:break-word;">{{ r.value }}</div></div></sc-for></div></sc-if>
-          </div>
+          <sc-if value="{{ formSummaryOpen }}" hint-placeholder-val="{{ false }}"><div style="margin:9px 12px 0; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:9px 13px; font-size:12.5px; color:#475569; line-height:1.9;"><b style="color:#0F172A;">{{ sumTitle }}</b> · {{ sumChannel }} · 📅 {{ sumDateTime }} · 🎨 {{ sumCreative }} · 🖌️ {{ sumGraphic }} · 🎬 {{ sumFormat }}</div></sc-if>
           <sc-if value="{{ tabDetail }}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{ showApprove }}" hint-placeholder-val="{{ false }}">
             <div style="{{ formApproveFullStyle }}"><span style="{{ formApprovePillStyle }}">{{ formApproveLabel }}</span><button onClick="{{ onToggleApprove }}" style="{{ formApproveFullBtnStyle }}">{{ formApproveBtnLabel }}</button></div>
@@ -1808,7 +1806,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24by';
+    this.APP_VERSION='2026-08-24bz';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -3197,17 +3195,15 @@ class Component extends DCLogic {
     // --- สรุปรายละเอียดงาน (ปุ่มกดโชว์บนหัวฟอร์ม) ---
     const _sumD=(s)=>{ if(!s) return '—'; const d=this.parse(s); if(!d||isNaN(d.getTime())) return s; return d.getDate()+' '+this.thMon(d.getMonth())+' '+d.getFullYear(); };
     const _sName=(arr,id)=>{ const o=(arr||[]).find(x=>x.id===id); return o?o.name:'—'; };
-    const formSummary=[
-      { label:'ชื่องาน', value:(f.title||'—') },
-      { label:'ช่องทาง', value:_sName(S.channels,f.ch) },
-      { label:'วันที่ลงงาน', value:_sumD(f.date) },
-      { label:'เวลา', value:(((f.time||'').replace(':','.'))||'—') },
-      { label:'Creative', value:_sName(S.people,f.creative) },
-      { label:'Graphic', value:_sName(S.people,f.graphic) },
-      { label:'รูปแบบงาน', value:_sName(S.formats,f.format) }
-    ];
+    const _sTime=((f.time||'').replace(':','.'));
+    const sumTitle=(f.title||'—');
+    const sumChannel=_sName(S.channels,f.ch);
+    const sumDateTime=_sumD(f.date)+(_sTime?(' · '+_sTime):'');
+    const sumCreative=_sName(S.people,f.creative);
+    const sumGraphic=_sName(S.people,f.graphic);
+    const sumFormat=_sName(S.formats,f.format);
     const formSummaryOpen=!!S.showFormSummary;
-    const formSummaryBtnLabel=formSummaryOpen?'🔼 ซ่อนรายละเอียด':'👁️ ดูรายละเอียด';
+    const formSummaryBtnLabel=formSummaryOpen?'🔼 ซ่อน':'👁️ รายละเอียด';
     const onToggleFormSummary=()=>this.setState(s=>({ showFormSummary:!s.showFormSummary }));
     // --- บรีฟละเอียด: ลิงก์แนบ (สูงสุด 5, กดเปิดได้) ---
     const _blinks=Array.isArray(f.briefLinks)?f.briefLinks:[];
@@ -3278,7 +3274,7 @@ class Component extends DCLogic {
       navOpenClass:S.navOpen?'mp-nav-open':'', toggleNav:()=>this.toggleNav(), closeNav:()=>this.closeNav(), toggleNavMini:()=>this.toggleNavMini(),
       actorName:actorP.name||'', actorPosition:actorP.position||'', actorColor:actorP.color||'#4F46E5', actorInit:init(actorP.name),
       isAdmin:can('team','edit'), forceReload:()=>this.doForceReload(),
-      taskTabs, formSummary, formSummaryOpen, formSummaryBtnLabel, onToggleFormSummary, cmtNew:_cmtNew, tabDetail:formTab==='detail', tabImages:formTab==='images', tabStatus:formTab==='status', tabAW:formTab==='aw', tabBrief:formTab==='brief', tabAds:formTab==='adstab',
+      taskTabs, sumTitle, sumChannel, sumDateTime, sumCreative, sumGraphic, sumFormat, formSummaryOpen, formSummaryBtnLabel, onToggleFormSummary, cmtNew:_cmtNew, tabDetail:formTab==='detail', tabImages:formTab==='images', tabStatus:formTab==='status', tabAW:formTab==='aw', tabBrief:formTab==='brief', tabAds:formTab==='adstab',
       briefLinkRows, briefLinkCount, briefLinkCanAdd, briefLinkFull, onBriefLinkAdd:()=>{ const a=((this.state.form.briefLinks)||[]).slice(); if(a.length<5){ a.push(''); this.setF('briefLinks', a); } }, draftBarLabel, draftBarStyle,
       canAdsEdit:can('adstab','edit'), adsReadonly:!can('adstab','edit'),
       briefAdsOn:(!!brf.adStatus && !this.isNoAds((S.adStatuses||[]).find(s=>s.id===brf.adStatus)||{})), briefAdsOff:!(!!brf.adStatus && !this.isNoAds((S.adStatuses||[]).find(s=>s.id===brf.adStatus)||{})), onBriefAdsToggle:()=>this.toggleBriefAds(),
