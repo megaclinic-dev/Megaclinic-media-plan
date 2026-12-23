@@ -75,15 +75,18 @@
   .mp-form2col > .mp-f2r { padding: 20px 22px; background: #FCFCFD; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   @media (max-width: 800px) { .mp-form2col { grid-template-columns: 1fr; } .mp-form2col > .mp-f2l { border-right: none; border-bottom: 1px solid #EEF2F6; } }
   .mp-req { background: #FFFCF3 !important; border: 1px solid #F0DFB6 !important; border-left: 3px solid #EAC98A !important; }
-  .mp-iv-stage.scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
-  .mp-iv-stage.scroll > .mp-ivt { flex: 0 0 min(470px, 80%); height: 330px; scroll-snap-align: start; }
+  .mp-iv-stage.scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; align-items: flex-start; }
+  .mp-iv-stage.scroll > .mp-ivt { flex: 0 0 min(470px, 82%); height: auto; scroll-snap-align: start; }
   .mp-iv-stage.all { display: flex; flex-direction: column; gap: 12px; }
-  .mp-iv-stage.all > .mp-ivt { width: 100%; height: 300px; }
+  .mp-iv-stage.all > .mp-ivt { width: 100%; height: auto; }
   .mp-iv-stage.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .mp-iv-stage.grid > .mp-ivt { height: 140px; }
+  .mp-iv-stage.grid > .mp-ivt { height: 150px; }
   .mp-ivt { position: relative; border-radius: 11px; overflow: hidden; border: 1px solid #E2E8F0; background: #F1F5F9; cursor: grab; }
   .mp-ivt:active { cursor: grabbing; }
-  .mp-ivt > img, .mp-ivt > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mp-ivt > img, .mp-ivt > video { width: 100%; display: block; }
+  .mp-iv-stage.scroll > .mp-ivt > img, .mp-iv-stage.scroll > .mp-ivt > video,
+  .mp-iv-stage.all > .mp-ivt > img, .mp-iv-stage.all > .mp-ivt > video { height: auto; }
+  .mp-iv-stage.grid > .mp-ivt > img, .mp-iv-stage.grid > .mp-ivt > video { height: 100%; object-fit: contain; }
   .mp-ivt-grip { position: absolute; top: 8px; left: 10px; font-size: 13px; color: #fff; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
   .mp-ivt-no { position: absolute; top: 7px; right: 10px; font-size: 11px; color: #475569; font-weight: 800; background: rgba(255,255,255,.82); border-radius: 7px; padding: 1px 7px; }
   .mp-ivt-acts { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px; }
@@ -1801,7 +1804,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bo';
+    this.APP_VERSION='2026-08-24bp';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
