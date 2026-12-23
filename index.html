@@ -1854,7 +1854,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cv';
+    this.APP_VERSION='2026-08-24cw';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -3211,7 +3211,7 @@ class Component extends DCLogic {
     const medChannels=S.channels.filter(c=>(c.kind||'online')===chKind && (c.jobcat||'online')===wantJc);
     const channelOpts=medChannels.length?medChannels.map(c=>({ value:c.id, label:c.name })):[{ value:'', label:'— ยังไม่มีช่องทาง ('+(chKind==='offline'?'Offline':'Online')+' · '+(jcLabel[wantJc]||wantJc)+') · เพิ่มที่เมนูช่องทาง —' }];
     const _fcur=new Set([(S.form||{}).creative,(S.form||{}).graphic].filter(Boolean));
-    const personPick=[{ value:'', label:'— ไม่ระบุ —' }, ...S.people.filter(p=>!p.left).map(p=>({ value:p.id, label:p.name+' · '+p.position })), ...S.people.filter(p=>p.left&&_fcur.has(p.id)).map(p=>({ value:p.id, label:p.name+' · '+p.position+' (ลาออก)' }))];
+    const personPick=[{ value:'', label:'— ไม่ระบุ —' }, ...S.people.filter(p=>!p.left && (p.position!=='CS' || _fcur.has(p.id))).map(p=>({ value:p.id, label:p.name+' · '+p.position })), ...S.people.filter(p=>p.left&&_fcur.has(p.id)).map(p=>({ value:p.id, label:p.name+' · '+p.position+' (ลาออก)' }))];
     const formatOpts=[{ value:'', label:'— ไม่ระบุ —' }, ...scoped2(S.formats,f.format).map(x=>({ value:x.id, label:x.name }))];
     const sizeOpts=[{ value:'', label:'— ไม่ระบุ —' }, ...scoped2(S.sizes,f.size).map(x=>({ value:x.id, label:x.name }))];
     const jobTypeOpts=(fMed==='offline')?[{ value:'central', label:'งานกลาง' }]:this.jobTypes.map(j=>({ value:j.id, label:j.label }));
