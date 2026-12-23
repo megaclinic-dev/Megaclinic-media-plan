@@ -1571,8 +1571,6 @@
               </div>
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">ชื่อ / Link Draft <span style="color:#94A3B8; font-weight:500;">· เช่น ลิงก์ Canva</span></span>
                 <textarea value="{{ form.imgDesc }}" onChange="{{ onFImgDesc }}" rows="2" placeholder="ชื่อ หรือวางลิงก์ไฟล์ Draft / Canva..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
-              <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">Storyboard / สตอรี่บอร์ด <span style="color:#94A3B8; font-weight:500;">· ลำดับภาพ / ช็อต / สคริปต์ (งาน VDO)</span></span>
-                <textarea value="{{ form.storyboard }}" onChange="{{ onFStoryboard }}" rows="3" placeholder="ลำดับภาพ / ช็อต / สคริปต์ย่อ..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
               <div><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">รายละเอียดอื่นๆ</span>
                 <textarea value="{{ form.details }}" onChange="{{ onFDetails }}" rows="3" placeholder="โน้ต / รายละเอียดเพิ่มเติม / สิ่งที่ต้องระวัง..." style="width:100%; font-size:14px; padding:12px; border:1px solid #E2E8F0; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A;"></textarea></div>
               <div style="height:1px; background:#EEF2F6; margin:4px 0;"></div>
@@ -1586,7 +1584,7 @@
                         <sc-if value="{{ drGalMulti }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onDrGalNext }}" style="width:34px; height:34px; border-radius:99px; border:1px solid #E2E8F0; background:#fff; color:#334155; font-size:18px; font-weight:800; cursor:pointer; flex:none;">›</button></sc-if>
                       </div>
                       <sc-if value="{{ drGalMulti }}" hint-placeholder-val="{{ false }}"><div style="text-align:center; margin-top:8px; font-size:11px; color:#94A3B8;">รูปที่ {{ drGalDots }}</div></sc-if>
-                      <div style="margin-top:12px; font-size:13px; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:11px 13px; line-height:1.6; white-space:pre-wrap;"><sc-if value="{{ drGalHasBounce }}" hint-placeholder-val="{{ false }}"><div style="color:#92600E; margin-bottom:8px;">🔔 ก้อนเด้ง (BC): {{ drGalBounce }}</div></sc-if><sc-if value="{{ drGalHasCaption }}" hint-placeholder-val="{{ false }}"><div>📝 แคปชั่น: {{ drGalCaption }}</div></sc-if><sc-if value="{{ drGalNoText }}" hint-placeholder-val="{{ false }}"><div style="color:#94A3B8;">— ยังไม่มีแคปชั่น (เพิ่มได้ที่แท็บ "ลงโพส") —</div></sc-if></div>
+                      <sc-if value="{{ drGalHasBounce }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">🔔 ก้อนเด้ง (BC)</span><div style="font-size:13px; color:#92600E; background:#FFF8E6; border:1px solid #F0DFB6; border-radius:10px; padding:11px 13px; line-height:1.6; white-space:pre-wrap;">{{ drGalBounce }}</div></div></sc-if><sc-if value="{{ drGalHasCaption }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:6px;">📝 แคปชั่น</span><div style="font-size:13px; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:11px 13px; line-height:1.6; white-space:pre-wrap;">{{ drGalCaption }}</div></div></sc-if><sc-if value="{{ drGalNoText }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px; font-size:12px; color:#94A3B8; background:#F8FAFC; border:1px dashed #E2E8F0; border-radius:10px; padding:11px 13px;">— ยังไม่มีแคปชั่น (เพิ่มได้ที่แท็บ "ลงโพส") —</div></sc-if>
                     </div>
                   </sc-if>
                 <sc-if value="{{ drGalOpenEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px; font-size:12px; color:#94A3B8; background:#F8FAFC; border:1px dashed #E2E8F0; border-radius:10px; padding:11px 13px;">🖼️ ยังไม่มีรูปในหน้า "สถานะงาน" — อัปโหลดรูปงานที่เสร็จแล้วในแท็บ <b>สถานะงาน</b> ก่อน แล้วจะมาโชว์ที่นี่พร้อมแคปชั่น</div></sc-if>
@@ -1804,7 +1802,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24br';
+    this.APP_VERSION='2026-08-24bs';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
