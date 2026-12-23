@@ -1410,6 +1410,7 @@
                     <sc-if value="{{ im.notVid }}" hint-placeholder-val="{{ true }}"><img src="{{ im.url }}" style="width:100%; border-radius:10px; display:block;"></sc-if>
                   </sc-for></div>
                 </sc-if>
+                <sc-if value="{{ csDetail.noImgs }}" hint-placeholder-val="{{ true }}"><div style="font-size:12.5px; color:#94A3B8; background:#F8FAFC; border:1px dashed #E2E8F0; border-radius:10px; padding:13px 14px; text-align:center; line-height:1.5;">🖼️ ยังไม่มีรูปงานที่เสร็จแล้ว<div style="font-size:11px; margin-top:3px;">(จะแสดงเฉพาะรูป/วิดีโอ AW ที่อัปโหลดในแท็บ “สถานะงาน”)</div></div></sc-if>
                 <sc-if value="{{ csDetail.hasBounce }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px; font-weight:700; color:#C2410C; background:#FFF7ED; border-radius:8px; padding:9px 12px;">⚠️ ก้อนเด้ง (LINE BC)<div style="font-size:12px; font-weight:500; color:#9A3412; margin-top:4px; white-space:pre-wrap;">{{ csDetail.bounce }}</div></div></sc-if>
                 <div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">แคปชั่น</div><div style="font-size:14px; color:#0F172A; line-height:1.5; white-space:pre-wrap;">{{ csDetail.caption }}</div></div>
                 <sc-if value="{{ csDetail.hasProcs }}" hint-placeholder-val="{{ false }}"><div><div style="font-size:10px; font-weight:800; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px;">หัตถการ</div><div><sc-for list="{{ csDetail.procs }}" as="x" hint-placeholder-count="2"><span style="display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:7px; margin:0 4px 4px 0; background:#EEF2FF; color:#4338CA;">{{ x }}</span></sc-for></div></div></sc-if>
@@ -1802,7 +1803,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24bt';
+    this.APP_VERSION='2026-08-24bu';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2160,6 +2161,7 @@ class Component extends DCLogic {
   dropMedia(field, targetIdx){ const d=this._dragMedia; this._dragMedia=null; if(!d||d.field!==field||d.i===targetIdx) return; this.setState(s=>{ const f=s.form||{}; const arr=(f[field]||[]).slice(); if(d.i<0||d.i>=arr.length||targetIdx<0||targetIdx>=arr.length) return {}; const m=arr.splice(d.i,1)[0]; arr.splice(targetIdx,0,m); const nf={...f}; nf[field]=arr; return { form:nf }; }); }
   // ===== CS View (read-only viewer) =====
   _csFinImg(t){ const pick=a=>{ const arr=Array.isArray(a)?a:[]; for(let i=0;i<arr.length;i++){ const im=arr[i]; if(im&&im.data) return { url:im.data, vid: !!im.vid || /\.(mp4|mov|webm|m4v)(\?|$)/i.test(im.data) }; } return null; }; return pick(t&&t.aw) || pick(t&&t.images) || pick(t&&t.briefImages) || { url:'', vid:false }; }
+  _csAwImg(t){ const pick=a=>{ const arr=Array.isArray(a)?a:[]; for(let i=0;i<arr.length;i++){ const im=arr[i]; if(im&&im.data) return { url:im.data, vid: !!im.vid || /\.(mp4|mov|webm|m4v)(\?|$)/i.test(im.data) }; } return null; }; return pick(t&&t.aw) || { url:'', vid:false }; }
   setCsMode(m){ this.setState({ csMode:m }); }
   setCsPeriod(p){ this.setState({ csPeriod:p }); }
   setCsChip(v){ this.setState({ csChip:v }); }
@@ -2437,7 +2439,7 @@ class Component extends DCLogic {
     const inDays={}; days.forEach(d=>{ inDays[d]=1; });
     const tasks=(S.tasks||[]).filter(t=>t&&!t.adsOnly&&t.date&&inDays[t.date]&&(chan==='all'||t.ch===chan));
     const dowTh=['อา','จ','อ','พ','พฤ','ศ','ส'];
-    const mkChip=t=>{ const c=chMap[t.ch]||{color:'#94A3B8',name:'อื่นๆ'}; const st=stMap[t.status]||{}; const fin=this._csFinImg(t);
+    const mkChip=t=>{ const c=chMap[t.ch]||{color:'#94A3B8',name:'อื่นๆ'}; const st=stMap[t.status]||{}; const fin=this._csAwImg(t);
       return { id:t.id, title:t.title||'(ไม่มีชื่อ)', time:(t.time||'').replace(':','.'), hasTime:!!(t.time&&t.time.trim&&t.time.trim()), chName:c.name||'อื่นๆ', chColor:c.color||'#94A3B8', color:c.color||'#94A3B8', tint:(c.color||'#94A3B8')+'1A', statusColor:st.color||'#CBD5E1', useImg:chip==='image', useName:chip!=='image', hasImg:!!fin.url, img:fin.url, isVid:!!fin.vid, notVid:!fin.vid, onClick:()=>this.openCsDetail(t.id) }; };
     const _tmin=t=>{ const m=/^(\d{1,2})[:.](\d{2})/.exec((t&&t.time)||''); return m?(+m[1]*60+ +m[2]):99999; };
     const _tcmp=(a,b)=>(_tmin(a)-_tmin(b))||((a.title||'')<(b.title||'')?-1:1);
@@ -2474,12 +2476,12 @@ class Component extends DCLogic {
     out.csRowsEmpty=out.csRows.length===0;
     // DETAIL popup
     const dt=(S.csDetail!=null)?(S.tasks||[]).find(t=>t&&t.id===S.csDetail):null;
-    if(dt){ const c=chMap[dt.ch]||{color:'#94A3B8',name:'อื่นๆ'}; const d=this.parse(dt.date); const mkImgs=(arr)=>{ var o2=[]; (Array.isArray(arr)?arr:[]).forEach(function(im){ if(im&&im.data){ var vid=!!im.vid||/\.(mp4|mov|webm|m4v)(\?|$)/i.test(im.data); o2.push({ url:im.data, vid:vid, notVid:!vid }); } }); return o2; }; const allImgs=(dt.aw&&dt.aw.length)?mkImgs(dt.aw):((dt.images&&dt.images.length)?mkImgs(dt.images):mkImgs(dt.briefImages));
+    if(dt){ const c=chMap[dt.ch]||{color:'#94A3B8',name:'อื่นๆ'}; const d=this.parse(dt.date); const mkImgs=(arr)=>{ var o2=[]; (Array.isArray(arr)?arr:[]).forEach(function(im){ if(im&&im.data){ var vid=!!im.vid||/\.(mp4|mov|webm|m4v)(\?|$)/i.test(im.data); o2.push({ url:im.data, vid:vid, notVid:!vid }); } }); return o2; }; const allImgs=mkImgs(dt.aw);
       const names=(ids,map)=>(Array.isArray(ids)?ids:[]).map(id=>(map[id]||{}).name).filter(Boolean);
       const b=dt.brief||{};
       out.csDetailOpen=true;
       out.csDetail={ title:dt.title||'(ไม่มีชื่อ)', dateLabel:d.getDate()+' '+this.thMon(d.getMonth())+' '+d.getFullYear(), time:(dt.time||'').replace(':','.'), hasTime:!!(dt.time&&dt.time.trim&&dt.time.trim()),
-        chName:c.name, chColor:c.color||'#94A3B8', images:allImgs, hasImgs:allImgs.length>0, imgCount:allImgs.length,
+        chName:c.name, chColor:c.color||'#94A3B8', images:allImgs, hasImgs:allImgs.length>0, noImgs:allImgs.length===0, imgCount:allImgs.length,
         bounce:(dt.lineBounce||'').trim(), hasBounce:!!(dt.lineBounce&&dt.lineBounce.trim()),
         caption:(dt.caption||'').trim()||'—',
         procs:names(this.procIds(dt),procMap), kols:(Array.isArray(b.kols)?b.kols:[]).map(id=>kolMap[id]).filter(Boolean).map(k=>({ name:k.name, hn:k.hn||'', hasHn:!!(k.hn&&String(k.hn).trim()) })), docs:(Array.isArray(b.doctors)?b.doctors:[]).map(id=>docMap[id]).filter(Boolean).map(k=>({ name:k.name, wno:k.wno||'', hasWno:!!(k.wno&&String(k.wno).trim()) })),
