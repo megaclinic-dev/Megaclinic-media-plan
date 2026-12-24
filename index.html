@@ -628,6 +628,39 @@
               </sc-if>
             </div>
           </div>
+          <div class="mp-sumbar" style="display:none; border:1px solid #D6EDE6; border-radius:16px; padding:14px 18px; background:#F7FCFA; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span style="font-size:13px; font-weight:700;">📊 สรุป % <span style="font-size:11px; font-weight:600; color:#0F6E56;">· เดโมแถบแนวนอน (หัตถการขึ้นก่อน)</span></span>
+              <sc-if value="{{ planSumActive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onClearSum }}" style="padding:5px 10px; border-radius:8px; border:1px solid #C7D2FE; background:#EEF2FF; color:#4F46E5; font-size:11px; font-weight:700; cursor:pointer;">✕ ล้างตัวกรองสรุป</button></sc-if>
+            </div>
+            <sc-if value="{{ planSumEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px; color:#94A3B8;">ไม่มีงานในช่วงนี้</div></sc-if>
+            <div style="display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;">
+              <div style="flex:1; min-width:210px;">
+                <div style="font-size:10.5px; font-weight:800; color:#0F6E56; letter-spacing:.04em; margin:2px 0 8px;">💉 หัตถการ</div>
+                <div style="max-height:210px; overflow-y:auto; padding-right:4px;">
+                  <sc-for list="{{ planSumProc }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1; min-width:210px;">
+                <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:2px 0 8px;">🏷 ประเภทคอนเทนต์</div>
+                <div style="max-height:210px; overflow-y:auto; padding-right:4px;">
+                  <sc-for list="{{ planSumCtype }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1; min-width:210px;">
+                <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:2px 0 8px;">🎬 รูปแบบงาน</div>
+                <div style="max-height:210px; overflow-y:auto; padding-right:4px;">
+                  <sc-for list="{{ planSumFormat }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
           <div style="display:flex; gap:14px; align-items:flex-start;">
           <div style="flex:1; min-width:0; background:#fff; border:1px solid #E2E8F0; border-radius:16px; overflow:hidden; overflow-x:auto;">
             <div style="min-width:720px;">
@@ -1519,7 +1552,7 @@
           </sc-if>
           <div class="mp-form2col{{ gLockDetail }}{{ cLockDetail }}{{ ciLock }}"><div class="mp-f2l">
             <label style="display:block;"><span style="font-size:12px; font-weight:600; color:#64748B; display:block; margin-bottom:5px;">ชื่องาน <span class="rq" style="color:#EF4444;">*</span></span><input class="mp-req" value="{{ form.title }}" onChange="{{ onFTitle }}" placeholder="เช่น โปรโมชั่นกลางเดือน" style="width:100%; font-size:14px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;"></label>
-            <div style="border:1.5px solid #FBCFE8; background:#FDF2F8; border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:8px;"><button class="mp-gview" onClick="{{ onToggleBrief }}" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; background:transparent; border:none; padding:0; cursor:pointer;"><span style="font-size:12.5px; font-weight:700; color:#DB2777;">บรีฟละเอียด</span><span style="font-size:11px; font-weight:800; color:#DB2777; background:#fff; border:1px solid #FBCFE8; border-radius:99px; padding:3px 10px;">{{ briefToggleLabel }}</span></button><sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="5" placeholder="" style="width:100%; font-size:14px; padding:12px; border:1px solid #FBCFE8; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A; background:#fff;"></textarea><label style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; font-size:12.5px; font-weight:700; color:#DB2777; background:#fff; border:1.5px dashed #FBCFE8; border-radius:10px; padding:14px 12px; cursor:pointer;">＋ แนบรูปบรีฟ<span style="font-size:10.5px; font-weight:500; color:#DB2777; opacity:.75;">(ลากวางรูป / หรือวางลิงก์รูป)</span><input type="file" accept="image/*" multiple onChange="{{ onUploadBriefImg }}" style="display:none;"></label><sc-if value="{{ briefImgHas }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:10px;"><sc-for list="{{ briefImgList }}" as="im" hint-placeholder-count="0"><div draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid #FBCFE8; background:#fff; cursor:grab;"><img src="{{ im.data }}" draggable="false" style="width:100%; height:auto; display:block;"><span title="ลากเพื่อสลับลำดับ" style="position:absolute; top:4px; left:4px; width:22px; height:22px; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;">⠿</span><button onClick="{{ im.onDownload }}" title="ดาวน์โหลดรูปนี้" style="position:absolute; bottom:4px; left:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer;">⬇</button><button onClick="{{ im.onRemove }}" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; cursor:pointer;">✕</button></div></sc-for></div></sc-if></sc-if></div>
+            <div style="border:1.5px solid #FBCFE8; background:#FDF2F8; border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:8px;"><button class="mp-gview" onClick="{{ onToggleBrief }}" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; background:transparent; border:none; padding:0; cursor:pointer;"><span style="font-size:12.5px; font-weight:700; color:#DB2777;">บรีฟละเอียด</span><span style="font-size:11px; font-weight:800; color:#DB2777; background:#fff; border:1px solid #FBCFE8; border-radius:99px; padding:3px 10px;">{{ briefToggleLabel }}</span></button><sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><textarea value="{{ form.imgComment }}" onChange="{{ onFImgComment }}" rows="5" placeholder="" style="width:100%; font-size:14px; padding:12px; border:1px solid #FBCFE8; border-radius:10px; resize:vertical; line-height:1.7; color:#0F172A; background:#fff;"></textarea><label style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; font-size:12.5px; font-weight:700; color:#DB2777; background:#fff; border:1.5px dashed #FBCFE8; border-radius:10px; padding:14px 12px; cursor:pointer;">＋ แนบรูปบรีฟ<span style="font-size:10.5px; font-weight:500; color:#DB2777; opacity:.75;">(ลากวางรูป / หรือวางลิงก์รูป)</span><input type="file" accept="image/*" multiple onChange="{{ onUploadBriefImg }}" style="display:none;"></label><sc-if value="{{ briefImgHas }}" hint-placeholder-val="{{ false }}"><div style="display:flex; flex-direction:column; gap:10px;"><sc-for list="{{ briefImgList }}" as="im" hint-placeholder-count="0"><div draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid #FBCFE8; background:#fff; cursor:grab;"><img src="{{ im.data }}" draggable="false" style="width:100%; height:auto; display:block;"><span title="ลากเพื่อสลับลำดับ" style="position:absolute; top:4px; left:4px; width:22px; height:22px; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;">⠿</span><button onClick="{{ im.onOpen }}" class="mp-gview" title="เปิดดูรูปเต็ม (ความชัดปกติ)" style="position:absolute; bottom:4px; left:4px; height:22px; padding:0 9px; border:none; border-radius:6px; background:rgba(219,39,119,.95); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; cursor:pointer;">↗ เปิด</button><button onClick="{{ im.onDownload }}" class="mp-gview" title="ดาวน์โหลดรูปนี้ (ความชัดเต็ม)" style="position:absolute; bottom:4px; left:62px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.72); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer;">⬇</button><button onClick="{{ im.onRemove }}" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; cursor:pointer;">✕</button></div></sc-for></div></sc-if></sc-if></div>
             <sc-if value="{{ briefOpen }}" hint-placeholder-val="{{ true }}"><div style="background:#FDF2F8; border:1px solid #FBCFE8; border-radius:12px; padding:11px 12px;">
               <div style="font-size:12px; font-weight:800; color:#DB2777; margin-bottom:8px;">🔗 ลิงก์แนบ <span style="font-weight:600; opacity:.7;">({{ briefLinkCount }}/5)</span></div>
               <sc-for list="{{ briefLinkRows }}" as="lk" hint-placeholder-count="0">
@@ -1627,7 +1660,8 @@
                   <div draggable="true" onDragStart="{{ im.onDragStart }}" onDragOver="{{ onMediaDragOver }}" onDrop="{{ im.onRowDrop }}" style="position:relative; border-radius:10px; overflow:hidden; border:1px solid #E2E8F0; background:#F8FAFC; cursor:grab;">
                     <img src="{{ im.data }}" draggable="false" style="width:100%; height:auto; display:block;">
                     <span title="ลากเพื่อสลับลำดับ" style="position:absolute; top:4px; left:4px; width:22px; height:22px; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;">⠿</span>
-                    <button onClick="{{ im.onDownload }}" title="ดาวน์โหลดรูปนี้" style="position:absolute; bottom:4px; left:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer;">⬇</button>
+                    <button onClick="{{ im.onOpen }}" class="mp-gview" title="เปิดดูรูปเต็ม (ความชัดปกติ)" style="position:absolute; bottom:4px; left:4px; height:22px; padding:0 9px; border:none; border-radius:6px; background:rgba(79,70,229,.95); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; cursor:pointer;">↗ เปิด</button>
+                    <button onClick="{{ im.onDownload }}" class="mp-gview" title="ดาวน์โหลดรูปนี้ (ความชัดเต็ม)" style="position:absolute; bottom:4px; left:62px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.72); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer;">⬇</button>
                     <button onClick="{{ im.onRemove }}" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border:none; border-radius:6px; background:rgba(15,23,42,.65); color:#fff; font-size:12px; cursor:pointer;">✕</button>
                   </div>
                 </sc-for>
@@ -1648,7 +1682,7 @@
                     <div style="margin-top:12px;">
                       <div style="display:flex; align-items:center; gap:8px;">
                         <sc-if value="{{ drGalMulti }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onDrGalPrev }}" style="width:34px; height:34px; border-radius:99px; border:1px solid #E2E8F0; background:#fff; color:#334155; font-size:18px; font-weight:800; cursor:pointer; flex:none;">‹</button></sc-if>
-                        <div style="position:relative; flex:1; min-width:0; border-radius:12px; overflow:hidden; border:1px solid #E2E8F0; background:#0F172A;">{{ drGalMedia }}<button onClick="{{ onDrGalDownload }}" title="ดาวน์โหลดรูปนี้" style="position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:9px; border:1px solid #E2E8F0; background:rgba(255,255,255,.92); color:#4F46E5; font-size:15px; font-weight:800; cursor:pointer;">⬇</button></div>
+                        <div style="position:relative; flex:1; min-width:0; border-radius:12px; overflow:hidden; border:1px solid #E2E8F0; background:#0F172A;">{{ drGalMedia }}<button onClick="{{ onDrGalOpen }}" title="เปิดดูรูปเต็ม (ความชัดปกติ)" style="position:absolute; top:8px; right:46px; height:30px; padding:0 10px; border-radius:9px; border:1px solid #E2E8F0; background:rgba(255,255,255,.92); color:#4F46E5; font-size:12px; font-weight:800; cursor:pointer;">↗ เปิด</button><button onClick="{{ onDrGalDownload }}" title="ดาวน์โหลดรูปนี้ (ความชัดเต็ม)" style="position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:9px; border:1px solid #E2E8F0; background:rgba(255,255,255,.92); color:#4F46E5; font-size:15px; font-weight:800; cursor:pointer;">⬇</button></div>
                         <sc-if value="{{ drGalMulti }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onDrGalNext }}" style="width:34px; height:34px; border-radius:99px; border:1px solid #E2E8F0; background:#fff; color:#334155; font-size:18px; font-weight:800; cursor:pointer; flex:none;">›</button></sc-if>
                       </div>
                       <sc-if value="{{ drGalMulti }}" hint-placeholder-val="{{ false }}"><div style="text-align:center; margin-top:8px; font-size:11px; color:#94A3B8;">รูปที่ {{ drGalDots }}</div></sc-if>
@@ -1686,8 +1720,9 @@
                       <span class="mp-ivt-grip">⠿</span>
                       <span class="mp-ivt-no">#{{ im.n }}</span>
                       <div class="mp-ivt-acts">
-                        <sc-if value="{{ im.hasName }}" hint-placeholder-val="{{ false }}"><button onClick="{{ im.onCopyName }}" title="คัดลอกชื่อไฟล์">📋</button></sc-if>
-                        <button onClick="{{ im.onDownload }}" title="ดาวน์โหลดรูปนี้">⬇</button>
+                        <button onClick="{{ im.onOpen }}" class="mp-gview" title="เปิดดูรูปเต็ม (ความชัดปกติ)">↗</button>
+                        <sc-if value="{{ im.hasName }}" hint-placeholder-val="{{ false }}"><button onClick="{{ im.onCopyName }}" class="mp-gview" title="คัดลอกชื่อไฟล์">📋</button></sc-if>
+                        <button onClick="{{ im.onDownload }}" class="mp-gview" title="ดาวน์โหลดรูปนี้ (ความชัดเต็ม)">⬇</button>
                         <button onClick="{{ im.onRemove }}" title="ลบรูปนี้">✕</button>
                       </div>
                     </div>
@@ -1871,7 +1906,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cx';
+    this.APP_VERSION='2026-08-24cy';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2780,10 +2815,22 @@ class Component extends DCLogic {
       +sheets+'</Workbook>';
     this.download(fname+'.xls', xml, 'application/vnd.ms-excel;charset=utf-8');
   }
-  downloadAttach(item){ try { const [head,b64]=String(item.data).split(','); const mime=(head.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';
-      const bin=atob(b64); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-      const u=URL.createObjectURL(new Blob([arr],{type:mime})); const a=document.createElement('a'); a.href=u; a.download=item.name||'file'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1200);
-    } catch(e){ const a=document.createElement('a'); a.href=item.data; a.download=item.name||'file'; document.body.appendChild(a); a.click(); a.remove(); } }
+  async downloadAttach(item){ const src=item&&item.data; if(!src) return;
+    const _save=(blobUrl,name)=>{ const a=document.createElement('a'); a.href=blobUrl; a.download=name||'file'; document.body.appendChild(a); a.click(); a.remove(); };
+    try { if(String(src).indexOf('data:')===0){ const [head,b64]=String(src).split(','); const mime=(head.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';
+        const bin=atob(b64); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+        const u=URL.createObjectURL(new Blob([arr],{type:mime})); _save(u,item.name||'file'); setTimeout(()=>URL.revokeObjectURL(u),1500); return;
+      }
+      const nm=item.name||((String(src).split('/').pop()||'file').split('?')[0])||'file';
+      const r=await fetch(src,{mode:'cors'}); const b=await r.blob(); const u=URL.createObjectURL(b); _save(u,nm); setTimeout(()=>URL.revokeObjectURL(u),2000);
+    } catch(e){ try{ window.open(src,'_blank','noopener'); }catch(_){ const a=document.createElement('a'); a.href=src; a.download=item.name||'file'; document.body.appendChild(a); a.click(); a.remove(); } } }
+
+  openAttach(item){ const d=item&&item.data; if(!d) return;
+    try { if(String(d).indexOf('data:')===0){ const [head,b64]=String(d).split(','); const mime=(head.match(/data:([^;]+)/)||[])[1]||'image/png';
+        const bin=atob(b64); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+        const u=URL.createObjectURL(new Blob([arr],{type:mime})); window.open(u,'_blank','noopener'); setTimeout(()=>URL.revokeObjectURL(u),60000);
+      } else { window.open(d,'_blank','noopener'); }
+    } catch(e){ try{ window.open(d,'_blank','noopener'); }catch(_){} } }
 
   buildDays(){
     const S=this.state, out=[];
@@ -3388,7 +3435,7 @@ class Component extends DCLogic {
       const thumb=isVid?React.createElement('video',{src:d,controls:true,preload:'metadata',playsInline:true,style:{width:'100%',maxHeight:'480px',borderRadius:'10px',background:'#000',display:'block'}}):(isImg?React.createElement('img',{src:d,style:{width:'100%',height:'auto',display:'block'}}):null);
       const media=thumb;
       const awThumb=isVid?React.createElement('span',{style:{width:'40px',height:'40px',borderRadius:'7px',background:'#0F172A',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',flexShrink:0}},'🎞️'):(isImg?React.createElement('img',{src:d,style:{width:'40px',height:'40px',objectFit:'cover',borderRadius:'7px',flexShrink:0}}):React.createElement('span',{style:{width:'40px',height:'40px',borderRadius:'7px',background:'#F1F5F9',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',flexShrink:0}},'📄'));
-      return { data:d, n:i+1, name:im.name, hasName:!!(im.name&&String(im.name).trim()), isImg, notImg:!isImg, isVid, media, hasMedia:!!media, thumb, awThumb, onDownload:()=>this.downloadAttach(im), onCopyName:(e)=>this._copyBtn(e, im.name||''), onRemove:()=>this.removeAttach(field,i), onDragStart:(e)=>{ this._dragMedia={field:field,i:i}; if(e&&e.dataTransfer){ e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain', field+':'+i); }catch(_){} } }, onRowDrop:(e)=>{ if(e&&e.preventDefault) e.preventDefault(); if(e&&e.stopPropagation) e.stopPropagation(); this.dropMedia(field,i); } }; });
+      return { data:d, n:i+1, name:im.name, hasName:!!(im.name&&String(im.name).trim()), isImg, notImg:!isImg, isVid, media, hasMedia:!!media, thumb, awThumb, onDownload:()=>this.downloadAttach(im), onOpen:()=>this.openAttach(im), onCopyName:(e)=>this._copyBtn(e, im.name||''), onRemove:()=>this.removeAttach(field,i), onDragStart:(e)=>{ this._dragMedia={field:field,i:i}; if(e&&e.dataTransfer){ e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain', field+':'+i); }catch(_){} } }, onRowDrop:(e)=>{ if(e&&e.preventDefault) e.preventDefault(); if(e&&e.stopPropagation) e.stopPropagation(); this.dropMedia(field,i); } }; });
     const imgList=mkAtt('images'), awList=mkAtt('aw'), briefImgList=mkAtt('briefImages');
     const _awMs=on=>'font-size:12px; font-weight:700; padding:6px 12px; border-radius:99px; cursor:pointer;'+(on?'background:#4F46E5; color:#fff; border:1px solid #4F46E5;':'background:#fff; color:#64748B; border:1px solid #E2E8F0;');
     const _awArr=f.aw||[]; const _gN=_awArr.length;
@@ -3439,6 +3486,7 @@ class Component extends DCLogic {
       onDrGalPrev:()=>this.setState(s=>{ const n=((this.state.form||{}).aw||[]).length; if(!n) return {}; return { drGalI:(((s.drGalI||0)-1)%n+n)%n }; }),
       onDrGalNext:()=>this.setState(s=>{ const n=((this.state.form||{}).aw||[]).length; if(!n) return {}; return { drGalI:(((s.drGalI||0)+1)%n) }; }),
       onDrGalDownload:()=>{ const a=((this.state.form||{}).aw)||[]; const i=Math.min(this.state.drGalI||0,Math.max(0,a.length-1)); if(a[i]) this.downloadAttach(a[i]); },
+      onDrGalOpen:()=>{ const a=((this.state.form||{}).aw)||[]; const i=Math.min(this.state.drGalI||0,Math.max(0,a.length-1)); if(a[i]) this.openAttach(a[i]); },
       awCount:awList.length, awHasAw:awList.length>0, awStageClass:'mp-iv-stage '+(S.awView||'scroll'),
       awHint:({scroll:'ลากรูปเพื่อสลับลำดับ · เลื่อนซ้าย–ขวาดูรูปถัดไป', all:'ลากรูปเพื่อสลับลำดับ · แสดงทุกรูปแนวยาว', grid:'ลากรูปเพื่อสลับลำดับ · ตาราง 3 คอลัมน์'})[S.awView||'scroll'],
       awModeScrollStyle:_awMs((S.awView||'scroll')==='scroll'), awModeAllStyle:_awMs((S.awView||'scroll')==='all'), awModeGridStyle:_awMs((S.awView||'scroll')==='grid'),
