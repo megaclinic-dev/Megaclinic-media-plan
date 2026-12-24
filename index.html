@@ -39,7 +39,7 @@
   input, select, button, textarea { font-family: inherit; }
   .mp-hamb { display: none; }
   .mp-overlay { display: none; }
-  .mp-stickybar { position: sticky; top: -22px; z-index: 15; background: #F1F5F9; margin: 0 -26px; padding: 20px 26px 12px; border-bottom: 1px solid #E2E8F0; box-shadow: 0 6px 10px -8px rgba(15,23,42,.18); }
+  .mp-stickybar { position: sticky; top: 0; z-index: 50; background: #F1F5F9; margin: 0 -26px; padding: 14px 26px 12px; border-bottom: 1px solid #E2E8F0; box-shadow: 0 6px 10px -8px rgba(15,23,42,.18), 0 -28px 0 0 #F1F5F9; }
   .mp-glock input, .mp-glock textarea, .mp-glock select { pointer-events: none !important; background: #F1F5F9 !important; color: #475569 !important; }
   .mp-glock label { pointer-events: none !important; }
   .mp-glock button, .mp-glock label[style*="cursor:pointer"] { opacity: .5 !important; cursor: default !important; }
@@ -72,7 +72,7 @@
     .mp-root.mp-nav-open .mp-overlay { display: block; }
     .mp-hamb { display: inline-flex !important; align-items: center; justify-content: center; }
     .mp-main-pad { padding: 14px 12px !important; }
-    .mp-stickybar { top: -14px !important; margin: 0 -12px !important; padding: 14px 12px 10px !important; }
+    .mp-stickybar { top: 0 !important; margin: 0 -12px !important; padding: 12px 12px 10px !important; }
     .mp-header { padding: 11px 14px !important; gap: 10px !important; }
     .mp-plan-split { flex-direction: column; }
     .mp-workload { width: 100% !important; border-left: none !important; border-top: 1px solid #EEF2F6; }
@@ -98,6 +98,22 @@
   .mp-fbox { display: flex; flex-direction: column; gap: 6px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 8px 10px; background: #FCFCFD; }
   body.mp-filtmin .mp-frow { display: none !important; }
   body.mp-statmin .mp-statrow { display: none !important; }
+  body.mp-chanmin .mp-chanrow { display: none !important; }
+  /* ปักหมุด/ล็อกแท็บ: ติดบนสุดตอนเลื่อน */
+  body.mp-lk-stat .mp-statrow,
+  body.mp-lk-filt .mp-frow,
+  body.mp-lk-chan .mp-chanrow,
+  body.mp-lk-sum  .mp-sumbar {
+    position: sticky; background: #F1F5F9 !important; z-index: 40;
+    margin: 0 -26px !important; padding: 10px 26px !important;
+    border: none !important; border-radius: 0 !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    box-shadow: 0 5px 10px -9px rgba(15,23,42,.22);
+  }
+  body.mp-lk-stat .mp-statrow { top: var(--lk-top-stat, 0px); z-index: 44; }
+  body.mp-lk-filt .mp-frow    { top: var(--lk-top-filt, 0px); z-index: 43; }
+  body.mp-lk-chan .mp-chanrow { top: var(--lk-top-chan, 0px); z-index: 42; }
+  body.mp-lk-sum  .mp-sumbar  { top: var(--lk-top-sum,  0px); z-index: 41; }
   .mp-form2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow-y: auto; min-height: 0; }
   .mp-form2col > .mp-f2l { padding: 20px 22px; border-right: 1px solid #EEF2F6; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .mp-form2col > .mp-f2r { padding: 20px 22px; background: #FCFCFD; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -139,7 +155,7 @@
   body.mp-summin .mp-sumhead > span { display: none !important; }
   body.mp-summin .mp-sumhead { margin-bottom: 0 !important; }
   body.mp-summin .mp-sumpanel { width: auto !important; min-width: 0 !important; flex: 0 0 auto !important; align-self: flex-start !important; padding: 8px !important; }
-  body.mp-wlmin.mp-summin .mp-prail, body.mp-wlmin.mp-summin .mp-crail { width: auto !important; min-width: 0 !important; flex: 0 0 auto !important; border-left: none !important; background: transparent !important; }
+  body.mp-wlmin .mp-prail, body.mp-wlmin .mp-crail { width: auto !important; min-width: 0 !important; flex: 0 0 auto !important; border-left: none !important; background: transparent !important; }
   .mp-flabel { font-size: 10px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: .04em; }
   .mp-fchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 </style>
@@ -305,12 +321,11 @@
                 <input type="date" value="{{ rangeEnd }}" onChange="{{ onRangeEnd }}" style="font-size:13px; padding:7px 10px; border:1px solid #E2E8F0; border-radius:9px; color:#0F172A;">
               </div>
             </sc-if>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:stretch;"><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleStatMin }}" style="{{ statTabStyle }}">{{ statBtnLabel }}</button><button onClick="{{ onLockStat }}" style="{{ lkStatStyle }}">📌</button></div><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleFiltMin }}" style="{{ filtTabStyle }}">{{ filtBtnLabel }}</button><button onClick="{{ onLockFilt }}" style="{{ lkFiltStyle }}">📌</button></div><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleChanMin }}" style="{{ chanTabStyle }}">{{ chanBtnLabel }}</button><button onClick="{{ onLockChan }}" style="{{ lkChanStyle }}">📌</button></div><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleSumBar }}" style="{{ sumTabStyle }}">{{ sumBarBtnLabel }}</button><button onClick="{{ onLockSum }}" style="{{ lkSumStyle }}">📌</button></div></div>
             <sc-if value="{{ showApproveFilter }}" hint-placeholder-val="{{ false }}">
               <div style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#EEF2FF,#F5F3FF); border:1px solid #E0E2FF; border-radius:12px; padding:6px 10px;"><span style="font-size:12px; font-weight:800; color:#4F46E5;">🔖 Approve</span><div style="display:inline-flex; gap:6px; flex-wrap:wrap;"><sc-for list="{{ approveChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             </sc-if>
           </div>
-
-          <div style="margin-bottom:-2px;"><button onClick="{{ onToggleStatMin }}" style="{{ statBtnStyle }}">{{ statBtnLabel }}</button></div>
           <div class="mp-statrow" style="display:flex; flex-wrap:wrap; gap:12px;">
             <div style="flex:3; min-width:300px; border:1px solid #E2E8F0; border-radius:14px; padding:10px 13px; background:#FCFDFE;">
               <div style="font-size:11px; font-weight:800; letter-spacing:.05em; color:#64748B; margin-bottom:8px;">📋 งานปกติ</div>
@@ -338,7 +353,6 @@
             </div>
           </div>
 
-          <div style="margin-bottom:10px;"><button onClick="{{ onToggleFiltMin }}" style="font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;">{{ filtBtnLabel }}</button></div>
           <div class="mp-frow">
             <div class="mp-fbox" style="width:200px;"><div class="mp-flabel">ค้นหางาน</div><input value="{{ fSearch }}" onChange="{{ onFSearch }}" placeholder="พิมพ์ชื่องาน" style="width:100%; font-size:13px; padding:7px 10px; border:1px solid #E2E8F0; border-radius:9px; background:#fff;"></div>
             <div class="mp-fbox"><div class="mp-flabel">คน</div>
@@ -350,7 +364,9 @@
             <div class="mp-fbox"><div class="mp-flabel">สถานะ</div><div class="mp-fchips"><sc-for list="{{ statusChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             <div class="mp-fbox"><div class="mp-flabel">สถานะการลงโพส</div><div class="mp-fchips"><sc-for list="{{ postStatusChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             <div class="mp-fbox"><div class="mp-flabel">สถานะ ADS</div><div class="mp-fchips"><sc-for list="{{ adStatusChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
-            <div class="mp-fbox" style="flex:1 1 100%;"><div class="mp-flabel">ช่องทาง</div>
+          </div>
+          <div class="mp-chanrow" style="margin-bottom:14px;">
+            <div class="mp-fbox" style="width:100%;"><div class="mp-flabel">ช่องทาง</div>
               <button onClick="{{ onToggleChanFilter }}" style="{{ chanToggleStyle }}"><span>📡</span><span style="flex:1; text-align:left;">{{ chanSummary }}</span><span style="font-size:10px;">{{ chanCaret }}</span></button>
               <sc-if value="{{ chanFilterOpen }}" hint-placeholder-val="{{ false }}">
                 <div style="margin-top:10px;">
@@ -371,6 +387,41 @@
             </div>
           </div>
 
+          <sc-if value="{{ sumBarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div class="mp-sumbar" style="border:1px solid #D6EDE6; border-radius:16px; padding:14px 18px; background:#F7FCFA; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span style="font-size:13px; font-weight:700; color:#0F172A;">📊 สรุป %</span>
+              <sc-if value="{{ planSumActive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onClearSum }}" style="padding:5px 10px; border-radius:8px; border:1px solid #C7D2FE; background:#EEF2FF; color:#4F46E5; font-size:11px; font-weight:700; cursor:pointer;">✕ ล้างตัวกรองสรุป</button></sc-if>
+            </div>
+            <sc-if value="{{ planSumEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px; color:#94A3B8;">ไม่มีงานในช่วงนี้</div></sc-if>
+            <div style="display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;">
+              <div style="flex:1; min-width:210px;">
+                <div style="font-size:12.5px; font-weight:800; color:#0F6E56; letter-spacing:.04em; margin:2px 0 9px;">💉 หัตถการ</div>
+                <div style="max-height:330px; overflow:auto; padding-right:4px; resize:vertical;">
+                  <sc-for list="{{ planSumProc }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1; min-width:210px;">
+                <div style="font-size:12.5px; font-weight:800; color:#64748B; letter-spacing:.04em; margin:2px 0 9px;">🏷 ประเภทคอนเทนต์</div>
+                <div style="max-height:330px; overflow:auto; padding-right:4px; resize:vertical;">
+                  <sc-for list="{{ planSumCtype }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex:1; min-width:210px;">
+                <div style="font-size:12.5px; font-weight:800; color:#64748B; letter-spacing:.04em; margin:2px 0 9px;">🎬 รูปแบบงาน</div>
+                <div style="max-height:330px; overflow:auto; padding-right:4px; resize:vertical;">
+                  <sc-for list="{{ planSumFormat }}" as="s" hint-placeholder-count="4">
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+          </sc-if>
           <div class="mp-plan-split" style="display:flex; gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:16px; overflow:hidden;">
             <div style="flex:1; min-width:0; overflow-x:auto;">
               <div style="min-width:{{ matrixMinW }}px;">
@@ -438,22 +489,22 @@
                 </sc-for>
               </div>
             </div>
-            <div class="mp-sumpanel" style="border-top:1px solid #EEF2F6; padding:16px 18px;">
+            <div class="mp-sumpanel" style="display:none; border-top:1px solid #EEF2F6; padding:16px 18px;">
               <div class="mp-sumhead" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;"><span style="font-size:13px; font-weight:700;">📊 สรุป %</span><button onClick="{{ onToggleSumMin }}" title="ย่อ/ขยาย สรุป %" style="width:26px; height:26px; border:1px solid #E2E8F0; background:#fff; border-radius:8px; cursor:pointer; color:#64748B; font-size:13px; flex-shrink:0;">{{ sumBtnCaret }}</button></div>
               <div class="mp-sumbody">
                 <sc-if value="{{ planSumEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px; color:#94A3B8;">ไม่มีงานในช่วงนี้</div></sc-if>
                 <sc-if value="{{ planSumActive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onClearSum }}" style="display:block; width:100%; text-align:center; font-family:inherit; margin-bottom:10px; padding:5px 8px; border-radius:8px; border:1px solid #C7D2FE; background:#EEF2FF; color:#4F46E5; font-size:11px; font-weight:700; cursor:pointer;">✕ ล้างตัวกรองสรุป</button></sc-if>
                 <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:2px 0 7px;">🏷 ประเภทคอนเทนต์</div>
                 <sc-for list="{{ planSumCtype }}" as="s" hint-placeholder-count="4">
-                  <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
                 </sc-for>
                 <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:12px 0 7px;">💉 หัตถการ</div>
                 <sc-for list="{{ planSumProc }}" as="s" hint-placeholder-count="4">
-                  <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
                 </sc-for>
                 <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:12px 0 7px;">🎬 รูปแบบงาน</div>
                 <sc-for list="{{ planSumFormat }}" as="s" hint-placeholder-count="4">
-                  <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                  <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
                 </sc-for>
                 <div style="font-size:10px; color:#CBD5E1; margin-top:10px;">% จากงานในช่วง/ตัวกรองที่เลือก</div>
               </div>
@@ -565,11 +616,11 @@
                 <input type="date" value="{{ rangeEnd }}" onChange="{{ onRangeEnd }}" style="font-size:13px; padding:7px 10px; border:1px solid #E2E8F0; border-radius:9px;">
               </div>
             </sc-if>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:stretch;"><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleStatMin }}" style="{{ statTabStyle }}">{{ statBtnLabel }}</button><button onClick="{{ onLockStat }}" style="{{ lkStatStyle }}">📌</button></div><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleFiltMin }}" style="{{ filtTabStyle }}">{{ filtBtnLabel }}</button><button onClick="{{ onLockFilt }}" style="{{ lkFiltStyle }}">📌</button></div><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleChanMin }}" style="{{ chanTabStyle }}">{{ chanBtnLabel }}</button><button onClick="{{ onLockChan }}" style="{{ lkChanStyle }}">📌</button></div><div style="display:inline-flex; align-items:stretch; gap:4px;"><button onClick="{{ onToggleSumBar }}" style="{{ sumTabStyle }}">{{ sumBarBtnLabel }}</button><button onClick="{{ onLockSum }}" style="{{ lkSumStyle }}">📌</button></div></div>
             <sc-if value="{{ showApproveFilter }}" hint-placeholder-val="{{ false }}">
               <div style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#EEF2FF,#F5F3FF); border:1px solid #E0E2FF; border-radius:12px; padding:6px 10px;"><span style="font-size:12px; font-weight:800; color:#4F46E5;">🔖 Approve</span><div style="display:inline-flex; gap:6px; flex-wrap:wrap;"><sc-for list="{{ approveChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             </sc-if>
           </div>
-          <div style="margin-bottom:6px;"><button onClick="{{ onToggleStatMin }}" style="{{ statBtnStyle }}">{{ statBtnLabel }}</button></div>
           <div class="mp-statrow" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
             <div style="flex:3; min-width:300px; border:1px solid #E2E8F0; border-radius:14px; padding:10px 13px; background:#FCFDFE;">
               <div style="font-size:11px; font-weight:800; letter-spacing:.05em; color:#64748B; margin-bottom:8px;">📋 งานปกติ</div>
@@ -596,7 +647,6 @@
               </div>
             </div>
           </div>
-          <div style="margin-bottom:10px;"><button onClick="{{ onToggleFiltMin }}" style="font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;">{{ filtBtnLabel }}</button></div>
           <div class="mp-frow">
             <div class="mp-fbox" style="width:200px;"><div class="mp-flabel">ค้นหางาน</div><input value="{{ fSearch }}" onChange="{{ onFSearch }}" placeholder="พิมพ์ชื่องาน" style="width:100%; font-size:13px; padding:7px 10px; border:1px solid #E2E8F0; border-radius:9px; background:#fff;"></div>
             <div class="mp-fbox"><div class="mp-flabel">คน</div>
@@ -608,7 +658,9 @@
             <div class="mp-fbox"><div class="mp-flabel">สถานะ</div><div class="mp-fchips"><sc-for list="{{ statusChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             <div class="mp-fbox"><div class="mp-flabel">สถานะการลงโพส</div><div class="mp-fchips"><sc-for list="{{ postStatusChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
             <div class="mp-fbox"><div class="mp-flabel">สถานะ ADS</div><div class="mp-fchips"><sc-for list="{{ adStatusChips }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div></div>
-            <div class="mp-fbox" style="flex:1 1 100%;"><div class="mp-flabel">ช่องทาง</div>
+          </div>
+          <div class="mp-chanrow" style="margin-bottom:14px;">
+            <div class="mp-fbox" style="width:100%;"><div class="mp-flabel">ช่องทาง</div>
               <button onClick="{{ onToggleChanFilter }}" style="{{ chanToggleStyle }}"><span>📡</span><span style="flex:1; text-align:left;">{{ chanSummary }}</span><span style="font-size:10px;">{{ chanCaret }}</span></button>
               <sc-if value="{{ chanFilterOpen }}" hint-placeholder-val="{{ false }}">
                 <div style="margin-top:10px;">
@@ -628,39 +680,41 @@
               </sc-if>
             </div>
           </div>
-          <div class="mp-sumbar" style="display:none; border:1px solid #D6EDE6; border-radius:16px; padding:14px 18px; background:#F7FCFA; margin-bottom:14px;">
+          <sc-if value="{{ sumBarExpanded }}" hint-placeholder-val="{{ true }}">
+          <div class="mp-sumbar" style="border:1px solid #D6EDE6; border-radius:16px; padding:14px 18px; background:#F7FCFA; margin-bottom:14px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-              <span style="font-size:13px; font-weight:700;">📊 สรุป % <span style="font-size:11px; font-weight:600; color:#0F6E56;">· เดโมแถบแนวนอน (หัตถการขึ้นก่อน)</span></span>
+              <span style="font-size:13px; font-weight:700; color:#0F172A;">📊 สรุป %</span>
               <sc-if value="{{ planSumActive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onClearSum }}" style="padding:5px 10px; border-radius:8px; border:1px solid #C7D2FE; background:#EEF2FF; color:#4F46E5; font-size:11px; font-weight:700; cursor:pointer;">✕ ล้างตัวกรองสรุป</button></sc-if>
             </div>
             <sc-if value="{{ planSumEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px; color:#94A3B8;">ไม่มีงานในช่วงนี้</div></sc-if>
             <div style="display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;">
               <div style="flex:1; min-width:210px;">
-                <div style="font-size:10.5px; font-weight:800; color:#0F6E56; letter-spacing:.04em; margin:2px 0 8px;">💉 หัตถการ</div>
-                <div style="max-height:210px; overflow-y:auto; padding-right:4px;">
+                <div style="font-size:12.5px; font-weight:800; color:#0F6E56; letter-spacing:.04em; margin:2px 0 9px;">💉 หัตถการ</div>
+                <div style="max-height:330px; overflow:auto; padding-right:4px; resize:vertical;">
                   <sc-for list="{{ planSumProc }}" as="s" hint-placeholder-count="4">
-                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
                   </sc-for>
                 </div>
               </div>
               <div style="flex:1; min-width:210px;">
-                <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:2px 0 8px;">🏷 ประเภทคอนเทนต์</div>
-                <div style="max-height:210px; overflow-y:auto; padding-right:4px;">
+                <div style="font-size:12.5px; font-weight:800; color:#64748B; letter-spacing:.04em; margin:2px 0 9px;">🏷 ประเภทคอนเทนต์</div>
+                <div style="max-height:330px; overflow:auto; padding-right:4px; resize:vertical;">
                   <sc-for list="{{ planSumCtype }}" as="s" hint-placeholder-count="4">
-                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
                   </sc-for>
                 </div>
               </div>
               <div style="flex:1; min-width:210px;">
-                <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:2px 0 8px;">🎬 รูปแบบงาน</div>
-                <div style="max-height:210px; overflow-y:auto; padding-right:4px;">
+                <div style="font-size:12.5px; font-weight:800; color:#64748B; letter-spacing:.04em; margin:2px 0 9px;">🎬 รูปแบบงาน</div>
+                <div style="max-height:330px; overflow:auto; padding-right:4px; resize:vertical;">
                   <sc-for list="{{ planSumFormat }}" as="s" hint-placeholder-count="4">
-                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                    <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
                   </sc-for>
                 </div>
               </div>
             </div>
           </div>
+          </sc-if>
           <div style="display:flex; gap:14px; align-items:flex-start;">
           <div style="flex:1; min-width:0; background:#fff; border:1px solid #E2E8F0; border-radius:16px; overflow:hidden; overflow-x:auto;">
             <div style="min-width:720px;">
@@ -713,22 +767,22 @@
               </sc-for>
             </div>
           </div>
-          <div class="mp-sumpanel" style="border:1px solid #EEF2F6; border-radius:16px; padding:16px 18px; background:#FCFCFD;">
+          <div class="mp-sumpanel" style="display:none; border:1px solid #EEF2F6; border-radius:16px; padding:16px 18px; background:#FCFCFD;">
             <div class="mp-sumhead" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;"><span style="font-size:13px; font-weight:700;">📊 สรุป %</span><button onClick="{{ onToggleSumMin }}" title="ย่อ/ขยาย สรุป %" style="width:26px; height:26px; border:1px solid #E2E8F0; background:#fff; border-radius:8px; cursor:pointer; color:#64748B; font-size:13px; flex-shrink:0;">{{ sumBtnCaret }}</button></div>
             <div class="mp-sumbody">
               <sc-if value="{{ planSumEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px; color:#94A3B8;">ไม่มีงานในช่วงนี้</div></sc-if>
                 <sc-if value="{{ planSumActive }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onClearSum }}" style="display:block; width:100%; text-align:center; font-family:inherit; margin-bottom:10px; padding:5px 8px; border-radius:8px; border:1px solid #C7D2FE; background:#EEF2FF; color:#4F46E5; font-size:11px; font-weight:700; cursor:pointer;">✕ ล้างตัวกรองสรุป</button></sc-if>
               <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:2px 0 7px;">🏷 ประเภทคอนเทนต์</div>
               <sc-for list="{{ planSumCtype }}" as="s" hint-placeholder-count="4">
-                <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
               </sc-for>
               <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:12px 0 7px;">💉 หัตถการ</div>
               <sc-for list="{{ planSumProc }}" as="s" hint-placeholder-count="4">
-                <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
               </sc-for>
               <div style="font-size:10.5px; font-weight:800; color:#94A3B8; letter-spacing:.04em; margin:12px 0 7px;">🎬 รูปแบบงาน</div>
               <sc-for list="{{ planSumFormat }}" as="s" hint-placeholder-count="4">
-                <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-bottom:4px;"><span style="width:8px; height:8px; border-radius:2px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:12px;">{{ s.pct }}%</span></div><div style="height:6px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
+                <button onClick="{{ s.onClick }}" style="{{ s.rowStyle }}"><div style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:5px;"><span style="width:11px; height:11px; border-radius:3px; background:{{ s.color }}; flex-shrink:0;"></span><span style="font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</span><span style="font-weight:800; font-size:15px;">{{ s.pct }}%</span></div><div style="height:10px; border-radius:99px; background:#EEF2F6; overflow:hidden;"><span style="display:block; height:100%; border-radius:99px; {{ s.barStyle }}"></span></div></button>
               </sc-for>
               <div style="font-size:10px; color:#CBD5E1; margin-top:10px;">% จากงานในช่วง/ตัวกรองที่เลือก</div>
             </div>
@@ -1906,7 +1960,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24cz';
+    this.APP_VERSION='2026-08-24da';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -1945,6 +1999,7 @@ class Component extends DCLogic {
       fnFrom:_ws, fnTo:_we, fnChan:'all', fnProc:'all', fnCtype:'all', fnMode:'week',
       adfStatus:[], adfKol:[], adfDoctor:[], adfPrice:[], adfPost:[], adfFunnel:[], adfCamp:[], adfAud:[], adfObj:[], adfProc:[], adfFormat:[], adfSearch:'', adfOpen:'',
       loading:true, loadErr:false, newVer:false, chipView:'name', drGal:false, drGalI:0, awView:'scroll', briefCollapsed:false, showFormSummary:false, dNoteOpen:true,
+      statMin:true, filtMin:true, chanMin:true, sumBarMin:true,
       modal:null, form:{}
     };
   }
@@ -2119,6 +2174,7 @@ class Component extends DCLogic {
 
   componentDidMount(){ this._onR=()=>this.forceUpdate(); window.addEventListener('resize',this._onR);
     try{ if(localStorage.getItem('mp.navMini')==='1') document.body.classList.add('mp-nav-mini'); }catch(e){}
+    try{ document.body.classList.add('mp-statmin','mp-filtmin','mp-chanmin'); }catch(e){}
     this._onPaste=(e)=>{ const S=this.state; if(!(S.modal&&S.modal.kind==='task'&&((S.form||{}).tab||'detail')==='images')) return;
       const items=(e.clipboardData&&e.clipboardData.items)||[]; const files=[];
       for(var i=0;i<items.length;i++){ if(items[i].type&&items[i].type.indexOf('image')===0){ var f=items[i].getAsFile(); if(f) files.push(f); } }
@@ -2152,12 +2208,15 @@ class Component extends DCLogic {
   setView(v){ const patch={ view:v, navOpen:false }; const td=this.state.today;
     if(v==='table'){ patch.dateMode='month'; if(td) patch.calMonth=td.slice(0,7); }
     else if(v==='plan'||v==='adsplan'||v==='report'||v==='funnelres'||v==='adstable'){ patch.dateMode='week'; if(td){ const d=this.parse(td); patch.weekStart=this.addDays(td,-((d.getDay()+6)%7)); } }
-    this.setState(patch); }
+    this.setState(patch); setTimeout(()=>this.recomputeLocks(),80); }
   toggleNav(){ this.setState(s=>({ navOpen:!s.navOpen })); }
   closeNav(){ this.setState({ navOpen:false }); }
   toggleNavMini(){ try{ const on=!document.body.classList.contains('mp-nav-mini'); document.body.classList.toggle('mp-nav-mini', on); localStorage.setItem('mp.navMini', on?'1':''); }catch(e){} }
-  toggleFiltMin(){ const on=!this.state.filtMin; try{ document.body.classList.toggle('mp-filtmin', on); }catch(e){} this.setState({ filtMin:on }); }
-  toggleStatMin(){ const on=!this.state.statMin; try{ document.body.classList.toggle('mp-statmin', on); }catch(e){} this.setState({ statMin:on }); }
+  toggleFiltMin(){ const on=!this.state.filtMin; try{ document.body.classList.toggle('mp-filtmin', on); }catch(e){} this.setState({ filtMin:on }); setTimeout(()=>this.recomputeLocks(),60); }
+  toggleStatMin(){ const on=!this.state.statMin; try{ document.body.classList.toggle('mp-statmin', on); }catch(e){} this.setState({ statMin:on }); setTimeout(()=>this.recomputeLocks(),60); }
+  toggleChanMin(){ const on=!this.state.chanMin; try{ document.body.classList.toggle('mp-chanmin', on); }catch(e){} this.setState({ chanMin:on }); setTimeout(()=>this.recomputeLocks(),60); }
+  toggleLock(k){ const key='lk'+k.charAt(0).toUpperCase()+k.slice(1); const on=!this.state[key]; try{ document.body.classList.toggle('mp-lk-'+k, on); }catch(e){} const patch={}; patch[key]=on; this.setState(patch); if(!this._lkInit){ this._lkInit=true; try{ window.addEventListener('resize',()=>this.recomputeLocks()); }catch(e){} } setTimeout(()=>this.recomputeLocks(),60); }
+  recomputeLocks(){ try{ let base=0; const sb=[...document.querySelectorAll('.mp-stickybar')].find(e=>e.getBoundingClientRect().height>0); if(sb) base=sb.getBoundingClientRect().height; const defs=[['stat','.mp-statrow'],['filt','.mp-frow'],['chan','.mp-chanrow'],['sum','.mp-sumbar']]; let top=base; for(const d of defs){ const on=document.body.classList.contains('mp-lk-'+d[0]); const el=document.querySelector(d[1]); if(on && el && getComputedStyle(el).display!=='none'){ document.body.style.setProperty('--lk-top-'+d[0], top+'px'); top += el.getBoundingClientRect().height; } } }catch(e){} }
   toggleWlMin(){ const on=!this.state.wlMin; try{ document.body.classList.toggle('mp-wlmin', on); }catch(e){} this.setState({ wlMin:on }); }
   toggleFnSum(){ this.setState({ fnSumMin:!this.state.fnSumMin }); }
   toggleSumMin(){ const on=!this.state.sumMin; try{ document.body.classList.toggle('mp-summin', on); }catch(e){} this.setState({ sumMin:on }); }
@@ -3502,7 +3561,18 @@ class Component extends DCLogic {
       calWeekHeads, calCells, permRows, permAreas, permTree, personPick, jobTypeOpts, jobChips, canPosEdit, canPosDel,
       filtMin:!!S.filtMin, filtBtnLabel:(S.filtMin?'🔽 แสดงตัวกรอง':'🔼 ซ่อนตัวกรอง'), onToggleFiltMin:()=>this.toggleFiltMin(), wlMin:!!S.wlMin, wlBtnCaret:(S.wlMin?'»':'«'), onToggleWlMin:()=>this.toggleWlMin(),
       statMin:!!S.statMin, statBtnLabel:(S.statMin?'🔽 แสดงสรุปงาน':'🔼 ซ่อนสรุปงาน'), statBtnStyle:'font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;', onToggleStatMin:()=>this.toggleStatMin(),
-      sumMin:!!S.sumMin, sumBtnCaret:(S.sumMin?'»':'«'), onToggleSumMin:()=>this.toggleSumMin(), planSumCtype, planSumProc, planSumFormat, planSumEmpty, planSumActive, onClearSum:()=>this.clearSumFilters(),
+      chanMin:!!S.chanMin, chanBtnLabel:(S.chanMin?'🔽 แสดงช่องทาง':'🔼 ซ่อนช่องทาง'), onToggleChanMin:()=>this.toggleChanMin(),
+      lkStat:!!S.lkStat, lkFilt:!!S.lkFilt, lkChan:!!S.lkChan, lkSum:!!S.lkSum,
+      lkStatStyle:('font-size:13px; line-height:1; padding:6px 9px; border-radius:9px; cursor:pointer; border:1px solid '+(S.lkStat?'#F0DFB6':'#E2E8F0')+'; background:'+(S.lkStat?'#FEF3C7':'#fff')+';'),
+      lkFiltStyle:('font-size:13px; line-height:1; padding:6px 9px; border-radius:9px; cursor:pointer; border:1px solid '+(S.lkFilt?'#F0DFB6':'#E2E8F0')+'; background:'+(S.lkFilt?'#FEF3C7':'#fff')+';'),
+      lkChanStyle:('font-size:13px; line-height:1; padding:6px 9px; border-radius:9px; cursor:pointer; border:1px solid '+(S.lkChan?'#F0DFB6':'#E2E8F0')+'; background:'+(S.lkChan?'#FEF3C7':'#fff')+';'),
+      lkSumStyle:('font-size:13px; line-height:1; padding:6px 9px; border-radius:9px; cursor:pointer; border:1px solid '+(S.lkSum?'#F0DFB6':'#E2E8F0')+'; background:'+(S.lkSum?'#FEF3C7':'#fff')+';'),
+      onLockStat:()=>this.toggleLock('stat'), onLockFilt:()=>this.toggleLock('filt'), onLockChan:()=>this.toggleLock('chan'), onLockSum:()=>this.toggleLock('sum'),
+      statTabStyle:('font-size:12px; font-weight:700; border-radius:9px; padding:6px 12px; cursor:pointer; '+(S.statMin?'background:#fff; border:1px solid #E2E8F0; color:#475569;':'background:#FEF3C7; border:1px solid #F5D98B; color:#92610A;')),
+      filtTabStyle:('font-size:12px; font-weight:700; border-radius:9px; padding:6px 12px; cursor:pointer; '+(S.filtMin?'background:#fff; border:1px solid #E2E8F0; color:#475569;':'background:#FEF3C7; border:1px solid #F5D98B; color:#92610A;')),
+      chanTabStyle:('font-size:12px; font-weight:700; border-radius:9px; padding:6px 12px; cursor:pointer; '+(S.chanMin?'background:#fff; border:1px solid #E2E8F0; color:#475569;':'background:#FEF3C7; border:1px solid #F5D98B; color:#92610A;')),
+      sumTabStyle:('font-size:12px; font-weight:700; border-radius:9px; padding:6px 12px; cursor:pointer; '+(S.sumBarMin?'background:#fff; border:1px solid #E2E8F0; color:#475569;':'background:#FEF3C7; border:1px solid #F5D98B; color:#92610A;')),
+      sumMin:!!S.sumMin, sumBtnCaret:(S.sumMin?'»':'«'), onToggleSumMin:()=>this.toggleSumMin(), sumBarExpanded:!S.sumBarMin, sumBarBtnLabel:(S.sumBarMin?'🔽 แสดงสรุป %':'🔼 ซ่อนสรุป %'), sumBarBtnStyle:'font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;', onToggleSumBar:()=>this.setState({ sumBarMin:!this.state.sumBarMin }), planSumCtype, planSumProc, planSumFormat, planSumEmpty, planSumActive, onClearSum:()=>this.clearSumFilters(),
       newPos:S.newPos, onNewPos:e=>this.setState({ newPos:e.target.value }), onNewPosKey:e=>{ if(e.key==='Enter') this.addPosition(); }, addPosition:()=>this.addPosition(),
       canTeamEdit:can('team','edit'), canTeamDel:can('team','del'), canChEdit:can('channels','edit'), canChDel:can('channels','del'), canCtEdit:can('content','edit'), canCtDel:can('content','del'), canPrEdit:can('procedure','edit'), canPrDel:can('procedure','del'), canStEdit:can('status','edit'), canStDel:can('status','del'), canSaveTask:(_isGraphic ? (formTab==='status' && _fApproved) : (_ciViewOnly ? false : can(curArea,'edit'))),
       reqStrict:!_relaxForm, reqRelax:_relaxForm, reqStatus:(!_relaxForm && !_isCreativeInter),
