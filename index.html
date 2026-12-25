@@ -2098,7 +2098,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.APP_VERSION='2026-08-24dc';
+    this.APP_VERSION='2026-08-24dd';
     this.PAL = ['#6366F1','#EC4899','#14B8A6','#F59E0B','#3B82F6','#10B981','#8B5CF6','#EF4444','#0EA5E9','#F97316','#84CC16','#0F172A','#1877F2','#E1306C','#06C755'];
     this.FORMATS = ['รูปนิ่ง','วิดีโอ','รีล','บทความ','Story','Live'];
     this.BRANCHES = ['ลาดพร้าว 1','ลาดพร้าว 2','รัชดา','พระราม 9'];
@@ -2252,7 +2252,7 @@ class Component extends DCLogic {
     if(!anyLeft && posList.length){ const first=posList[0]; if(!P[first]) P[first]={}; if(!P[first].team) P[first].team={view:true,edit:true,del:false}; P[first].team.view=true; P[first].team.edit=true; }
     return P; }
   permView(pos,area,perms){ const P=perms||this.state.perms||{}; const p=P[pos]; if(!p||!p[area]) return false; return p[area].view!==false; }
-  navArea(v){ return v==='grid'?null:v; }
+  navArea(v){ return v==='grid'?'plan':v; }
   navPermLabel(k){ return { mytasks:'✅ สรุปงาน', plan:'📋 แผนงาน', adsplan:'📣 แผนงาน ADS', table:'🗓 ปฏิทิน', report:'📊 สรุป', funnelres:'📈 ผล Funnel', csview:'🎧 CS View', taskdate:'🕒 แก้วัน/เวลาลงงาน (ใช้ช่อง "แก้")', channels:'📡 ช่องทาง', content:'🏷 ประเภทคอนเทนต์', procedure:'💉 หัตถการ', format:'🎬 รูปแบบงาน', size:'📐 Size งาน', branch:'🏢 สาขา', status:'⚑ สถานะ', kol:'🤝 KOL / KOC', doctor:'🩺 Doctor Name', price:'💰 Price', adStatus:'🚦 สถานะ ADS', adPostType:'📌 Post Type', adFunnel:'🔻 Funnel', adCampaign:'📣 Campaign', adAudience:'🎯 Type of Audience', adObjective:'🏁 Objective', adGender:'⚧ Gender', team:'👥 ทีมงาน', perms:'🔑 สิทธิ์ตามตำแหน่ง', history:'🕘 ประวัติ' }[k]||k; }
   navGroups(){ return [['แผนงาน / คอนเทนต์',['mytasks','plan','table','report','funnelres','csview','adstable']],['สิทธิ์พิเศษในฟอร์มงาน',['taskdate']],['Data',['channels','content','procedure','format','size','branch','status','kol','doctor','price']],['ADS',['adStatus','adPostType','adFunnel','adCampaign','adAudience','adObjective','adGender']],['ตั้งค่า',['team','perms','history']]]; }
   togglePermGroup(pos, keys){ this.setState(s=>{ const perms=JSON.parse(JSON.stringify(s.perms||{})); if(!perms[pos]) perms[pos]={}; const allOn=keys.every(k=>{ const pk=perms[pos][k]; return pk?pk.view!==false:true; }); const nv=!allOn; keys.forEach(k=>{ perms[pos][k]={ view:nv, edit:nv, del:nv }; }); return { perms }; }, ()=>this.persist()); }
@@ -3851,6 +3851,8 @@ class Component extends DCLogic {
       syncText:({saving:'⟳ กำลังบันทึก…',saved:'✓ บันทึกแล้ว',error:'⚠ บันทึกไม่สำเร็จ กำลังลองใหม่'}[S.syncStatus||'idle'])||'', syncShow:!!({saving:1,saved:1,error:1}[S.syncStatus]), syncColor:({saving:'#B45309',saved:'#15803D',error:'#B91C1C'}[S.syncStatus])||'#64748B', syncBg:({saving:'#FEF3C7',saved:'#F0FDF4',error:'#FEF2F2'}[S.syncStatus])||'#fff',
       noAccess:!viewAllowed,
       isPlan:viewAllowed&&S.view==='plan', isTable:viewAllowed&&S.view==='table', isReport:viewAllowed&&S.view==='report', isFunnelres:viewAllowed&&S.view==='funnelres',
+      isGrid:viewAllowed&&S.view==='grid', // gate Grid หน้าเดียวกับแผนงาน (navArea('grid')==='plan') — override isGrid:true จาก _gridView spread ด้านบน
+
       fnTiles, fnRows, fnTotals, fnWowRows, fnWowBars, fnChanOpts, fnProcOpts, fnCtypeOpts, fnCount, fnCanEdit, fnReadonly:!fnCanEdit, fnChan:S.fnChan, fnProc:S.fnProc||'all', fnCtype:S.fnCtype||'all',
       fnSumShow:!S.fnSumMin, fnSumBtnLabel:(S.fnSumMin?'🔽 แสดงสรุป':'🔼 ซ่อนสรุป'), fnSumBtnStyle:'margin-left:auto; font-size:12px; font-weight:700; color:#475569; background:#fff; border:1px solid #E2E8F0; border-radius:9px; padding:6px 12px; cursor:pointer;', onToggleFnSum:()=>this.toggleFnSum(),
       onFnChan:e=>this.setState({fnChan:e.target.value}), onFnProc:e=>this.setState({fnProc:e.target.value}), onFnCtype:e=>this.setState({fnCtype:e.target.value}), isTeam:viewAllowed&&S.view==='team', isPerms:viewAllowed&&S.view==='perms', isChannels:viewAllowed&&S.view==='channels', isContent:viewAllowed&&S.view==='content', isProcedure:viewAllowed&&S.view==='procedure', isStatus:viewAllowed&&S.view==='status', isHistory:viewAllowed&&S.view==='history',
